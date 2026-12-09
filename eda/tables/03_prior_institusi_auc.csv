@@ -1,0 +1,3 @@
+﻿split,n,persen_institusi_terlihat_di_train,auc_prior_institusi
+val,1470,96.8,0.541
+test,1001,97.2,0.745

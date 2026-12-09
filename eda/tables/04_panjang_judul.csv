@@ -1,0 +1,17 @@
+﻿,,0,1
+title_chars,count,10209.0,1969.0
+title_chars,mean,123.0,134.3
+title_chars,std,30.0,25.3
+title_chars,min,6.0,20.0
+title_chars,25%,105.0,120.0
+title_chars,50%,128.0,138.0
+title_chars,75%,145.0,151.0
+title_chars,max,197.0,202.0
+title_words,count,10209.0,1969.0
+title_words,mean,15.8,17.0
+title_words,std,3.6,2.9
+title_words,min,1.0,3.0
+title_words,25%,14.0,15.0
+title_words,50%,17.0,18.0
+title_words,75%,19.0,19.0
+title_words,max,25.0,22.0

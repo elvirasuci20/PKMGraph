@@ -1,0 +1,540 @@
+﻿institution_code,institution_name,n_proyek,n_finalis,rate,n_tahun
+1001,Universitas Gadjah Mada,659,207,0.3141,5
+2002,Institut Teknologi Sepuluh Nopember,457,132,0.2888,5
+2003,Institut Pertanian Bogor,446,143,0.3206,5
+1005,Universitas Hasanuddin,424,130,0.3066,5
+1019,Universitas Brawijaya,244,87,0.3566,5
+1008,Universitas Diponegoro,231,66,0.2857,5
+1034,Universitas Pendidikan Indonesia,229,33,0.1441,5
+1033,Universitas Negeri Malang,220,91,0.4136,5
+1006,Universitas Andalas,208,22,0.1058,5
+1003,Universitas Sumatera Utara,193,38,0.1969,5
+1027,Universitas Sebelas Maret,185,35,0.1892,5
+1004,Universitas Airlangga,178,46,0.2584,5
+1010,Universitas Lambung Mangkurat,163,15,0.092,5
+11003,Universitas Muhammadiyah Sumatera Utara,155,27,0.1742,5
+1036,Universitas Negeri Makassar,149,28,0.1879,5
+1038,Universitas Negeri Yogyakarta,142,27,0.1901,5
+1040,Universitas Negeri Medan,136,25,0.1838,5
+91069,Universitas Muhammadiyah Bone,135,31,0.2296,5
+1048,Universitas Pendidikan Ganesha,134,33,0.2463,5
+1007,Universitas Padjadjaran,132,44,0.3333,5
+1029,Universitas Halu Oleo,128,9,0.0703,5
+1041,Universitas Negeri Semarang,121,27,0.2231,5
+1011,Universitas Syiah Kuala,116,13,0.1121,5
+1023,Universitas Jenderal Soedirman,112,17,0.1518,5
+51013,Universitas Ahmad Dahlan,107,11,0.1028,5
+1022,Universitas Tanjungpura,103,12,0.1165,5
+61009,Universitas Muria Kudus,100,5,0.05,5
+71024,Universitas Muhammadiyah Malang,97,18,0.1856,5
+1020,Universitas Jambi,96,6,0.0625,5
+1025,Universitas Jember,96,16,0.1667,5
+1039,Universitas Negeri Surabaya,94,24,0.2553,5
+2001,Institut Teknologi Bandung,94,13,0.1383,5
+1016,Universitas Mataram,94,8,0.0851,5
+1030,Universitas Bengkulu,91,4,0.044,5
+51001,Universitas Islam Indonesia,87,13,0.1494,5
+1009,Universitas Sriwijaya,87,16,0.1839,5
+1012,Universitas Sam Ratulangi,87,9,0.1034,5
+1032,Universitas Negeri Padang,85,15,0.1765,5
+51007,Universitas Muhammadiyah Yogyakarta,85,17,0.2,5
+61008,Universitas Muhammadiyah Surakarta,85,10,0.1176,5
+1017,Universitas Riau,79,13,0.1646,5
+1013,Universitas Udayana,76,19,0.25,5
+61019,Universitas Muhammadiyah Purwokerto,73,1,0.0137,5
+71012,Universitas Muhammadiyah Surabaya,72,5,0.0694,5
+171018,Universitas Muhammadiyah Riau,71,5,0.0704,5
+1049,Universitas Bangka Belitung,70,3,0.0429,5
+1026,Universitas Lampung,70,9,0.1286,5
+111025,Universitas Sari Mulia,69,4,0.058,5
+41021,Universitas Jenderal Achmad Yani,69,9,0.1304,5
+1028,Universitas Tadulako,68,5,0.0735,5
+1002,Universitas Indonesia,67,19,0.2836,5
+1047,Universitas Negeri Gorontalo,66,5,0.0758,5
+91004,Universitas Muhammadiyah Makassar,64,3,0.0469,5
+1037,Universitas Negeri Jakarta,62,10,0.1613,5
+31037,Universitas Gunadarma,62,14,0.2258,5
+2005,Institut Seni Indonesia Yogyakarta,59,5,0.0847,5
+1042,Universitas Sultan Ageng Tirtayasa,58,2,0.0345,5
+71079,Universitas Nahdlatul Ulama Surabaya,55,2,0.0364,4
+1059,Universitas Pembangunan Nasional Veteran Jawa Timur,55,6,0.1091,5
+41057,Universitas Telkom,54,13,0.2407,5
+61002,Universitas Islam Sultan Agung,54,7,0.1296,5
+61026,Universitas Muhammadiyah Semarang,53,3,0.0566,5
+31049,Universitas Indraprasta PGRI,53,5,0.0943,5
+31039,Universitas Muhammadiyah Prof Dr Hamka,51,2,0.0392,5
+1056,Universitas Tidar,50,7,0.14,5
+111023,Universitas Muhammadiyah Banjarmasin,50,11,0.22,5
+61031,Universitas Dian Nuswantoro,50,7,0.14,5
+51018,Universitas Teknologi Yogyakarta,49,5,0.102,5
+1015,Universitas Mulawarman,49,4,0.0816,5
+71027,Universitas Islam Malang,48,1,0.0208,5
+61038,Universitas PGRI Semarang,46,1,0.0217,5
+1062,Universitas Pembangunan Nasional Veteran Yogyakarta,45,6,0.1333,5
+62003,Institut Teknologi Telkom Purwokerto,45,2,0.0444,3
+1024,Universitas Palangka Raya,45,5,0.1111,5
+1054,Universitas Sulawesi Barat,44,5,0.1136,5
+1044,Universitas Khairun,44,3,0.0682,5
+1043,Universitas Trunojoyo,39,1,0.0256,5
+2014,Institut Teknologi Sumatera,38,11,0.2895,5
+71091,Universitas PGRI Madiun,38,2,0.0526,5
+91002,Universitas Muslim Indonesia,38,4,0.1053,5
+1018,Universitas Cenderawasih,37,5,0.1351,5
+31038,Universitas Bina Nusantara,36,4,0.1111,5
+1058,Universitas Teuku Umar,36,0,0.0,5
+71096,Universitas Muhammadiyah Lamongan,36,0,0.0,5
+141010,Universitas Pendidikan Muhammadiyah Sorong,35,5,0.1429,5
+91039,Universitas Cokroaminoto Palopo,34,4,0.1176,5
+31034,Universitas Pelita Harapan,34,5,0.1471,5
+11001,Universitas Islam Sumatera Utara,34,0,0.0,3
+61004,Universitas Muhammadiyah Magelang,32,3,0.0938,5
+1061,Universitas Pembangunan Nasional Veteran Jakarta,31,4,0.129,5
+1021,Universitas Pattimura,31,4,0.129,5
+31011,Universitas Muhammadiyah Jakarta,31,1,0.0323,5
+41004,Universitas Pakuan,28,3,0.1071,5
+71056,Universitas Hang Tuah,26,1,0.0385,5
+41027,Universitas Komputer Indonesia,26,1,0.0385,4
+81003,Universitas Mahasaraswati Denpasar,26,7,0.2692,5
+81010,Universitas Muhammadiyah Mataram,25,0,0.0,5
+1035,Universitas Negeri Manado,25,2,0.08,5
+71085,Universitas Darussalam Gontor,25,0,0.0,4
+111013,Universitas Muhammadiyah Pontianak,25,1,0.04,4
+81030,Universitas Teknologi Sumbawa,25,0,0.0,4
+1050,Universitas Borneo Tarakan,25,3,0.12,5
+21004,Universitas Muhammadiyah Metro,24,0,0.0,5
+41062,Universitas Buana Perjuangan Karawang,24,2,0.0833,5
+111003,Universitas Islam Kalimantan Muhammad Arsyad Al Banjari Banjarmasin,24,2,0.0833,5
+91085,Universitas Almarisah Madani,24,7,0.2917,3
+31013,Universitas Pancasila,23,3,0.1304,4
+1063,Universitas Singaperbangsa Karawang,23,2,0.087,5
+71115,Universitas PGRI Jombang,22,4,0.1818,3
+72015,Institut Ilmu Kesehatan Bhakti Wiyata Kediri,22,1,0.0455,3
+1031,Universitas Terbuka,22,1,0.0455,5
+1046,Universitas Malikussaleh,21,1,0.0476,5
+101035,Universitas Perintis Indonesia,21,6,0.2857,5
+31007,Universitas Katolik Indonesia Atma Jaya,21,1,0.0476,5
+171014,Universitas Riau Kepulauan,20,3,0.15,5
+51022,Universitas Aisyiyah Yogyakarta,20,1,0.05,4
+71046,Universitas Bojonegoro,20,1,0.05,5
+41040,Universitas Muhammadiyah Sukabumi,19,1,0.0526,4
+62005,Institut Teknologi Sains dan Kesehatan PKU Muhammadiyah Surakarta,19,3,0.1579,4
+61016,Universitas Veteran Bangun Nusantara,19,0,0.0,4
+31033,Universitas Esa Unggul,19,0,0.0,5
+91068,Universitas Mandala Waluya,19,0,0.0,5
+71062,Universitas Islam Darul `ulum,18,0,0.0,5
+71060,Universitas Muhammadiyah Sidoarjo,18,0,0.0,5
+2008,Institut Seni Indonesia Surakarta,18,5,0.2778,5
+1014,Universitas Nusa Cendana,18,2,0.1111,4
+81007,Universitas Warmadewa,18,0,0.0,5
+61037,Universitas Islam Nahdlatul Ulama Jepara,18,0,0.0,4
+2013,Institut Teknologi Kalimantan,18,1,0.0556,5
+71107,Universitas dr. Soebandi,17,2,0.1176,5
+41032,Universitas Mathla ul Anwar,17,1,0.0588,4
+51012,Universitas Sanata Dharma,17,3,0.1765,5
+41064,Universitas Muhammadiyah Bandung,16,0,0.0,4
+52004,Institut Pertanian Stiper,16,0,0.0,3
+41002,Universitas Islam Bandung,16,2,0.125,5
+32016,Institut Bio Scientia Internasional Indonesia,16,0,0.0,4
+71009,Universitas Wijaya Kusuma Surabaya,16,1,0.0625,5
+91049,Universitas Bosowa,16,2,0.125,5
+72004,Institut Teknologi Nasional Malang,16,0,0.0,3
+72019,Institut Teknologi Telkom Surabaya,15,0,0.0,2
+1057,Universitas Siliwangi,15,0,0.0,5
+41063,Universitas Perjuangan Tasikmalaya,15,2,0.1333,5
+32026,Institut Teknologi Perusahaan Listrik Negara,15,3,0.2,4
+41006,Universitas Katolik Parahyangan,15,0,0.0,2
+61044,Universitas Ngudi Waluyo,14,1,0.0714,5
+171006,Universitas Islam Riau,14,1,0.0714,3
+111024,Universitas Muhammadiyah Kalimantan Timur,14,0,0.0,5
+71008,Universitas Narotama,14,0,0.0,4
+21036,Universitas Muhammadiyah Bangka Belitung,14,5,0.3571,5
+31030,Universitas Sahid,14,0,0.0,4
+71105,Universitas Hayam Wuruk Perbanas,14,0,0.0,3
+1055,Universitas Sembilanbelas November Kolaka,14,0,0.0,4
+101030,Universitas Adiwangsa Jambi,13,0,0.0,3
+31062,Universitas Pertamina,13,1,0.0769,3
+101024,Universitas Dharma Andalas,13,1,0.0769,3
+52006,Institut Teknologi Nasional Yogyakarta,13,0,0.0,4
+61007,Universitas Wijaya Kusuma Purwokerto,13,0,0.0,3
+161027,Universitas Widya Nusantara,13,3,0.2308,3
+71003,Universitas Katolik Widya Mandala Surabaya,13,1,0.0769,5
+51015,Universitas PGRI Yogyakarta,13,0,0.0,5
+51011,Universitas Kristen Duta Wacana,13,0,0.0,4
+61006,Universitas Slamet Riyadi,12,1,0.0833,4
+71004,Universitas Surabaya,12,1,0.0833,4
+1051,Universitas Musamus Merauke,12,4,0.3333,5
+1052,Universitas Maritim Raja Ali Haji (UMRAH),12,0,0.0,5
+71086,Universitas Maarif Hasyim Latif,12,0,0.0,5
+61017,Universitas Semarang,12,1,0.0833,5
+31019,Universitas Mercu Buana,12,0,0.0,4
+121015,Universitas Halmahera,12,3,0.25,5
+71005,Universitas Dr Soetomo,12,0,0.0,5
+71069,Universitas Yudharta Pasuruan,12,0,0.0,4
+61022,Universitas Setia Budi Surakarta,11,0,0.0,4
+31015,Universitas Tarumanagara,11,3,0.2727,5
+52003,Institut Sains Dan Teknologi Akprind,11,1,0.0909,2
+71067,Universitas Islam Lamongan,11,0,0.0,4
+1060,Universitas Timor,11,2,0.1818,5
+82013,Institut Pariwisata dan Bisnis Internasional,11,3,0.2727,4
+11008,Universitas Medan Area,11,0,0.0,4
+91015,Universitas Sulawesi Tenggara,11,0,0.0,3
+71032,Universitas Muhammadiyah Jember,11,0,0.0,4
+61062,Universitas Al-Irsyad Cilacap,11,0,0.0,5
+71072,Universitas Nusantara PGRI Kediri,10,0,0.0,3
+71101,Universitas Bhinneka PGRI,10,1,0.1,4
+71089,Universitas Internasional Semen Indonesia,10,1,0.1,5
+91059,Universitas Muhammadiyah Palopo,10,0,0.0,5
+41001,Universitas Ibn Khaldun,10,0,0.0,4
+71082,Universitas Nahdlatul Ulama Sidoarjo,10,0,0.0,4
+71044,Universitas Muhammadiyah Ponorogo,10,0,0.0,5
+71001,Universitas 17 Agustus 1945 Surabaya,10,0,0.0,3
+71080,Universitas Hasyim Asy'ari Tebuireng Jombang,10,0,0.0,4
+41098,Universitas Bakti Tunas Husada,10,0,0.0,4
+31036,Universitas Bhayangkara Jakarta Raya,10,1,0.1,4
+31069,Universitas Nusa Mandiri,10,2,0.2,4
+61033,Universitas Sahid Surakarta,10,0,0.0,3
+61027,Universitas Wahid Hasyim,10,0,0.0,4
+111031,Universitas Borneo Lestari,10,1,0.1,4
+91024,Universitas Muhammadiyah Pare-pare,9,0,0.0,5
+131006,Universitas Al-Muslim,9,0,0.0,3
+71104,Universitas Abdurachman Saleh Situbondo,9,0,0.0,5
+71090,Universitas Nahdlatul Ulama Blitar,9,1,0.1111,5
+31044,Universitas Al-azhar Indonesia,9,1,0.1111,5
+61030,Universitas Sains Alqur an,9,0,0.0,4
+151001,Universitas Katolik Widya Mandira Kupang,9,0,0.0,4
+41068,Universitas Bhakti Kencana,9,0,0.0,4
+171007,Universitas Lancang Kuning,9,2,0.2222,4
+1045,Universitas Papua,8,0,0.0,5
+71103,Universitas PGRI Kanjuruhan Malang,8,0,0.0,4
+71059,Universitas Muhammadiyah Gresik,8,1,0.125,4
+61054,Universitas Amikom Purwokerto,8,1,0.125,4
+61060,Universitas Putra Bangsa,8,1,0.125,3
+71030,Universitas Widya Gama,8,0,0.0,4
+71035,Universitas 17 Agustus 1945 Banyuwangi,8,2,0.25,4
+71049,Universitas PGRI Adi Buana,8,0,0.0,4
+41033,Universitas Pamulang,8,0,0.0,4
+41053,Universitas Pembangunan Jaya,8,1,0.125,4
+41038,Universitas Kuningan,8,0,0.0,4
+101009,Universitas Baiturrahmah,7,0,0.0,5
+91020,Universitas Kristen Indonesia Toraja,7,0,0.0,4
+91028,Universitas Islam Makassar,7,0,0.0,3
+72034,Institut Teknologi dan Bisnis Widya Gama Lumajang,7,0,0.0,4
+71088,Universitas Nahdlatul Ulama Sunan Giri,7,0,0.0,4
+11033,Universitas Prima Indonesia,7,0,0.0,4
+71073,Universitas PGRI Ronggolawe,7,0,0.0,3
+41009,Universitas Swadaya Gunung Djati,7,0,0.0,4
+81016,Universitas Samawa,7,0,0.0,3
+61001,Universitas Kristen Satya Wacana,7,1,0.1429,3
+171029,Universitas Pahlawan Tuanku Tambusai,7,0,0.0,3
+171013,Universitas Abdurrab,7,0,0.0,4
+151016,Universitas Katolik Indonesia Santu Paulus Ruteng,7,0,0.0,3
+61025,Universitas Muhammadiyah Purworejo,7,0,0.0,5
+61029,Universitas Stikubank,7,0,0.0,3
+61061,Universitas Muhammadiyah Gombong,7,0,0.0,4
+41019,Universitas Djuanda,7,0,0.0,4
+101040,Universitas Hang Tuah Pekanbaru,7,0,0.0,2
+91070,Universitas Dipa Makassar,7,1,0.1429,4
+2007,Institut Seni Indonesia Denpasar,7,1,0.1429,4
+171011,Universitas Internasional Batam,7,0,0.0,3
+71071,Universitas Ciputra Surabaya,6,1,0.1667,5
+31016,Universitas Trisakti,6,1,0.1667,5
+71100,Universitas PGRI Wiranegara,6,1,0.1667,5
+71019,Universitas Katolik Darma Cendika,6,0,0.0,3
+11027,Universitas Muslim Nusantara Al-Washliyah,6,0,0.0,4
+32020,Institut Transportasi dan Logistik Trisakti,6,0,0.0,4
+11016,Universitas Asahan,6,0,0.0,3
+31061,Universitas Nahdlatul Ulama Indonesia,6,0,0.0,3
+72022,Institut Ilmu Kesehatan STRADA Indonesia,6,0,0.0,2
+81029,Universitas Dhyana Pura,6,0,0.0,3
+31051,Universitas Multimedia Nusantara Jakarta,6,0,0.0,3
+172023,Institut Kesehatan Payung Negeri Pekanbaru,6,0,0.0,2
+1053,Universitas Samudra,6,0,0.0,5
+71002,Universitas Kristen Petra,6,0,0.0,3
+61012,Universitas Katolik Soegijapranata,6,0,0.0,4
+102006,Institut Kesehatan Mitra Bunda,6,0,0.0,2
+42012,Institut Keguruan dan Ilmu Pendidikan Siliwangi,6,0,0.0,3
+51019,Universitas Mercu Buana Yogyakarta,6,0,0.0,2
+51005,Universitas Atma Jaya Yogyakarta,5,0,0.0,4
+61047,Universitas Duta Bangsa Surakarta,5,0,0.0,4
+171021,Universitas Pasir Pengaraian,5,0,0.0,3
+81004,Universitas Pendidikan Nasional,5,1,0.2,4
+91036,Universitas Muhammadiyah Kendari,5,0,0.0,3
+31064,Universitas Binawan,5,0,0.0,3
+71075,Universitas PGRI Banyuwangi,5,0,0.0,4
+71074,Universitas Ma Chung,5,0,0.0,4
+111007,Universitas Widya Gama Mahakam Samarinda,5,0,0.0,3
+41007,Universitas Kristen Maranatha,5,0,0.0,3
+31045,Universitas Budi Luhur,5,0,0.0,4
+91056,Universitas Megarezky,5,0,0.0,3
+51004,Universitas Proklamasi 45,5,0,0.0,2
+21030,Universitas Sumatera Selatan,5,0,0.0,4
+22005,Institut Ilmu Kesehatan dan Teknologi Muhammadiyah Palembang,5,0,0.0,3
+161019,Universitas Prisma,5,0,0.0,1
+21016,Universitas PGRI Palembang,5,0,0.0,3
+71039,Universitas Kadiri,5,0,0.0,3
+41049,Universitas Serang Raya,5,0,0.0,2
+61057,Universitas Aisyiyah Surakarta,5,0,0.0,4
+151012,Universitas Kristen Wira Wacana Sumba,5,2,0.4,3
+71028,Universitas Wisnuwardhana,5,0,0.0,3
+131001,Universitas Jabal Ghafur,5,0,0.0,4
+71058,Universitas Wiraraja,5,0,0.0,3
+71068,Universitas Islam Madura,5,0,0.0,4
+32006,Institut Teknologi Indonesia,5,0,0.0,4
+71042,Universitas Merdeka Madiun,5,0,0.0,2
+41005,Universitas Islam Syekh-Yusuf,4,0,0.0,1
+91077,Universitas Handayani Makassar,4,0,0.0,2
+11014,Universitas Muhammadiyah Tapanuli Selatan,4,0,0.0,3
+31053,Universitas Bakrie,4,0,0.0,3
+31065,Universitas Bina Sarana Informatika,4,0,0.0,2
+72026,"Institut Teknologi, Sains, dan Kesehatan RS.DR. Soepraoen Kesdam V/BRW",4,1,0.25,4
+11002,Universitas HKBP Nommensen,4,0,0.0,3
+91032,Universitas Muhammadiyah Buton,4,0,0.0,2
+32023,Institut Teknologi dan Bisnis Ahmad Dahlan,4,0,0.0,3
+12005,Institut Teknologi Del,4,0,0.0,4
+71065,Universitas Pesantren Tinggi Darul ulum,4,0,0.0,2
+71048,Universitas Madura,4,0,0.0,3
+131003,Universitas Abulyatama,4,0,0.0,3
+121005,Universitas Muhammadiyah Maluku Utara,4,0,0.0,2
+62014,Institut Teknologi Kesehatan Cendekia Utama Kudus,4,0,0.0,2
+61045,Universitas Nahdlatul Ulama Purwokerto,4,0,0.0,3
+61015,Universitas Islam Batik,4,1,0.25,2
+41018,Universitas Islam 45,4,0,0.0,3
+151004,Universitas Muhammadiyah Kupang,4,0,0.0,3
+131010,Universitas Ubudiyah Indonesia,4,1,0.25,2
+41042,Universitas Subang,4,0,0.0,3
+51003,Universitas Janabadra,4,0,0.0,4
+51002,Universitas Sarjanawiyata Tamansiswa,4,0,0.0,3
+51010,Universitas Kristen Immanuel,4,0,0.0,2
+21010,Universitas Muhammadiyah Bengkulu,4,1,0.25,3
+41034,Universitas Widyatama,4,0,0.0,4
+51025,Universitas Jenderal Achmad Yani Yogyakarta,4,0,0.0,3
+21027,Universitas Katolik Musi Charitas,4,0,0.0,3
+51021,Universitas Alma Ata,4,1,0.25,3
+91064,Universitas Muhammadiyah Sinjai,4,0,0.0,4
+91071,Universitas Muhammadiyah Mamuju,4,0,0.0,3
+101002,Universitas Muhammadiyah Sumatera Barat,3,0,0.0,3
+81047,Universitas PGRI Mahadewa Indonesia,3,1,0.3333,1
+41097,Universitas Sebelas April,3,0,0.0,3
+81046,Universitas Bali Internasional,3,0,0.0,3
+81035,Universitas Hamzanwadi,3,0,0.0,1
+81043,Universitas Triatma Mulya,3,0,0.0,2
+91061,Universitas Muhammadiyah Bulukumba,3,0,0.0,3
+61052,Universitas Muhammadiyah Pekajangan Pekalongan,3,0,0.0,3
+61055,Universitas Kusuma Husada Surakarta,3,0,0.0,3
+41104,Universitas Logistik dan Bisnis Internasional,3,0,0.0,2
+161014,Universitas Ichsan Gorontalo,3,0,0.0,2
+61011,Universitas Pekalongan,3,0,0.0,2
+61003,Universitas 17 Agustus 1945 Semarang,3,0,0.0,3
+51024,Universitas Amikom Yogyakarta,3,0,0.0,2
+21001,Universitas Muhammadiyah Palembang,3,0,0.0,3
+2015,Institut Teknologi Bacharuddin Jusuf Habibie,3,1,0.3333,2
+61050,Universitas Muhammadiyah Kudus,3,0,0.0,2
+61071,Universitas Pignatelli Triputra,3,1,0.3333,3
+61049,Universitas Ivet,3,0,0.0,3
+61040,Universitas Ma'arif Nahdlatul Ulama Kebumen,3,0,0.0,2
+61041,Universitas Nahdlatul Ulama Al Ghazali Cilacap,3,0,0.0,3
+61042,Universitas Peradaban,3,0,0.0,3
+61013,Universitas Pancasakti Tegal,3,0,0.0,3
+21034,Universitas Muhammadiyah Pringsewu,3,0,0.0,3
+52005,Institut Teknologi Yogyakarta,3,0,0.0,2
+71011,Universitas Wijaya Putra,3,1,0.3333,2
+71025,Universitas Merdeka Malang,3,0,0.0,3
+71038,Universitas Panca Marga,3,0,0.0,3
+41070,Universitas Faletehan,3,0,0.0,3
+41061,Universitas Muhammadiyah Tasikmalaya,3,0,0.0,2
+41082,Universitas Global Jakarta,3,0,0.0,3
+41074,Universitas Bina Insani,3,0,0.0,1
+141001,Universitas Muhammadiyah Sorong,3,0,0.0,2
+151002,Universitas Flores,3,0,0.0,2
+12009,Institut Pendidikan Tapanuli Selatan,3,0,0.0,3
+111018,Universitas Darwan Ali,3,0,0.0,2
+111009,Universitas Muhammadiyah Palangka Raya,3,0,0.0,3
+111033,Universitas Muhammadiyah Sampit,3,2,0.6667,2
+71061,Universitas Tribhuwana Tungga Dewi,3,0,0.0,2
+91045,Universitas Fajar,3,0,0.0,2
+11009,Universitas Katolik Santo Thomas,3,0,0.0,3
+81009,Universitas Hindu Indonesia,3,0,0.0,1
+91023,Universitas Andi Djemma Palopo,3,0,0.0,3
+71108,Universitas Anwar Medika,3,0,0.0,2
+32021,Institut Teknologi Calvin,3,0,0.0,2
+11060,Universitas Mikroskil,3,0,0.0,3
+92019,Institut Teknologi dan Bisnis Maritim Balik Diwa,3,0,0.0,3
+41023,Universitas Galuh,3,0,0.0,2
+31010,Universitas Kristen Krida Wacana,3,0,0.0,2
+71070,Universitas Islam Balitar,3,0,0.0,2
+31009,Universitas Kristen Indonesia,3,0,0.0,2
+41024,Universitas Garut,3,0,0.0,2
+41030,Universitas Suryakancana,3,0,0.0,3
+61048,Universitas Harapan Bangsa,2,0,0.0,2
+61058,Universitas Sains dan Teknologi Komputer,2,0,0.0,1
+152007,Institut Pendidikan Soe,2,0,0.0,2
+61018,Universitas Widya Dharma,2,0,0.0,2
+31075,Universitas IPWIJA,2,0,0.0,2
+81008,Universitas Panji Sakti Singaraja,2,0,0.0,1
+72041,Institut Sains Teknologi dan Kesehatan Insan Cendekia Husada Bojonegoro,2,0,0.0,1
+72023,Institut Teknologi dan Bisnis Asia Malang,2,0,0.0,2
+32017,Institut Ilmu Sosial dan Manajemen STIAMI,2,0,0.0,1
+41008,Universitas Pasundan,2,0,0.0,2
+101031,Universitas Muhammadiyah Jambi,2,0,0.0,2
+92024,Institut Sains Teknologi dan Kesehatan 'Aisyiyah Kendari,2,0,0.0,2
+41020,Universitas Nusa Bangsa,2,0,0.0,2
+71010,Universitas Bhayangkara Surabaya,2,0,0.0,2
+12008,Institut Kesehatan Medistra Lubuk Pakam,2,0,0.0,2
+41029,Universitas Muhammadiyah Cirebon,2,0,0.0,2
+41025,Universitas Nurtanio,2,0,0.0,1
+161008,Universitas Muhammadiyah Luwuk,2,0,0.0,1
+61081,Universitas Muhammadiyah PKU Surakarta,2,0,0.0,1
+61083,Universitas Harkat Negeri,2,0,0.0,1
+61075,Universitas Sugeng Hartono,2,0,0.0,1
+41138,Universitas Muhammadiyah Ahmad Dahlan Cirebon,2,1,0.5,1
+42013,Institut Pendidikan Indonesia Garut,2,0,0.0,2
+61010,Universitas Tunas Pembangunan Surakarta (UTP),2,0,0.0,2
+42017,Institut Kesehatan Rajawali,2,0,0.0,2
+161018,Universitas Muhammadiyah Gorontalo,2,0,0.0,2
+41094,Universitas Medika Suherman,2,0,0.0,2
+21039,Universitas PGRI Silampari,2,0,0.0,2
+31003,Universitas Islam Jakarta,2,0,0.0,1
+101051,Universitas Mercubaktijaya,2,1,0.5,2
+102002,Institut Teknologi Padang,2,0,0.0,2
+52007,Institut Teknologi Dirgantara Adisutjipto,2,0,0.0,2
+41119,Universitas Bani Saleh,2,0,0.0,1
+21032,Universitas Bina Insan,2,0,0.0,1
+51020,Universitas Respati Yogyakarta,2,0,0.0,2
+161026,Universitas Muhammadiyah Manado,2,0,0.0,2
+101001,Universitas Bung Hatta,2,0,0.0,1
+91074,Universitas Teknologi Akba Makassar,2,1,0.5,2
+82016,Institut Teknologi dan Pendidikan Markandeya Bali,2,0,0.0,2
+81045,Universitas Pendidikan Mandalika,2,0,0.0,2
+21035,Universitas Muhammadiyah Kotabumi,2,0,0.0,2
+91058,Universitas Muhammadiyah Sidenreng Rappang,2,0,0.0,2
+101045,Universitas Muhammadiyah Muara Bungo,2,0,0.0,2
+82010,Institut Teknologi dan Bisnis STIKOM Bali,2,0,0.0,2
+81040,Universitas Bumigora,2,0,0.0,2
+112010,Institut Teknologi dan Kesehatan Muhammadiyah Kalimantan Barat,2,0,0.0,2
+71093,Universitas Billfath,2,0,0.0,2
+11063,Universitas Nias,2,0,0.0,1
+71081,Universitas KH. A. Wahab Hasbullah,2,0,0.0,2
+11012,Universitas Dharmawangsa,2,0,0.0,2
+32009,Institut Bisnis Dan Informatika Kwik Kian Gie,2,1,0.5,2
+41003,Universitas Islam Nusantara,2,0,0.0,1
+114104,Institut Teknologi Kesehatan dan Sains Wiyata Husada Samarinda,2,0,0.0,2
+71034,Universitas Islam Jember,2,0,0.0,1
+92017,Institut Teknologi Kesehatan dan Sains Muhammadiyah Sidrap,2,0,0.0,1
+91006,Universitas Dayanu Ikhsanuddin,2,0,0.0,2
+91003,Universitas Kristen Indonesia Paulus,2,1,0.5,2
+31055,Universitas Trilogi,2,0,0.0,2
+31087,Universitas Bio Scientia Internasional Indonesia,2,0,0.0,1
+81032,Universitas Nahdlatul Ulama Nusa Tenggara Barat,2,0,0.0,2
+72002,Institut Teknologi Adhi Tama Surabaya,2,0,0.0,2
+71040,Universitas Islam Kadiri,2,0,0.0,2
+41075,Universitas Catur Insan Cendekia,2,0,0.0,2
+41066,Universitas Halim sanusi,2,1,0.5,2
+71023,Universitas Darul ulum,2,0,0.0,2
+151003,Universitas Kristen Artha Wacana,2,1,0.5,1
+41067,Universitas Nusa Putra,2,0,0.0,2
+41083,Universitas Persatuan Islam,2,0,0.0,1
+151008,Universitas Nusa Nipa,1,0,0.0,1
+61063,Universitas Bhamada Slawi,1,0,0.0,1
+151009,Universitas Tribuana Kalabahi,1,0,0.0,1
+161002,Universitas Klabat,1,0,0.0,1
+62007,Institut Teknologi dan Bisnis Semarang,1,0,0.0,1
+62011,Institut Teknologi Bisnis dan Kesehatan Bhakti Putra Bangsa Indonesia,1,0,0.0,1
+61066,Universitas Muhammadiyah Klaten,1,0,0.0,1
+61070,Universitas Muhammadiyah Karanganyar,1,0,0.0,1
+61053,Universitas An Nuur,1,1,1.0,1
+101032,Universitas Fort De Kock,1,0,0.0,1
+101039,Universitas PGRI Sumatera Barat,1,0,0.0,1
+91067,Universitas Mega Buana Palopo,1,0,0.0,1
+91072,Universitas Lamappapoleonro,1,1,1.0,1
+101053,Universitas Syedza Saintika,1,0,0.0,1
+81039,Universitas Bali Dwipa,1,0,0.0,1
+101046,Universitas Prima Nusantara Bukittinggi,1,0,0.0,1
+82009,Institut Teknologi dan Kesehatan Bali,1,0,0.0,1
+91053,Universitas Muslim Maros,1,0,0.0,1
+61024,Universitas Surakarta,1,0,0.0,1
+62004,Institut Teknologi Dan Sains Nahdlatul Ulama Pekalongan,1,0,0.0,1
+61046,Universitas Nasional Karangturi Semarang,1,0,0.0,1
+61035,Universitas Boyolali,1,1,1.0,1
+61079,Universitas Tiga Serangkai,1,0,0.0,1
+42002,Institut Teknologi Nasional Bandung,1,0,0.0,1
+41123,Universitas Santo Borromeus,1,0,0.0,1
+171050,Universitas Rokania,1,0,0.0,1
+2010,Institut Seni Budaya Indonesia Bandung,1,0,0.0,1
+2016,Institut Seni Indonesia Bali,1,0,0.0,1
+21028,Universitas Teknokrat Indonesia,1,0,0.0,1
+51028,Universitas Teknologi Digital Indonesia,1,0,0.0,1
+21009,Universitas Malahayati,1,0,0.0,1
+21008,Universitas Tridinanti,1,0,0.0,1
+21002,Universitas Muhammadiyah Lampung,1,0,0.0,1
+41143,Universitas Sains Indonesia,1,0,0.0,1
+42001,Institut Manajemen Koperasi Indonesia,1,0,0.0,1
+42018,Institut Teknologi dan Bisnis Bina Sarana Global,1,0,0.0,1
+161011,Universitas Katolik De La Salle,1,0,0.0,1
+22011,Institut Teknologi Pagar Alam,1,0,0.0,1
+51008,Universitas Widya Mataram,1,0,0.0,1
+21052,Universitas Muhammadiyah Ahmad Dahlan Palembang,1,0,0.0,1
+22001,Institut Informatika Dan Bisnis Darmajaya,1,1,1.0,1
+31026,Universitas Yarsi,1,1,1.0,1
+31021,Universitas Islam As-syafiiyah,1,0,0.0,1
+31018,Universitas Borobudur,1,0,0.0,1
+31012,Universitas Nasional,1,0,0.0,1
+111008,Universitas Kutai Kartanegara Tenggarong,1,0,0.0,1
+32008,Institut Sains Dan Teknologi Al-Kamal,1,0,0.0,1
+71066,Universitas Islam Majapahit,1,0,0.0,1
+121003,Universitas Kristen Indonesia Maluku,1,0,0.0,1
+111035,Universitas PGRI Pontianak,1,0,0.0,1
+114105,Institut Sains Dan Bisnis Internasional Singkawang,1,0,0.0,1
+12007,Institut Kesehatan Deli Husada Deli Tua,1,0,0.0,1
+111034,Universitas PGRI Kalimantan,1,0,0.0,1
+111022,Universitas Nahdlatul Ulama Kalimantan Barat,1,0,0.0,1
+111028,Universitas Oso,1,0,0.0,1
+111019,Universitas Kaltara,1,0,0.0,1
+111021,Universitas Nahdlatul Ulama Kalimantan Selatan,1,0,0.0,1
+121018,Universitas Pasifik Morotai,1,0,0.0,1
+41047,Universitas Wanita Internasional,1,0,0.0,1
+41051,Universitas Muhammadiyah Tangerang,1,0,0.0,1
+41087,Universitas 'Aisyiyah Bandung,1,0,0.0,1
+141002,Universitas Sains Dan Teknologi Jayapura,1,0,0.0,1
+41010,Universitas 17 Agustus 1945 Cirebon,1,0,0.0,1
+41089,Universitas Cipasung Tasikmalaya,1,0,0.0,1
+131013,Universitas Bina Bangsa Getsempena,1,0,0.0,1
+71037,Universitas Bondowoso,1,1,1.0,1
+131004,Universitas Muhammadiyah Aceh,1,0,0.0,1
+41044,Universitas Sangga Buana,1,0,0.0,1
+62015,Institut Teknologi dan Bisnis Adias,1,0,0.0,1
+62012,Institut Teknologi Sains dan Kesehatan Sugeng Hartono,1,0,0.0,1
+121021,Universitas Nahdlatul Ulama Maluku Utara,1,0,0.0,1
+121024,Universitas Banda Naira,1,0,0.0,1
+71094,Universitas Nurul Jadid,1,0,0.0,1
+32011,Institut Keuangan-Perbankan Dan Informatika Asia Perbanas,1,1,1.0,1
+32034,Institut Tarumanagara,1,0,0.0,1
+32031,Institut Pariwisata Trisakti,1,0,0.0,1
+32025,Institut Komunikasi Dan Bisnis LSPR,1,0,0.0,1
+11029,Universitas Tjut Nyak Dhien,1,0,0.0,1
+11055,Universitas Battuta,1,1,1.0,1
+91081,Universitas Karya Persada Muna,1,0,0.0,1
+11017,Universitas Alwashliyah,1,0,0.0,1
+11061,Universitas Nias Raya,1,0,0.0,1
+71102,Universitas Muhammadiyah Madiun,1,0,0.0,1
+71106,Universitas PGRI Argopuro Jember,1,0,0.0,1
+71084,Universitas Islam Raden Rahmat,1,0,0.0,1
+71087,Universitas Wahidiyah,1,0,0.0,1
+111004,Universitas Panca Bhakti,1,0,0.0,1
+11073,Universitas Senior Medan,1,0,0.0,1
+11069,Universitas Royal,1,0,0.0,1
+71111,Universitas Insan Budi Utomo,1,0,0.0,1
+71109,Universitas Bina Sehat PPNI Mojokerto,1,0,0.0,1
+31078,Universitas Siber Indonesia,1,0,0.0,1
+31063,Universitas Prasetiya Mulya,1,1,1.0,1
+11004,Universitas Pembangunan Panca Budi,1,0,0.0,1
+71118,Universitas PGRI Delta,1,0,0.0,1
+81005,Universitas Dwijendra,1,0,0.0,1
+31083,Universitas Ary Ginanjar,1,0,0.0,1
+31059,Universitas Mohammad Husni Thamrin Jakarta,1,0,0.0,1
+92018,Institut Kesehatan dan Bisnis Kurnia Jaya Persada,1,0,0.0,1
+71128,Universitas Sunan Gresik,1,0,0.0,1
+71123,Universitas PGRI Mpu Sindok,1,0,0.0,1
+31056,Universitas Sampoerna,1,1,1.0,1
+101003,Universitas Ekasakti,1,0,0.0,1
+92012,Institut Ilmu Kesehatan Pelamonia Kesdam XIV/ Hasanuddin,1,0,0.0,1
+82019,Institut Bisnis dan Teknologi Indonesia,1,1,1.0,1

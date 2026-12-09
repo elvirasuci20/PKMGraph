@@ -1,0 +1,137 @@
+====================================================================== 
+1. IKHTISAR & KUALITAS DATA
+ ======================================================================
+Baris x kolom: (12178, 18) | project_id unik: True
+Missing value: tidak ada
+Institusi (kode): 539 | (nama): 552
+Skema: 8 -> ['PKM-K', 'PKM-KC', 'PKM-KI', 'PKM-PI', 'PKM-PM', 'PKM-RE', 'PKM-RSH', 'PKM-VGK']
+Kode institusi dengan >1 nama: 13 | nama dengan >1 kode: 0  (gunakan institution_code sebagai kunci)
+institution_code != institution_code_source: 114 baris
+Judul identik (setelah dinormalisasi): 0 baris
+
+Target per tahun:
+      n_proyek  n_finalis    rate  split
+year                                    
+2022      1432        321  0.2242  train
+2023      4854        461  0.0950  train
+2024      3421        456  0.1333  train
+2025      1470        366  0.2490    val
+2026      1001        365  0.3646   test
+
+PERHATIAN: proporsi finalis bergeser antar tahun (9.5% s.d. 36.5%); train=12.8%, val=24.9%, test=36.5%. Pakai metrik yang peka terhadap prevalensi (PR-AUC, ROC-AUC, kalibrasi) dan jangan hanya accuracy.
+
+====================================================================== 
+2. SKEMA PKM
+ ======================================================================
+         n_proyek  n_finalis    rate
+scheme                              
+PKM-KI        251         81  0.3227
+PKM-VGK       338         97  0.2870
+PKM-PI        433         91  0.2102
+PKM-KC       1181        234  0.1981
+PKM-PM       1900        308  0.1621
+PKM-RSH      2039        328  0.1609
+PKM-K        2139        322  0.1505
+PKM-RE       3897        508  0.1304
+
+====================================================================== 
+3. INSTITUSI
+ ======================================================================
+Proyek per institusi: median=5, rata-rata=22.6, maks=659
+Institusi dengan >=1 finalis: 188 dari 539; tanpa finalis sama sekali: 351
+Top-10 institusi (berdasar jumlah finalis) menyumbang 50.0% finalis
+Top-20 institusi (berdasar jumlah finalis) menyumbang 64.7% finalis
+Top-50 institusi (berdasar jumlah finalis) menyumbang 84.2% finalis
+
+Prior institusi (dari train saja, smoothing) -> kemampuan membedakan finalis di split lain:
+          n  persen_institusi_terlihat_di_train  auc_prior_institusi
+split                                                               
+val    1470                                96.8                0.541
+test   1001                                97.2                0.745
+AUC 0.5 = acak. Nilai jauh di atas 0.5 berarti identitas institusi sudah informatif (fitur penting untuk graf).
+
+====================================================================== 
+4. JUDUL PROYEK
+ ======================================================================
+pimnas_qualified         0       1
+title_chars count  10209.0  1969.0
+            mean     123.0   134.3
+            std       30.0    25.3
+            min        6.0    20.0
+            25%      105.0   120.0
+            50%      128.0   138.0
+            75%      145.0   151.0
+            max      197.0   202.0
+title_words count  10209.0  1969.0
+            mean      15.8    17.0
+            std        3.6     2.9
+            min        1.0     3.0
+            25%       14.0    15.0
+            50%       17.0    18.0
+            75%       19.0    19.0
+            max       25.0    22.0
+AUC panjang judul (kata) terhadap finalis: 0.587
+
+Kata lebih khas judul FINALIS:
+               log_odds  n_judul_finalis  n_judul_non
+penghantaran      1.390               29           38
+integrasi         1.112               42           73
+kecerdasan        1.111               19           33
+resiliensi        1.070               21           38
+tunanetra         1.068               32           58
+biodegradable     1.039               30           56
+lipid             1.000               18           35
+terintegrasi      0.995              125          250
+therapy           0.989               26           51
+emas              0.948               22           45
+tanpa             0.945               18           37
+with              0.916               17           36
+kemandirian       0.901               28           60
+teori             0.896               19           41
+machine           0.895               38           82
+
+Kata lebih khas judul NON-FINALIS:
+              log_odds  n_judul_finalis  n_judul_non
+gizi            -3.310                0           70
+permen          -2.152                1           66
+tepung          -1.846                2           81
+antidiabetes    -1.441                2           54
+keuangan        -1.441                2           54
+pulau           -1.441                2           54
+kaya            -1.166                4           74
+kadar           -1.027                6           93
+sehat           -1.020               10          149
+informasi       -1.007                3           49
+penyebab        -0.992                5           76
+fungsional      -0.992                5           76
+rumput          -0.990                4           62
+jerawat         -0.966                3           47
+pelatihan       -0.950               10          139
+Catatan: asosiasi kata bersifat deskriptif dan tercampur dengan efek skema/tahun; jangan dibaca sebagai sebab.
+
+====================================================================== 
+5. SKOR KEMIRIPAN TEMA PIMNAS (theme_cos_sim)
+ ======================================================================
+Proyek dengan skor: 12178 dari 12178
+      mean_finalis  mean_non  auc_dalam_tahun
+year                                         
+2022        0.2058    0.2186           0.4733
+2023        0.2110    0.2047           0.5166
+2024        0.1828    0.1761           0.5086
+2025        0.1830    0.1805           0.5024
+2026        0.1917    0.2228           0.4355
+AUC gabungan skor mentah: 0.497 | skor z dalam-tahun: 0.494
+Korelasi skor dengan panjang judul (kata): -0.018
+AUC ~0.5 berarti skor tema sendirian hampir tidak membedakan finalis; tetap bisa berguna bersama fitur lain.
+
+====================================================================== 
+6. PEMERIKSAAN SPLIT / KEBOCORAN
+ ======================================================================
+Split konsisten dengan tahun (train 2022-24, val 2025, test 2026): True
+val: 303 institusi, 47 proyek dari institusi yang tidak ada di train
+test: 222 institusi, 28 proyek dari institusi yang tidak ada di train
+val: 0 judul identik dengan judul di train
+test: 0 judul identik dengan judul di train
+Pelajaran untuk modeling: jangan acak split; pakai pembagian waktu, dan hitung fitur institusi (mis. rate historis) hanya dari train.
+
+Selesai. Grafik: eda\figures | Tabel: eda\tables | Ringkasan: eda\eda_summary.txt
