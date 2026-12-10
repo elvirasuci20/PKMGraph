@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
+from sklearn.cluster import HDBSCAN, KMeans
 from sklearn.metrics import silhouette_score
 
 REPO_DIR = Path(".")
@@ -21,7 +21,8 @@ SCHEMES = ["K", "KC", "KI", "PI", "PM", "RE", "RSH", "VGK"]
 EMB_DIM = 384
 SMOOTH_A = 5.0        
 NEUTRAL_PRIOR = 0.5   
-K_GRID = "10,20,30,40,50,60,70,80,90,100"
+K_GRID = "10,15,20,30,40,50,60,70,80,90,100"      # K-Means: jumlah topik
+MCS_GRID = "10,15,20,30,40,50,60,70,80,90,100"    # HDBSCAN: anggota minimal per topik
 EXPECTED = {"n_projects": 12178, "n_finalists": 1969,
             "per_year": {2022: (1432, 321), 2023: (4854, 461), 2024: (3421, 456),
                          2025: (1470, 366), 2026: (1001, 365)}}
@@ -126,23 +127,67 @@ def check_no_future_labels(df, inst_col):
     log("Uji kebocoran fitur institusi: OK (label tahun >= Y tidak mempengaruhi fitur tahun Y)")
     return True
 
-def sweep_k(E_train, ks, seed):
-    """Silhouette (cosine) tiap K, hanya pada embedding train. Setelan KMeans sama dengan fit_topics."""
-    rows = []
-    for k in ks:
-        km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(E_train)
-        rows.append(dict(k=k, inertia=round(float(km.inertia_), 1),
-                         silhouette=float(silhouette_score(E_train, km.labels_, metric="cosine"))))
-    return pd.DataFrame(rows)
-
-def fit_topics(E_train, k, seed):
-    km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(E_train)
-    C = km.cluster_centers_.astype("float32")
+def normalize_rows(C):
+    C = np.asarray(C, dtype="float32")
     return C / np.clip(np.linalg.norm(C, axis=1, keepdims=True), 1e-12, None)
 
 def assign_topics(E, C):
     S = E @ C.T
     return S.argmax(1), S.max(1)
+
+def umap_reduce(E, n_components, min_dist, seed):
+    import umap
+    return umap.UMAP(n_components=n_components, n_neighbors=15, min_dist=min_dist,
+                     metric="cosine", random_state=seed).fit_transform(E)
+
+def compare_topic_methods(E_train, ks, mcs_list, seed):
+    """K-Means vs UMAP+HDBSCAN, train saja, tanpa label. Skor pemilihan = silhouette cosine di ruang 384-d
+    setelah SEMUA judul ditempel ke centroid terdekat (persis seperti yang dipakai di graf)."""
+    Z = umap_reduce(E_train, 10, 0.0, seed)
+    rows, models = [], []
+
+    def add(method, param, labels, C):
+        full = assign_topics(E_train, C)[0]
+        sil = (float(silhouette_score(E_train, full, metric="cosine"))
+               if len(np.unique(full)) > 1 else np.nan)
+        rows.append(dict(method=method, param=param, n_topics=len(C),
+                         noise_pct=round(100 * float((labels < 0).mean()), 1), silhouette=sil))
+        models.append((labels, C))
+        log(f"  {method} {param}: topik={len(C)}, noise={rows[-1]['noise_pct']}%, silhouette={sil:.4f}")
+
+    for k in ks:
+        km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(E_train)
+        add("kmeans", k, km.labels_, normalize_rows(km.cluster_centers_))
+    for m in mcs_list:
+        labels = HDBSCAN(min_cluster_size=m, min_samples=10, copy=True).fit_predict(Z)
+        ids = np.unique(labels[labels >= 0])
+        if len(ids) < 2:
+            log(f"  hdbscan {m}: kurang dari 2 klaster, dilewati")
+            continue
+        add("hdbscan", m, labels, normalize_rows([E_train[labels == c].mean(0) for c in ids]))
+    return pd.DataFrame(rows), models
+
+def plot_topics(E_train, res, models, chosen, path, seed):
+    """Gambar UMAP 2D: setelan terbaik tiap metode. Hanya ilustrasi, bukan dasar pemilihan."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    Z2 = umap_reduce(E_train, 2, 0.1, seed)
+    best = res.groupby("method")["silhouette"].idxmax().sort_values(ascending=False)
+    fig, axes = plt.subplots(1, len(best), figsize=(7 * len(best), 6), squeeze=False)
+    for ax, i in zip(axes[0], sorted(best)):
+        r, labels = res.loc[i], models[i][0]
+        noise = labels < 0
+        ax.scatter(*Z2[noise].T, s=2, c="lightgray")
+        ax.scatter(*Z2[~noise].T, s=2, c=labels[~noise] % 20, cmap="tab20", vmin=0, vmax=19)
+        ax.set_title(f"{r.method} {r.param}: {r.n_topics} topik, noise {r.noise_pct:.0f}%, "
+                     f"sil {r.silhouette:.3f}" + (" (terpilih)" if i == chosen else ""))
+        ax.set_xticks([]); ax.set_yticks([])
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+    log(f"Gambar UMAP: {path}")
 
 def topic_keywords(titles, topic_id, k, top=6):
     """Kata paling khas per topik (lift dokumen), hanya untuk interpretasi/visualisasi."""
@@ -197,8 +242,8 @@ def write_report(path, df, cfg, X, ic, miss, coverage, sizes, kw, emb_model, arg
                    ["Uji kebocoran label", "lolos" if leak_ok else "GAGAL"]]), "",
          md_table(["Split", "Proyek dari institusi yang punya riwayat"],
                   [[k, f"{v:.1%}"] for k, v in coverage.items()]), "",
-         "## 4. Topik (K-Means pada embedding judul train)", "",
-         f"- Pemilihan K: {cfg['k_selection']}",
+         "## 4. Topik (dipelajari dari embedding judul train)", "",
+         f"- Metode terpilih: {cfg['k_selection']}",
          f"- Jumlah topik **K = {args.n_topics}**, topik kosong di train: **{int((sizes['train'] == 0).sum())}**",
          f"- Ukuran topik di train (min / median / maks): **{sizes['train'].min()} / {int(sizes['train'].median())} / "
          f"{sizes['train'].max()}** proyek",
@@ -223,10 +268,11 @@ def main():
     ap.add_argument("--institution-col", default="institution_code",
                     choices=["institution_code", "institution_code_source"],
                     help="institution_code = kode terekonsiliasi (utama); *_source = kode asli (analisis sensitivitas)")
-    ap.add_argument("--n-topics", type=int, default=None, help="kosongkan = pilih otomatis lewat silhouette")
     ap.add_argument("--smooth", type=float, default=SMOOTH_A)
     ap.add_argument("--seed", type=int, default=SEED)
-    ap.add_argument("--k-grid", default=K_GRID, help="kandidat K yang diuji (train saja)")
+    ap.add_argument("--k-grid", default=K_GRID)
+    ap.add_argument("--mcs-grid", default=MCS_GRID)
+    ap.add_argument("--figure", type=Path, default=REPO_DIR / "eda" / "figures" / "08_umap_topik.png")
     args = ap.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -242,19 +288,18 @@ def main():
     tl_mu, tl_sd = fit_scaler(df.loc[train, "title_words"].to_numpy())
     df["title_len_z"] = (df["title_words"] - tl_mu[0]) / tl_sd[0]
 
-    if args.n_topics is None:
-        ks = [int(k) for k in args.k_grid.split(",")]
-        sw = sweep_k(E[train], ks, args.seed)
-        sw.to_csv(out / "topic_k_sweep.csv", index=False)
-        args.n_topics = int(sw.loc[sw["silhouette"].idxmax(), "k"])
-        k_method = f"silhouette tertinggi dari K={ks} (train saja)"
-        log("Sweep K topik (train saja):\n" + sw.to_string(index=False))
-        log(f"K terpilih: {args.n_topics}")
-        if args.n_topics in (min(ks), max(ks)):
-            log("PERINGATAN: K terpilih ada di ujung grid; pertimbangkan memperlebar --k-grid")
-    else:
-        k_method = "ditetapkan manual lewat --n-topics"
-    C = fit_topics(E[train], args.n_topics, args.seed)
+    log("Bandingkan metode topik (train saja):")
+    res, models = compare_topic_methods(E[train], [int(v) for v in args.k_grid.split(",")],
+                                        [int(v) for v in args.mcs_grid.split(",")], args.seed)
+    res.to_csv(out / "topic_method_comparison.csv", index=False)
+    chosen = int(res["silhouette"].idxmax())
+    best = res.loc[chosen]
+    C = models[chosen][1]
+    args.n_topics = len(C)
+    k_method = (f"{best.method} (parameter {best.param}), silhouette tertinggi = {best.silhouette:.4f}, "
+                f"noise {best.noise_pct}%")
+    log(f"Terpilih: {k_method} -> {args.n_topics} topik")
+    plot_topics(E[train], res, models, chosen, args.figure, args.seed)
     topic_id, topic_sim = assign_topics(E, C)
     df["topic_id"], df["topic_sim"] = topic_id, topic_sim
     kw = topic_keywords(df.loc[train, "title_norm"].reset_index(drop=True), topic_id[train], args.n_topics)

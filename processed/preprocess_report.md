@@ -1,5 +1,7 @@
 # Laporan Preprocessing PKMGraph
 
+Dibuat otomatis oleh `preprocess_pkmgraph.py` pada 10-12-2026.
+
 ## 1. Ringkasan data
 
 | Split | Tahun | Proyek | Finalis | % Finalis |
@@ -38,27 +40,32 @@
 | val | 96.8% |
 | test | 97.7% |
 
-## 4. Topik (K-Means pada embedding judul train)
+## 4. Topik (dipelajari dari embedding judul train)
 
-- Pemilihan K: silhouette tertinggi dari K=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100] (train saja)
-- Jumlah topik **K = 10**, topik kosong di train: **0**
-- Ukuran topik di train (min / median / maks): **589 / 1004 / 1134** proyek
+- Metode terpilih: kmeans (parameter 15), silhouette tertinggi = 0.0863, noise 0.0%
+- Jumlah topik **K = 15**, topik kosong di train: **0**
+- Ukuran topik di train (min / median / maks): **354 / 626 / 914** proyek
 - Proyek val/test ditempel ke centroid hasil train (tidak ada refit)
 
 <details><summary>Kata kunci tiap topik</summary>
 
 | Topik | Proyek train | Kata kunci |
 |---|---|---|
-| 0 | 974 | tio, material, komposit, karbon, sintesis, logam |
-| 1 | 1116 | pkk, ekonomi, budaya, masyarakat, sosial, indonesia |
-| 2 | 1031 | bakteri, antibakteri, senyawa, tanaman, aktivitas, antioksidan |
-| 3 | 848 | mental, kekerasan, seksual, remaja, perilaku, self |
-| 4 | 952 | makanan, edible, kopi, sehat, buah, pangan |
-| 5 | 1019 | pembelajaran, augmented, literasi, reality, matematika, siswa |
-| 6 | 1054 | pertanian, waste, berkelanjutan, energi, sampah, air |
-| 7 | 1134 | penyembuhan, tikus, vivo, luka, kanker, patch |
-| 8 | 990 | monitoring, things, internet, iot, pendeteksi, sensor |
-| 9 | 589 | kabupaten, desa, pemanfaatan, daun, upaya, limbah |
+| 0 | 547 | delivery, antikanker, kanker, payudara, sel, tikus |
+| 1 | 511 | kabupaten, desa, daun, pemanfaatan, ekstrak, limbah |
+| 2 | 418 | melitus, antidiabetes, mellitus, diabetes, ulkus, kolesterol |
+| 3 | 354 | ikan, nelayan, lele, pakan, laut, tulang |
+| 4 | 687 | monitoring, things, machine, internet, pendeteksi, sensor |
+| 5 | 914 | pembelajaran, augmented, matematika, siswa, literasi, reality |
+| 6 | 710 | tio, ion, zno, komposit, baterai, katalis |
+| 7 | 626 | solar, water, listrik, energi, air, surya |
+| 8 | 767 | kekerasan, mental, seksual, remaja, diri, self |
+| 9 | 546 | staphylococcus, antibakteri, bakteri, penyebab, vitro, senyawa |
+| 10 | 846 | pertanian, waste, eco, ekonomi, berkelanjutan, pemberdayaan |
+| 11 | 859 | edible, buah, tanaman, kelapa, antioksidan, organik |
+| 12 | 584 | keuangan, umkm, platform, digital, sosial, kota |
+| 13 | 759 | suku, tradisi, budaya, wisata, kearifan, pkk |
+| 14 | 579 | mask, wajah, rambut, aromaterapi, jerawat, spray |
 
 </details>
 
