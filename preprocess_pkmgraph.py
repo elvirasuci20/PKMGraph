@@ -21,8 +21,8 @@ SCHEMES = ["K", "KC", "KI", "PI", "PM", "RE", "RSH", "VGK"]
 EMB_DIM = 384
 SMOOTH_A = 5.0        
 NEUTRAL_PRIOR = 0.5   
-K_GRID = "10,15,20,30,40,50,60,70,80,90,100"      # K-Means: jumlah topik
-MCS_GRID = "10,15,20,30,40,50,60,70,80,90,100"    # HDBSCAN: anggota minimal per topik
+K_GRID = "10,15,20,30,40,50,60,70,80,90,100"      
+MCS_GRID = "10,15,20,30,40,50,60,70,80,90,100"    
 EXPECTED = {"n_projects": 12178, "n_finalists": 1969,
             "per_year": {2022: (1432, 321), 2023: (4854, 461), 2024: (3421, 456),
                          2025: (1470, 366), 2026: (1001, 365)}}
@@ -362,7 +362,7 @@ def main():
     np.save(out / "topic_centroids.npy", C)
     cols_keep = ["project_id", "year", "split", ic, "institution_name", "scheme", "scheme_code", "scheme_id",
                  "funding_title", "title_norm", "title_words", "topic_id", "topic_sim", "pimnas_qualified"]
-    cols_keep += [c for c in ("theme_cos_sim", "theme_cos_sim_z") if c in df.columns]  # hanya untuk analisis tema
+    cols_keep += [c for c in ("theme_cos_sim", "theme_cos_sim_z") if c in df.columns]  
     df[cols_keep].to_csv(out / "project_table.csv", index=False, encoding="utf-8-sig")
     cfg = dict(seed=args.seed, institution_col=ic, n_topics=args.n_topics, k_selection=k_method, smooth_a=args.smooth,
                neutral_prior=NEUTRAL_PRIOR, embedding_model=emb_model, embedding_dim=EMB_DIM, schemes=SCHEMES,
