@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "institution_col": "institution_code",
+  "n_topics": 10,
+  "k_selection": "silhouette tertinggi dari K=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100] (train saja)",
+  "smooth_a": 5.0,
+  "neutral_prior": 0.5,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 384,
+  "schemes": [
+    "K",
+    "KC",
+    "KI",
+    "PI",
+    "PM",
+    "RE",
+    "RSH",
+    "VGK"
+  ],
+  "train_years": [
+    2022,
+    2023,
+    2024
+  ],
+  "split": {
+    "2022": "train",
+    "2023": "train",
+    "2024": "train",
+    "2025": "val",
+    "2026": "test"
+  },
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "scaler": {
+    "title_words": {
+      "mean": [
+        15.738951272277738
+      ],
+      "std": [
+        3.688143244191118
+      ]
+    },
+    "inst": {
+      "features": [
+        "inst_log_n_prior",
+        "rate_smooth"
+      ],
+      "mean": [
+        0.9985073233049202,
+        0.24892527585598845
+      ],
+      "std": [
+        1.186549304409048,
+        0.17279701407927545
+      ]
+    }
+  },
+  "n_project_features": 393,
+  "n_institutions": 539,
+  "note": "theme_cos_sim sengaja tidak dipakai sebagai fitur (Buku Saku terbit setelah pendanaan)"
+}

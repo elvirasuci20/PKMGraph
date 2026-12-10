@@ -1,0 +1,540 @@
+﻿institution_idx,institution_code,institution_name
+0,001001,Universitas Gadjah Mada
+1,001002,Universitas Indonesia
+2,001003,Universitas Sumatera Utara
+3,001004,Universitas Airlangga
+4,001005,Universitas Hasanuddin
+5,001006,Universitas Andalas
+6,001007,Universitas Padjadjaran
+7,001008,Universitas Diponegoro
+8,001009,Universitas Sriwijaya
+9,001010,Universitas Lambung Mangkurat
+10,001011,Universitas Syiah Kuala
+11,001012,Universitas Sam Ratulangi
+12,001013,Universitas Udayana
+13,001014,Universitas Nusa Cendana
+14,001015,Universitas Mulawarman
+15,001016,Universitas Mataram
+16,001017,Universitas Riau
+17,001018,Universitas Cenderawasih
+18,001019,Universitas Brawijaya
+19,001020,Universitas Jambi
+20,001021,Universitas Pattimura
+21,001022,Universitas Tanjungpura
+22,001023,Universitas Jenderal Soedirman
+23,001024,Universitas Palangka Raya
+24,001025,Universitas Jember
+25,001026,Universitas Lampung
+26,001027,Universitas Sebelas Maret
+27,001028,Universitas Tadulako
+28,001029,Universitas Halu Oleo
+29,001030,Universitas Bengkulu
+30,001031,Universitas Terbuka
+31,001032,Universitas Negeri Padang
+32,001033,Universitas Negeri Malang
+33,001034,Universitas Pendidikan Indonesia
+34,001035,Universitas Negeri Manado
+35,001036,Universitas Negeri Makassar
+36,001037,Universitas Negeri Jakarta
+37,001038,Universitas Negeri Yogyakarta
+38,001039,Universitas Negeri Surabaya
+39,001040,Universitas Negeri Medan
+40,001041,Universitas Negeri Semarang
+41,001042,Universitas Sultan Ageng Tirtayasa
+42,001043,Universitas Trunojoyo
+43,001044,Universitas Khairun
+44,001045,Universitas Papua
+45,001046,Universitas Malikussaleh
+46,001047,Universitas Negeri Gorontalo
+47,001048,Universitas Pendidikan Ganesha
+48,001049,Universitas Bangka Belitung
+49,001050,Universitas Borneo Tarakan
+50,001051,Universitas Musamus Merauke
+51,001052,Universitas Maritim Raja Ali Haji (UMRAH)
+52,001053,Universitas Samudra
+53,001054,Universitas Sulawesi Barat
+54,001055,Universitas Sembilanbelas November Kolaka
+55,001056,Universitas Tidar
+56,001057,Universitas Siliwangi
+57,001058,Universitas Teuku Umar
+58,001059,Universitas Pembangunan Nasional Veteran Jawa Timur
+59,001060,Universitas Timor
+60,001061,Universitas Pembangunan Nasional Veteran Jakarta
+61,001062,Universitas Pembangunan Nasional Veteran Yogyakarta
+62,001063,Universitas Singaperbangsa Karawang
+63,002001,Institut Teknologi Bandung
+64,002002,Institut Teknologi Sepuluh Nopember
+65,002003,Institut Pertanian Bogor
+66,002005,Institut Seni Indonesia Yogyakarta
+67,002007,Institut Seni Indonesia Denpasar
+68,002008,Institut Seni Indonesia Surakarta
+69,002010,Institut Seni Budaya Indonesia Bandung
+70,002013,Institut Teknologi Kalimantan
+71,002014,Institut Teknologi Sumatera
+72,002015,Institut Teknologi Bacharuddin Jusuf Habibie
+73,002016,Institut Seni Indonesia Bali
+74,011001,Universitas Islam Sumatera Utara
+75,011002,Universitas HKBP Nommensen
+76,011003,Universitas Muhammadiyah Sumatera Utara
+77,011004,Universitas Pembangunan Panca Budi
+78,011008,Universitas Medan Area
+79,011009,Universitas Katolik Santo Thomas
+80,011012,Universitas Dharmawangsa
+81,011014,Universitas Muhammadiyah Tapanuli Selatan
+82,011016,Universitas Asahan
+83,011017,Universitas Alwashliyah
+84,011027,Universitas Muslim Nusantara Al-Washliyah
+85,011029,Universitas Tjut Nyak Dhien
+86,011033,Universitas Prima Indonesia
+87,011055,Universitas Battuta
+88,011060,Universitas Mikroskil
+89,011061,Universitas Nias Raya
+90,011063,Universitas Nias
+91,011069,Universitas Royal
+92,011073,Universitas Senior Medan
+93,012005,Institut Teknologi Del
+94,012007,Institut Kesehatan Deli Husada Deli Tua
+95,012008,Institut Kesehatan Medistra Lubuk Pakam
+96,012009,Institut Pendidikan Tapanuli Selatan
+97,021001,Universitas Muhammadiyah Palembang
+98,021002,Universitas Muhammadiyah Lampung
+99,021004,Universitas Muhammadiyah Metro
+100,021008,Universitas Tridinanti
+101,021009,Universitas Malahayati
+102,021010,Universitas Muhammadiyah Bengkulu
+103,021016,Universitas PGRI Palembang
+104,021027,Universitas Katolik Musi Charitas
+105,021028,Universitas Teknokrat Indonesia
+106,021030,Universitas Sumatera Selatan
+107,021032,Universitas Bina Insan
+108,021034,Universitas Muhammadiyah Pringsewu
+109,021035,Universitas Muhammadiyah Kotabumi
+110,021036,Universitas Muhammadiyah Bangka Belitung
+111,021039,Universitas PGRI Silampari
+112,021052,Universitas Muhammadiyah Ahmad Dahlan Palembang
+113,022001,Institut Informatika Dan Bisnis Darmajaya
+114,022005,Institut Ilmu Kesehatan dan Teknologi Muhammadiyah Palembang
+115,022011,Institut Teknologi Pagar Alam
+116,031003,Universitas Islam Jakarta
+117,031007,Universitas Katolik Indonesia Atma Jaya
+118,031009,Universitas Kristen Indonesia
+119,031010,Universitas Kristen Krida Wacana
+120,031011,Universitas Muhammadiyah Jakarta
+121,031012,Universitas Nasional
+122,031013,Universitas Pancasila
+123,031015,Universitas Tarumanagara
+124,031016,Universitas Trisakti
+125,031018,Universitas Borobudur
+126,031019,Universitas Mercu Buana
+127,031021,Universitas Islam As-syafiiyah
+128,031026,Universitas Yarsi
+129,031030,Universitas Sahid
+130,031033,Universitas Esa Unggul
+131,031034,Universitas Pelita Harapan
+132,031036,Universitas Bhayangkara Jakarta Raya
+133,031037,Universitas Gunadarma
+134,031038,Universitas Bina Nusantara
+135,031039,Universitas Muhammadiyah Prof Dr Hamka
+136,031044,Universitas Al-azhar Indonesia
+137,031045,Universitas Budi Luhur
+138,031049,Universitas Indraprasta PGRI
+139,031051,Universitas Multimedia Nusantara Jakarta
+140,031053,Universitas Bakrie
+141,031055,Universitas Trilogi
+142,031056,Universitas Sampoerna
+143,031059,Universitas Mohammad Husni Thamrin Jakarta
+144,031061,Universitas Nahdlatul Ulama Indonesia
+145,031062,Universitas Pertamina
+146,031063,Universitas Prasetiya Mulya
+147,031064,Universitas Binawan
+148,031065,Universitas Bina Sarana Informatika
+149,031069,Universitas Nusa Mandiri
+150,031075,Universitas IPWIJA
+151,031078,Universitas Siber Indonesia
+152,031083,Universitas Ary Ginanjar
+153,031087,Universitas Bio Scientia Internasional Indonesia
+154,032006,Institut Teknologi Indonesia
+155,032008,Institut Sains Dan Teknologi Al-Kamal
+156,032009,Institut Bisnis Dan Informatika Kwik Kian Gie
+157,032011,Institut Keuangan-Perbankan Dan Informatika Asia Perbanas
+158,032016,Institut Bio Scientia Internasional Indonesia
+159,032017,Institut Ilmu Sosial dan Manajemen STIAMI
+160,032020,Institut Transportasi dan Logistik Trisakti
+161,032021,Institut Teknologi Calvin
+162,032023,Institut Teknologi dan Bisnis Ahmad Dahlan
+163,032025,Institut Komunikasi Dan Bisnis LSPR
+164,032026,Institut Teknologi Perusahaan Listrik Negara
+165,032031,Institut Pariwisata Trisakti
+166,032034,Institut Tarumanagara
+167,041001,Universitas Ibn Khaldun
+168,041002,Universitas Islam Bandung
+169,041003,Universitas Islam Nusantara
+170,041004,Universitas Pakuan
+171,041005,Universitas Islam Syekh-Yusuf
+172,041006,Universitas Katolik Parahyangan
+173,041007,Universitas Kristen Maranatha
+174,041008,Universitas Pasundan
+175,041009,Universitas Swadaya Gunung Djati
+176,041010,Universitas 17 Agustus 1945 Cirebon
+177,041018,Universitas Islam 45
+178,041019,Universitas Djuanda
+179,041020,Universitas Nusa Bangsa
+180,041021,Universitas Jenderal Achmad Yani
+181,041023,Universitas Galuh
+182,041024,Universitas Garut
+183,041025,Universitas Nurtanio
+184,041027,Universitas Komputer Indonesia
+185,041029,Universitas Muhammadiyah Cirebon
+186,041030,Universitas Suryakancana
+187,041032,Universitas Mathla ul Anwar
+188,041033,Universitas Pamulang
+189,041034,Universitas Widyatama
+190,041038,Universitas Kuningan
+191,041040,Universitas Muhammadiyah Sukabumi
+192,041042,Universitas Subang
+193,041044,Universitas Sangga Buana
+194,041047,Universitas Wanita Internasional
+195,041049,Universitas Serang Raya
+196,041051,Universitas Muhammadiyah Tangerang
+197,041053,Universitas Pembangunan Jaya
+198,041057,Universitas Telkom
+199,041061,Universitas Muhammadiyah Tasikmalaya
+200,041062,Universitas Buana Perjuangan Karawang
+201,041063,Universitas Perjuangan Tasikmalaya
+202,041064,Universitas Muhammadiyah Bandung
+203,041066,Universitas Halim sanusi
+204,041067,Universitas Nusa Putra
+205,041068,Universitas Bhakti Kencana
+206,041070,Universitas Faletehan
+207,041074,Universitas Bina Insani
+208,041075,Universitas Catur Insan Cendekia
+209,041082,Universitas Global Jakarta
+210,041083,Universitas Persatuan Islam
+211,041087,Universitas 'Aisyiyah Bandung
+212,041089,Universitas Cipasung Tasikmalaya
+213,041094,Universitas Medika Suherman
+214,041097,Universitas Sebelas April
+215,041098,Universitas Bakti Tunas Husada
+216,041104,Universitas Logistik dan Bisnis Internasional
+217,041119,Universitas Bani Saleh
+218,041123,Universitas Santo Borromeus
+219,041138,Universitas Muhammadiyah Ahmad Dahlan Cirebon
+220,041143,Universitas Sains Indonesia
+221,042001,Institut Manajemen Koperasi Indonesia
+222,042002,Institut Teknologi Nasional Bandung
+223,042012,Institut Keguruan dan Ilmu Pendidikan Siliwangi
+224,042013,Institut Pendidikan Indonesia Garut
+225,042017,Institut Kesehatan Rajawali
+226,042018,Institut Teknologi dan Bisnis Bina Sarana Global
+227,051001,Universitas Islam Indonesia
+228,051002,Universitas Sarjanawiyata Tamansiswa
+229,051003,Universitas Janabadra
+230,051004,Universitas Proklamasi 45
+231,051005,Universitas Atma Jaya Yogyakarta
+232,051007,Universitas Muhammadiyah Yogyakarta
+233,051008,Universitas Widya Mataram
+234,051010,Universitas Kristen Immanuel
+235,051011,Universitas Kristen Duta Wacana
+236,051012,Universitas Sanata Dharma
+237,051013,Universitas Ahmad Dahlan
+238,051015,Universitas PGRI Yogyakarta
+239,051018,Universitas Teknologi Yogyakarta
+240,051019,Universitas Mercu Buana Yogyakarta
+241,051020,Universitas Respati Yogyakarta
+242,051021,Universitas Alma Ata
+243,051022,Universitas Aisyiyah Yogyakarta
+244,051024,Universitas Amikom Yogyakarta
+245,051025,Universitas Jenderal Achmad Yani Yogyakarta
+246,051028,Universitas Teknologi Digital Indonesia
+247,052003,Institut Sains Dan Teknologi Akprind
+248,052004,Institut Pertanian Stiper
+249,052005,Institut Teknologi Yogyakarta
+250,052006,Institut Teknologi Nasional Yogyakarta
+251,052007,Institut Teknologi Dirgantara Adisutjipto
+252,061001,Universitas Kristen Satya Wacana
+253,061002,Universitas Islam Sultan Agung
+254,061003,Universitas 17 Agustus 1945 Semarang
+255,061004,Universitas Muhammadiyah Magelang
+256,061006,Universitas Slamet Riyadi
+257,061007,Universitas Wijaya Kusuma Purwokerto
+258,061008,Universitas Muhammadiyah Surakarta
+259,061009,Universitas Muria Kudus
+260,061010,Universitas Tunas Pembangunan Surakarta (UTP)
+261,061011,Universitas Pekalongan
+262,061012,Universitas Katolik Soegijapranata
+263,061013,Universitas Pancasakti Tegal
+264,061015,Universitas Islam Batik
+265,061016,Universitas Veteran Bangun Nusantara
+266,061017,Universitas Semarang
+267,061018,Universitas Widya Dharma
+268,061019,Universitas Muhammadiyah Purwokerto
+269,061022,Universitas Setia Budi Surakarta
+270,061024,Universitas Surakarta
+271,061025,Universitas Muhammadiyah Purworejo
+272,061026,Universitas Muhammadiyah Semarang
+273,061027,Universitas Wahid Hasyim
+274,061029,Universitas Stikubank
+275,061030,Universitas Sains Alqur an
+276,061031,Universitas Dian Nuswantoro
+277,061033,Universitas Sahid Surakarta
+278,061035,Universitas Boyolali
+279,061037,Universitas Islam Nahdlatul Ulama Jepara
+280,061038,Universitas PGRI Semarang
+281,061040,Universitas Ma'arif Nahdlatul Ulama Kebumen
+282,061041,Universitas Nahdlatul Ulama Al Ghazali Cilacap
+283,061042,Universitas Peradaban
+284,061044,Universitas Ngudi Waluyo
+285,061045,Universitas Nahdlatul Ulama Purwokerto
+286,061046,Universitas Nasional Karangturi Semarang
+287,061047,Universitas Duta Bangsa Surakarta
+288,061048,Universitas Harapan Bangsa
+289,061049,Universitas Ivet
+290,061050,Universitas Muhammadiyah Kudus
+291,061052,Universitas Muhammadiyah Pekajangan Pekalongan
+292,061053,Universitas An Nuur
+293,061054,Universitas Amikom Purwokerto
+294,061055,Universitas Kusuma Husada Surakarta
+295,061057,Universitas Aisyiyah Surakarta
+296,061058,Universitas Sains dan Teknologi Komputer
+297,061060,Universitas Putra Bangsa
+298,061061,Universitas Muhammadiyah Gombong
+299,061062,Universitas Al-Irsyad Cilacap
+300,061063,Universitas Bhamada Slawi
+301,061066,Universitas Muhammadiyah Klaten
+302,061070,Universitas Muhammadiyah Karanganyar
+303,061071,Universitas Pignatelli Triputra
+304,061075,Universitas Sugeng Hartono
+305,061079,Universitas Tiga Serangkai
+306,061081,Universitas Muhammadiyah PKU Surakarta
+307,061083,Universitas Harkat Negeri
+308,062003,Institut Teknologi Telkom Purwokerto
+309,062004,Institut Teknologi Dan Sains Nahdlatul Ulama Pekalongan
+310,062005,Institut Teknologi Sains dan Kesehatan PKU Muhammadiyah Surakarta
+311,062007,Institut Teknologi dan Bisnis Semarang
+312,062011,Institut Teknologi Bisnis dan Kesehatan Bhakti Putra Bangsa Indonesia
+313,062012,Institut Teknologi Sains dan Kesehatan Sugeng Hartono
+314,062014,Institut Teknologi Kesehatan Cendekia Utama Kudus
+315,062015,Institut Teknologi dan Bisnis Adias
+316,071001,Universitas 17 Agustus 1945 Surabaya
+317,071002,Universitas Kristen Petra
+318,071003,Universitas Katolik Widya Mandala Surabaya
+319,071004,Universitas Surabaya
+320,071005,Universitas Dr Soetomo
+321,071008,Universitas Narotama
+322,071009,Universitas Wijaya Kusuma Surabaya
+323,071010,Universitas Bhayangkara Surabaya
+324,071011,Universitas Wijaya Putra
+325,071012,Universitas Muhammadiyah Surabaya
+326,071019,Universitas Katolik Darma Cendika
+327,071023,Universitas Darul ulum
+328,071024,Universitas Muhammadiyah Malang
+329,071025,Universitas Merdeka Malang
+330,071027,Universitas Islam Malang
+331,071028,Universitas Wisnuwardhana
+332,071030,Universitas Widya Gama
+333,071032,Universitas Muhammadiyah Jember
+334,071034,Universitas Islam Jember
+335,071035,Universitas 17 Agustus 1945 Banyuwangi
+336,071037,Universitas Bondowoso
+337,071038,Universitas Panca Marga
+338,071039,Universitas Kadiri
+339,071040,Universitas Islam Kadiri
+340,071042,Universitas Merdeka Madiun
+341,071044,Universitas Muhammadiyah Ponorogo
+342,071046,Universitas Bojonegoro
+343,071048,Universitas Madura
+344,071049,Universitas PGRI Adi Buana
+345,071056,Universitas Hang Tuah
+346,071058,Universitas Wiraraja
+347,071059,Universitas Muhammadiyah Gresik
+348,071060,Universitas Muhammadiyah Sidoarjo
+349,071061,Universitas Tribhuwana Tungga Dewi
+350,071062,Universitas Islam Darul `ulum
+351,071065,Universitas Pesantren Tinggi Darul ulum
+352,071066,Universitas Islam Majapahit
+353,071067,Universitas Islam Lamongan
+354,071068,Universitas Islam Madura
+355,071069,Universitas Yudharta Pasuruan
+356,071070,Universitas Islam Balitar
+357,071071,Universitas Ciputra Surabaya
+358,071072,Universitas Nusantara PGRI Kediri
+359,071073,Universitas PGRI Ronggolawe
+360,071074,Universitas Ma Chung
+361,071075,Universitas PGRI Banyuwangi
+362,071079,Universitas Nahdlatul Ulama Surabaya
+363,071080,Universitas Hasyim Asy'ari Tebuireng Jombang
+364,071081,Universitas KH. A. Wahab Hasbullah
+365,071082,Universitas Nahdlatul Ulama Sidoarjo
+366,071084,Universitas Islam Raden Rahmat
+367,071085,Universitas Darussalam Gontor
+368,071086,Universitas Maarif Hasyim Latif
+369,071087,Universitas Wahidiyah
+370,071088,Universitas Nahdlatul Ulama Sunan Giri
+371,071089,Universitas Internasional Semen Indonesia
+372,071090,Universitas Nahdlatul Ulama Blitar
+373,071091,Universitas PGRI Madiun
+374,071093,Universitas Billfath
+375,071094,Universitas Nurul Jadid
+376,071096,Universitas Muhammadiyah Lamongan
+377,071100,Universitas PGRI Wiranegara
+378,071101,Universitas Bhinneka PGRI
+379,071102,Universitas Muhammadiyah Madiun
+380,071103,Universitas PGRI Kanjuruhan Malang
+381,071104,Universitas Abdurachman Saleh Situbondo
+382,071105,Universitas Hayam Wuruk Perbanas
+383,071106,Universitas PGRI Argopuro Jember
+384,071107,Universitas dr. Soebandi
+385,071108,Universitas Anwar Medika
+386,071109,Universitas Bina Sehat PPNI Mojokerto
+387,071111,Universitas Insan Budi Utomo
+388,071115,Universitas PGRI Jombang
+389,071118,Universitas PGRI Delta
+390,071123,Universitas PGRI Mpu Sindok
+391,071128,Universitas Sunan Gresik
+392,072002,Institut Teknologi Adhi Tama Surabaya
+393,072004,Institut Teknologi Nasional Malang
+394,072015,Institut Ilmu Kesehatan Bhakti Wiyata Kediri
+395,072019,Institut Teknologi Telkom Surabaya
+396,072022,Institut Ilmu Kesehatan STRADA Indonesia
+397,072023,Institut Teknologi dan Bisnis Asia Malang
+398,072026,"Institut Teknologi, Sains, dan Kesehatan RS.DR. Soepraoen Kesdam V/BRW"
+399,072034,Institut Teknologi dan Bisnis Widya Gama Lumajang
+400,072041,Institut Sains Teknologi dan Kesehatan Insan Cendekia Husada Bojonegoro
+401,081003,Universitas Mahasaraswati Denpasar
+402,081004,Universitas Pendidikan Nasional
+403,081005,Universitas Dwijendra
+404,081007,Universitas Warmadewa
+405,081008,Universitas Panji Sakti Singaraja
+406,081009,Universitas Hindu Indonesia
+407,081010,Universitas Muhammadiyah Mataram
+408,081016,Universitas Samawa
+409,081029,Universitas Dhyana Pura
+410,081030,Universitas Teknologi Sumbawa
+411,081032,Universitas Nahdlatul Ulama Nusa Tenggara Barat
+412,081035,Universitas Hamzanwadi
+413,081039,Universitas Bali Dwipa
+414,081040,Universitas Bumigora
+415,081043,Universitas Triatma Mulya
+416,081045,Universitas Pendidikan Mandalika
+417,081046,Universitas Bali Internasional
+418,081047,Universitas PGRI Mahadewa Indonesia
+419,082009,Institut Teknologi dan Kesehatan Bali
+420,082010,Institut Teknologi dan Bisnis STIKOM Bali
+421,082013,Institut Pariwisata dan Bisnis Internasional
+422,082016,Institut Teknologi dan Pendidikan Markandeya Bali
+423,082019,Institut Bisnis dan Teknologi Indonesia
+424,091002,Universitas Muslim Indonesia
+425,091003,Universitas Kristen Indonesia Paulus
+426,091004,Universitas Muhammadiyah Makassar
+427,091006,Universitas Dayanu Ikhsanuddin
+428,091015,Universitas Sulawesi Tenggara
+429,091020,Universitas Kristen Indonesia Toraja
+430,091023,Universitas Andi Djemma Palopo
+431,091024,Universitas Muhammadiyah Pare-pare
+432,091028,Universitas Islam Makassar
+433,091032,Universitas Muhammadiyah Buton
+434,091036,Universitas Muhammadiyah Kendari
+435,091039,Universitas Cokroaminoto Palopo
+436,091045,Universitas Fajar
+437,091049,Universitas Bosowa
+438,091053,Universitas Muslim Maros
+439,091056,Universitas Megarezky
+440,091058,Universitas Muhammadiyah Sidenreng Rappang
+441,091059,Universitas Muhammadiyah Palopo
+442,091061,Universitas Muhammadiyah Bulukumba
+443,091064,Universitas Muhammadiyah Sinjai
+444,091067,Universitas Mega Buana Palopo
+445,091068,Universitas Mandala Waluya
+446,091069,Universitas Muhammadiyah Bone
+447,091070,Universitas Dipa Makassar
+448,091071,Universitas Muhammadiyah Mamuju
+449,091072,Universitas Lamappapoleonro
+450,091074,Universitas Teknologi Akba Makassar
+451,091077,Universitas Handayani Makassar
+452,091081,Universitas Karya Persada Muna
+453,091085,Universitas Almarisah Madani
+454,092012,Institut Ilmu Kesehatan Pelamonia Kesdam XIV/ Hasanuddin
+455,092017,Institut Teknologi Kesehatan dan Sains Muhammadiyah Sidrap
+456,092018,Institut Kesehatan dan Bisnis Kurnia Jaya Persada
+457,092019,Institut Teknologi dan Bisnis Maritim Balik Diwa
+458,092024,Institut Sains Teknologi dan Kesehatan 'Aisyiyah Kendari
+459,101001,Universitas Bung Hatta
+460,101002,Universitas Muhammadiyah Sumatera Barat
+461,101003,Universitas Ekasakti
+462,101009,Universitas Baiturrahmah
+463,101024,Universitas Dharma Andalas
+464,101030,Universitas Adiwangsa Jambi
+465,101031,Universitas Muhammadiyah Jambi
+466,101032,Universitas Fort De Kock
+467,101035,Universitas Perintis Indonesia
+468,101039,Universitas PGRI Sumatera Barat
+469,101040,Universitas Hang Tuah Pekanbaru
+470,101045,Universitas Muhammadiyah Muara Bungo
+471,101046,Universitas Prima Nusantara Bukittinggi
+472,101051,Universitas Mercubaktijaya
+473,101053,Universitas Syedza Saintika
+474,102002,Institut Teknologi Padang
+475,102006,Institut Kesehatan Mitra Bunda
+476,111003,Universitas Islam Kalimantan Muhammad Arsyad Al Banjari Banjarmasin
+477,111004,Universitas Panca Bhakti
+478,111007,Universitas Widya Gama Mahakam Samarinda
+479,111008,Universitas Kutai Kartanegara Tenggarong
+480,111009,Universitas Muhammadiyah Palangka Raya
+481,111013,Universitas Muhammadiyah Pontianak
+482,111018,Universitas Darwan Ali
+483,111019,Universitas Kaltara
+484,111021,Universitas Nahdlatul Ulama Kalimantan Selatan
+485,111022,Universitas Nahdlatul Ulama Kalimantan Barat
+486,111023,Universitas Muhammadiyah Banjarmasin
+487,111024,Universitas Muhammadiyah Kalimantan Timur
+488,111025,Universitas Sari Mulia
+489,111028,Universitas Oso
+490,111031,Universitas Borneo Lestari
+491,111033,Universitas Muhammadiyah Sampit
+492,111034,Universitas PGRI Kalimantan
+493,111035,Universitas PGRI Pontianak
+494,112010,Institut Teknologi dan Kesehatan Muhammadiyah Kalimantan Barat
+495,114104,Institut Teknologi Kesehatan dan Sains Wiyata Husada Samarinda
+496,114105,Institut Sains Dan Bisnis Internasional Singkawang
+497,121003,Universitas Kristen Indonesia Maluku
+498,121005,Universitas Muhammadiyah Maluku Utara
+499,121015,Universitas Halmahera
+500,121018,Universitas Pasifik Morotai
+501,121021,Universitas Nahdlatul Ulama Maluku Utara
+502,121024,Universitas Banda Naira
+503,131001,Universitas Jabal Ghafur
+504,131003,Universitas Abulyatama
+505,131004,Universitas Muhammadiyah Aceh
+506,131006,Universitas Al-Muslim
+507,131010,Universitas Ubudiyah Indonesia
+508,131013,Universitas Bina Bangsa Getsempena
+509,141001,Universitas Muhammadiyah Sorong
+510,141002,Universitas Sains Dan Teknologi Jayapura
+511,141010,Universitas Pendidikan Muhammadiyah Sorong
+512,151001,Universitas Katolik Widya Mandira Kupang
+513,151002,Universitas Flores
+514,151003,Universitas Kristen Artha Wacana
+515,151004,Universitas Muhammadiyah Kupang
+516,151008,Universitas Nusa Nipa
+517,151009,Universitas Tribuana Kalabahi
+518,151012,Universitas Kristen Wira Wacana Sumba
+519,151016,Universitas Katolik Indonesia Santu Paulus Ruteng
+520,152007,Institut Pendidikan Soe
+521,161002,Universitas Klabat
+522,161008,Universitas Muhammadiyah Luwuk
+523,161011,Universitas Katolik De La Salle
+524,161014,Universitas Ichsan Gorontalo
+525,161018,Universitas Muhammadiyah Gorontalo
+526,161019,Universitas Prisma
+527,161026,Universitas Muhammadiyah Manado
+528,161027,Universitas Widya Nusantara
+529,171006,Universitas Islam Riau
+530,171007,Universitas Lancang Kuning
+531,171011,Universitas Internasional Batam
+532,171013,Universitas Abdurrab
+533,171014,Universitas Riau Kepulauan
+534,171018,Universitas Muhammadiyah Riau
+535,171021,Universitas Pasir Pengaraian
+536,171029,Universitas Pahlawan Tuanku Tambusai
+537,171050,Universitas Rokania
+538,172023,Institut Kesehatan Payung Negeri Pekanbaru

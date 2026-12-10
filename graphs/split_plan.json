@@ -1,0 +1,38 @@
+{
+  "train": {
+    "snapshots": [
+      2022,
+      2023,
+      2024
+    ],
+    "note": "loss dihitung pada target_mask tiap snapshot"
+  },
+  "val": {
+    "snapshots": [
+      2025
+    ],
+    "note": "pemilihan model, early stopping, threshold, kalibrasi"
+  },
+  "test": {
+    "snapshots": [
+      2026
+    ],
+    "note": "evaluasi akhir; bobot/threshold/kalibrasi sudah dikunci"
+  },
+  "n_targets": {
+    "2022": 1432,
+    "2023": 4854,
+    "2024": 3421,
+    "2025": 1470,
+    "2026": 1001
+  },
+  "prevalence": {
+    "2022": 0.2241620123386383,
+    "2023": 0.09497322142124176,
+    "2024": 0.13329435884952545,
+    "2025": 0.2489795982837677,
+    "2026": 0.3646353781223297
+  },
+  "k_nn": 10,
+  "seed": 42
+}
