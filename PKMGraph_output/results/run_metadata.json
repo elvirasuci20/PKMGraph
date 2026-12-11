@@ -1,0 +1,44 @@
+{
+  "repository_revision": "44b38a31a587f469309c8f5afc9a800df2b54b79",
+  "master_sha256": "b01fa61bde909765412c59e24cd12e5597724e490e40e54816b7c3f4723adb7a",
+  "validation_cohorts": [
+    2024,
+    2025
+  ],
+  "test_cohort": 2026,
+  "seeds": [
+    42,
+    73,
+    101
+  ],
+  "neural_epoch_limit": 96,
+  "validation_epoch_interval": 8,
+  "validation_patience_checks": 4,
+  "validation_min_ap_gain": 0.0001,
+  "validation_checkpoint_bootstraps": 256,
+  "validation_checkpoint_selection": "Earliest within one paired institution-bootstrap standard error in each cohort and on mean AP",
+  "review_capacity": 200,
+  "device": "cpu",
+  "package_versions": {
+    "bertopic": "0.17.4",
+    "umap-learn": "0.5.12",
+    "sentence-transformers": "3.4.1",
+    "transformers": "4.49.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.15.0",
+    "torch-geometric": "2.8.1",
+    "networkx": "3.7",
+    "requests": "2.34.2",
+    "threadpoolctl": "3.6.0",
+    "packaging": "26.4",
+    "ipython": "9.19.1",
+    "pymupdf": "1.26.6",
+    "pypdf": "6.21.4",
+    "xgboost-cpu": "3.4.1"
+  },
+  "configuration_sha256": "6d5b5d031d5fef105cc9c29282ed54d536ba21ff1a6653b647a18cd4f6bf904d"
+}

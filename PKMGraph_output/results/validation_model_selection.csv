@@ -1,0 +1,10 @@
+Model,Configuration,Fit setting,Loss,Score aggregation,Fusion,2024 AP,2025 AP,Mean AP
+GCN,"64 hidden units, 2 layers",64 epochs,BCE + AP@200 pairs,Latest checkpoint,Standardized,0.34424701967634763,0.3025479027013217,0.32339746118883467
+GCN–GraphSAGE,"64 hidden units, 2 layers",48 epochs,BCE + AP@200 pairs,Latest checkpoint,Standardized,0.343904167430735,0.2983892255287411,0.32114669647973804
+GraphSAGE,"64 hidden units, 2 layers",40 epochs,BCE + AP@200 pairs,Latest checkpoint,Standardized,0.3365694453059054,0.3013588027573155,0.31896412403161045
+HGT,"64 hidden units, 2 layers",48 epochs,BCE + AP@200 pairs,Latest checkpoint,Standardized,0.33723665522127266,0.29922732484906694,0.3182319900351698
+R-GCN,"64 hidden units, 2 layers",40 epochs,BCE + AP@200 pairs,Latest checkpoint,Standardized,0.33499635680151535,0.29693661887276573,0.31596648783714054
+Context MLP,"64 hidden units, 2 layers",56 epochs,BCE + AP@200 pairs,Checkpoint mean,Standardized,0.32487689711319007,0.29784609045709903,0.31136149378514455
+Logistic Regression,L2 scale 1.5× · balanced classes,C=0.009,Binary log loss,Single fit,Residual percentile,0.31553884389894277,0.29648348734313973,0.30601116562104125
+XGBoost,Depth 4,trees=96,Binary log loss,Single fit,Residual percentile,0.3173639891002867,0.2924661140585996,0.30491505157944315
+SBERT + MLP,"64 hidden units, 2 layers",72 epochs,BCE + AP@200 pairs,Latest checkpoint,Standardized,0.24522778530046346,0.31652719961699155,0.2808774924587275

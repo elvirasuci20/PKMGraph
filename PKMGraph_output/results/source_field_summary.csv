@@ -1,0 +1,13 @@
+Field,count,unique,top,freq,mean,std,min,25%,50%,75%,max
+project_id,12178,12178,PKM-2022-0001,1,,,,,,,
+year,12178.0,,,,2023.651338479225,1.0940642248558532,2022.0,2023.0,2023.0,2024.0,2026.0
+institution_code,12178,539,001001,659,,,,,,,
+institution_name,12178,552,Universitas Gadjah Mada,659,,,,,,,
+scheme,12178,8,PKM-RE,3897,,,,,,,
+funding_title,12178,12178,"Diseminasi, Edukasi, Dan Literasi Keuangan Rumah Tangga untuk meminimalisir Peran Rentenir ""Koperasi Door to door"" melalui Pendekatan Modal Sosial",1,,,,,,,
+pimnas_qualified,12178.0,,,,0.1616850057480703,0.3681767180691633,0.0,0.0,0.0,0.0,1.0
+funding_file,12178,5,documents/funding_2023.pdf,4854,,,,,,,
+funding_page,12178.0,,,,102.38520282476597,57.81283641766972,14.0,56.0,92.0,145.0,239.0
+funding_row,12178.0,,,,1784.735178190179,1356.2386295970944,1.0,687.25,1380.0,2789.0,5102.0
+finalist_file,12178,5,documents/pimnas_finalists_2023.pdf,4854,,,,,,,
+institution_code_source,12178,548,001001,659,,,,,,,
