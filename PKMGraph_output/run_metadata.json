@@ -1,0 +1,41 @@
+{
+  "repository": "elvirasuci20/PKMGraph",
+  "commit": "c81725c574c5fd492ad2e9cb8b7b002cac671aef",
+  "data_sha256": "b01fa61bde909765412c59e24cd12e5597724e490e40e54816b7c3f4723adb7a",
+  "selection_sha256": "a739afb1f958a66e7c091595b1333a924bf5ef8fd7bb106a022efd92780168fe",
+  "weighting_sha256": "9d9b99d1e7d738ebff12c7cad46742c242694228cbffc474b278407d588978ae",
+  "weighting_neural_fits": 108,
+  "weighting_seconds": 59.29211538799973,
+  "keyword_rule": "2 / 0",
+  "device": "cpu",
+  "workers": 6,
+  "torch_threads": 1,
+  "neural_tuning_fits": 360,
+  "neural_tuning_epochs": 14856,
+  "neural_refits": 69,
+  "topic_view": "Mixed",
+  "topic_k": 4,
+  "topic_margin_threshold": 0.11962500214576721,
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "torch": "2.10.0+cpu",
+    "torch_geometric": "2.8.1",
+    "xgboost": "3.4.1"
+  },
+  "python": "3.12.16",
+  "seeds": [
+    42,
+    73,
+    101
+  ],
+  "validation": [
+    2024,
+    2025
+  ],
+  "test": 2026,
+  "ranking_cutoff": 200,
+  "elapsed_seconds": 212.2908108720003
+}

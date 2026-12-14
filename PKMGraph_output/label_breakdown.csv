@@ -1,0 +1,21 @@
+Axis,Area,Support,Suggested,Correct,Missed,Extra,F1
+Domain,Agriculture and fisheries,10,5,4,6,1,0.5333333333333333
+Domain,Food and nutrition,17,11,11,6,0,0.7857142857142857
+Domain,Health and biomedicine,35,27,22,13,5,0.7096774193548387
+Domain,Energy and power,4,4,3,1,1,0.75
+Domain,Environment and water,22,20,18,4,2,0.8571428571428571
+Domain,Education and inclusion,20,22,19,1,3,0.9047619047619048
+Domain,Society and governance,18,15,14,4,1,0.8484848484848485
+Domain,Culture and tourism,8,5,5,3,0,0.7692307692307693
+Domain,Economy and enterprise,10,11,9,1,2,0.8571428571428571
+Domain,Materials and manufacturing,13,11,8,5,3,0.6666666666666666
+Domain,Infrastructure and hazards,4,6,3,1,3,0.6
+Domain,Information systems and security,0,0,0,0,0,
+Method,AI and modelling,8,9,7,1,2,0.8235294117647058
+Method,Sensing and IoT,10,11,10,0,1,0.9523809523809523
+Method,Digital media and software,12,6,6,6,0,0.6666666666666666
+Method,Materials engineering,14,13,13,1,0,0.9629629629629629
+Method,Bioprocess and food processing,3,2,2,1,0,0.8
+Method,Phytochemistry and formulation,11,13,10,1,3,0.8333333333333334
+Method,Training and community engagement,11,11,10,1,1,0.9090909090909091
+Method,Mechanics and automation,4,1,1,3,0,0.4

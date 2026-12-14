@@ -1,0 +1,9 @@
+K,Model,Historical hits,Model hits,Added,Lost,Net
+200,Context MLP,128,122,53,59,-6
+200,GCN,128,120,45,53,-8
+200,GraphSAGE,128,126,52,54,-2
+200,GCN–GraphSAGE,128,119,44,53,-9
+200,R-GCN,128,113,59,74,-15
+200,HGT,128,125,52,55,-3
+200,Logistic regression,128,130,48,46,2
+200,XGBoost,128,122,62,68,-6

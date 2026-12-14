@@ -1,0 +1,102 @@
+{
+  "A": [
+    "Life and resources",
+    "Agriculture and fisheries",
+    "pertanian petani agrikultur agroindustri budidaya budi_daya akuakultur tambak tanaman hortikultura perkebunan pertanaman hama pestisida irigasi pupuk pemupukan benih panen bibit gulma hidroponik peternak ternak peternakan unggas sapi kambing pakan nelayan perikanan pengairan pertumbuhan_padi sawah peternak udang_vaname lele nila akuaponik"
+  ],
+  "B": [
+    "Life and resources",
+    "Food and nutrition",
+    "pangan gizi nutrisi nutraseutikal pangan_fungsional stunting malnutrisi makanan minuman konsumsi_pangan ketahanan_pangan protein_nabati tepung yoghurt yogurt susu probiotik prebiotik snack cookies mi_instan biskuit permen cokelat keripik pemanis panganan food edible kuliner katering roti bahan_pangan keju es_krim beras_analog makan_bergizi diet nutrien jajanan"
+  ],
+  "C": [
+    "Health and people",
+    "Health and biomedicine",
+    "kesehatan medis biomedis pasien klinis penyakit terapi terapeutik rehabilitasi obat farmasi antibakteri antimikroba antiinflamasi antidiabetes antikanker antijamur antimalaria antioksidan diabetes diabetik luka kanker tumor stroke anemia stunting hipertensi demam infeksi patogen bakteri_biofilm paru malaria tuberkulosis tbc covid demensia alzheimer disfungsi kardiovaskular jantung ginjal darah bedah kulit jerawat kosmetik sunscreen tabir_surya osteoartritis tulang gigi kanker_payudara karies mulut balita ibu_hamil lansia puskesmas posyandu rumah_sakit hiperglikemia obesitas nyeri kecemasan depresi psikologis mental bunuh_diri hiv nyamuk dengue aedes plasmodium diagnostik sel_kanker toksisitas penanganan_darurat nutrisi gizi neurodegeneratif autisme difabel prostetik neuroprotektif perawatan_kulit luka_bakar kontrasepsi vaksin imun antibodi"
+  ],
+  "D": [
+    "Life and resources",
+    "Energy and power",
+    "energi listrik baterai surya fotovoltaik photovoltaic biogas biofuel biodiesel bioetanol biohidrogen hidrogen biomassa pembangkit turbin bahan_bakar superkapasitor motor_listrik fuel_cell plts briket biobriket"
+  ],
+  "E": [
+    "Life and resources",
+    "Environment and water",
+    "lingkungan ekosistem keberlanjutan sampah limbah daur_ulang kompos polusi pencemaran emisi karbon_dioksida karbon_netral perubahan_iklim konservasi keanekaragaman mangrove hutan terumbu_karang restorasi air_bersih pemurnian_air air_minum air_limbah irigasi air_sungai kualitas_air desalinasi penjernihan adsorpsi polutan mikroplastik remediasi logam_berat biodegradable bioplastik deforestasi mitigasi_iklim pesisir biodiversitas kelestarian ekonomi_sirkular dekolorisasi zat_warna"
+  ],
+  "F": [
+    "Health and people",
+    "Education and inclusion",
+    "pendidikan pembelajaran belajar literasi mengajar kurikulum sekolah siswa guru anak_usia_dini peserta_didik pelajar edukasi inklusi inklusif inklusivitas disabilitas difabel autis autisme tunanetra tunarungu tunagrahita tunadaksa tuna_rungu tuna_netra panti_asuhan anak_berkebutuhan_khusus matematika numerasi sd smp sma smk slb pesantren pembelajar buku_ajar bahan_ajar calistung"
+  ],
+  "G": [
+    "Society and economy",
+    "Society and governance",
+    "sosial perilaku masyarakat psikologi psikologis sosial_budaya generasi_z gen_z anak_jalanan remaja perundungan bullying kekerasan gender perempuan ketimpangan kemiskinan hukum kebijakan peraturan kriminal keadilan perlindungan kekerasan_seksual diskriminasi politik pemilu tata_kelola pemerintahan narkoba narkotika korupsi judi_online eksploitasi konflik perkawinan pernikahan toleransi stigma pelecehan hak_asasi hoaks peran_keluarga pekerja_migran dinamika_sosial relasi persepsi kesepian pengasuhan identitas_sosial ketahanan_keluarga"
+  ],
+  "H": [
+    "Society and economy",
+    "Culture and tourism",
+    "budaya kebudayaan tradisi tradisional adat suku masyarakat_adat warisan kearifan_lokal pelestarian_budaya sejarah cagar_budaya pariwisata wisata wisatawan ekowisata desa_wisata seni tari musik gamelan batik tenun bahasa_daerah bahasa_jawa sastra cerita_rakyat folkor folklor kuliner_lokal budaya_lokal kerajinan"
+  ],
+  "I": [
+    "Society and economy",
+    "Economy and enterprise",
+    "umkm usaha wirausaha kewirausahaan ekonomi ekonomi_kreatif pendapatan pendanaan ekonomi_lokal pemasaran penjualan konsumen bisnis pasar keuangan finansial industri_rumah_tangga industri_kecil e_commerce ekspor kesejahteraan_ekonomi investasi pajak produk_komersial daya_saing koperasi monetisasi rantai_pasok produktivitas_usaha pemberdayaan_ekonomi"
+  ],
+  "J": [
+    "Technology and systems",
+    "Materials and manufacturing",
+    "material komposit biokomposit polimer biopolimer nanomaterial sintesis nanokomposit membran katalis selulosa nano_silika nanosilika karbon_aktif adsorben beton baja polipropilena manufaktur pengelasan kemasan biomaterial bioplastik bahan_baku serat prototipe_mesin coating semen bahan_bangunan geopolimer poliuretan biokeramik fotokatalis"
+  ],
+  "K": [
+    "Technology and systems",
+    "Infrastructure and hazards",
+    "infrastruktur transportasi kendaraan lalu_lintas kemacetan kecelakaan jalan_raya keselamatan_pengendara rel_kereta kereta_api jembatan bangunan konstruksi perkerasan gedung perumahan jalan_tol jalan_aspal banjir longsor gempa bencana kekeringan tsunami erupsi kebakaran evakuasi peringatan_dini keselamatan_kerja perkeretaapian perkapalan kapal mitigasi_bencana drainase"
+  ],
+  "L": [
+    "Technology and systems",
+    "Information systems and security",
+    "keamanan_siber keamanan_data siber informasi_digital sistem_informasi privasi deepfake phishing malware deteksi_penipuan proteksi_data keamanan_digital jaringan_komputer enkripsi kriptografi kompresi_data autentikasi perlindungan_data serangan_siber penipuan_digital"
+  ],
+  "a": [
+    "Computation",
+    "AI and modelling",
+    "ai kecerdasan_buatan kecerdasan_artifisial artificial_intelligence machine_learning deep_learning pembelajaran_mesin pembelajaran_mendalam neural_network cnn lstm computer_vision random_forest support_vector_machine yolo pengolahan_citra algoritma klasifikasi pemodelan simulasi optimasi_numerik prediksi clustering fuzzy logika_fuzzy xgboost svm convolutional reinforcement_learning llm generative_ai"
+  ],
+  "b": [
+    "Devices",
+    "Sensing and IoT",
+    "iot internet_of_things sensor sensorik_gas biosensor mikrokontroler arduino esp32 penginderaan_jauh remote_sensing detektor wearable spektrometer kamera_termal jaringan_sensor pengindera"
+  ],
+  "c": [
+    "Computation",
+    "Digital media and software",
+    "aplikasi_mobile aplikasi_android aplikasi_web berbasis_aplikasi platform digitalisasi web website mobile android chatbot virtual_reality augmented_reality mixed_reality vr ar aplikasi_digital gamifikasi game permainan_digital sistem_informasi e_learning berbasis_digital aplikasi_interaktif metaverse media_digital perangkat_lunak gim"
+  ],
+  "d": [
+    "Laboratory",
+    "Materials engineering",
+    "sintesis nanomaterial nanopartikel nanokomposit nanofiber nanoteknologi nanokristal komposit biokomposit polimer hidrogel membran adsorben adsorpsi fabrikasi elektroda selulosa karbon_aktif katalis fotokatalis enkapsulasi elektrospinning bioplastik coating edible_film"
+  ],
+  "e": [
+    "Laboratory",
+    "Bioprocess and food processing",
+    "fermentasi mikroba probiotik bioreaktor mikroorganisme bioremediasi biokonversi enzim enzimatik kultur_jaringan inokulasi hidrolisis rekayasa_genetika pasteurisasi pembuatan_tepung pengolahan_pangan fortifikasi bakteri_asam_laktat biodegradasi"
+  ],
+  "f": [
+    "Laboratory",
+    "Phytochemistry and formulation",
+    "ekstrak ekstraksi fitokimia formulasi sediaan etanol fraksi minyak_atsiri flavonoid minyak_esensial senyawa_bioaktif metabolit_sekunder senyawa_aktif fitofarmaka nanoemulsi"
+  ],
+  "g": [
+    "People",
+    "Training and community engagement",
+    "pendampingan pemberdayaan pelatihan penyuluhan penguatan_kapasitas sosialisasi edukasi pelibatan_masyarakat partisipatif pelatihan_keterampilan program_edukasi"
+  ],
+  "h": [
+    "Devices",
+    "Mechanics and automation",
+    "otomatis otomatisasi otomasi robot robotik prototipe_mesin mesin alat_pemotong alat_pengering penggerak mekanik mekanis mekanisasi sistem_kendali aktuator turbin pneumatik drone robotika"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "AI and data science": "kecerdasan buatan|machine learning|deep learning|artificial intelligence|neural network|yolo\\w*|klasifikasi|prediksi|computer vision|cnn|algoritma|pembelajaran mesin|ai",
+  "IoT and sensing": "iot|internet of things|sensor\\w*|monitoring|mikrokontroler|arduino|detektor|robot\\w*",
+  "Agriculture": "pertanian|tanaman|irigasi|pupuk|padi|agro\\w*|pertanaman|petani|hidroponik|sayuran|panen|hama|budidaya",
+  "Water engineering": "desalinasi|irigasi|filtrasi|pemurnian air|air bersih|air minum|air limbah|pengolahan air|banjir|hidrologi",
+  "Energy systems": "energi|listrik|biogas|baterai|surya|biodiesel|bioetanol|turbin|hidrogen|fotovoltaik",
+  "Circular economy": "limbah|daur ulang|sampah|kompos|plastik|biodegradable|ekonomi sirkular",
+  "Materials science": "material|sintesis|karbon|komposit|adsorben|katalis\\w*|nanopartikel|bioplastik|membran|selulosa|polimer",
+  "Health and biomedicine": "kesehatan|terapi|diagnosis|medis|diabetes|kanker|luka|stunting|pasien|stroke|anemia|infeksi|penyakit|hipertensi|rehabilitasi",
+  "Pharmacology": "ekstrak|sediaan|farmasi|formulasi|antioksidan|antibakteri|obat|fitokimia|in vitro|in vivo|in silico",
+  "Food and nutrition": "pangan|makanan|minuman|protein|nutrisi|gizi|tepung|susu|fermentasi|pakan|pangan fungsional",
+  "Learning and inclusion": "pembelajaran|siswa|sekolah|guru|disabilitas|tuna\\w+|literasi|pendidikan|edukasi|inklusif",
+  "Psychology and society": "mental|psikolog\\w*|psikososial|remaja|bullying|perundungan|kecemasan|kekerasan|depresi|stres|sosial",
+  "Enterprise and marketing": "umkm|wirausaha|bisnis|pemasaran|usaha|penjualan|konsumen|kewirausahaan|ekonomi kreatif",
+  "Culture and tourism": "budaya|tradisi\\w*|wisata\\w*|pariwisata|warisan|kearifan lokal|sejarah|bahasa daerah"
+}

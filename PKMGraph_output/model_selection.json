@@ -1,0 +1,539 @@
+{
+  "data": "b01fa61bde909765412c59e24cd12e5597724e490e40e54816b7c3f4723adb7a",
+  "policy": {
+    "Tree": 0.25,
+    "Slope": 0.5,
+    "Adjustment": 0.0
+  },
+  "profiles_to_average": {
+    "Context MLP": [
+      [
+        8,
+        44
+      ],
+      [
+        4,
+        36
+      ],
+      [
+        9,
+        20
+      ]
+    ],
+    "GCN": [
+      [
+        9,
+        28
+      ],
+      [
+        8,
+        36
+      ],
+      [
+        4,
+        32
+      ]
+    ],
+    "GraphSAGE": [
+      [
+        7,
+        16
+      ],
+      [
+        9,
+        28
+      ],
+      [
+        3,
+        16
+      ]
+    ],
+    "GCN\u2013GraphSAGE": [
+      [
+        9,
+        28
+      ],
+      [
+        7,
+        20
+      ],
+      [
+        3,
+        20
+      ]
+    ],
+    "R-GCN": [
+      [
+        3,
+        40
+      ],
+      [
+        7,
+        20
+      ],
+      [
+        6,
+        20
+      ]
+    ],
+    "HGT": [
+      [
+        3,
+        20
+      ],
+      [
+        0,
+        60
+      ],
+      [
+        8,
+        44
+      ]
+    ],
+    "Logistic regression": [
+      [
+        6,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        3,
+        320
+      ]
+    ],
+    "XGBoost": [
+      [
+        9,
+        160
+      ],
+      [
+        6,
+        100
+      ],
+      [
+        4,
+        160
+      ]
+    ]
+  },
+  "policy_leaders": {
+    "GNN": "GCN",
+    "Non-GNN": "Context MLP"
+  },
+  "stopping": {
+    "max_epochs": 96,
+    "every": 4,
+    "patience": 4,
+    "min_delta": 0.0001
+  },
+  "tabular_profiles": [
+    {
+      "view": "Lexical",
+      "balance": 0,
+      "depth": 3,
+      "rate": 0.07,
+      "child": 12,
+      "penalty": 5,
+      "recent": 1
+    },
+    {
+      "view": "Lexical",
+      "balance": 1,
+      "depth": 4,
+      "rate": 0.07,
+      "child": 12,
+      "penalty": 5,
+      "recent": 1
+    },
+    {
+      "view": "Lexical",
+      "balance": 0.5,
+      "depth": 2,
+      "rate": 0.05,
+      "child": 8,
+      "penalty": 8,
+      "recent": 1
+    },
+    {
+      "view": "Lexical",
+      "balance": 1,
+      "depth": 3,
+      "rate": 0.045,
+      "child": 16,
+      "penalty": 10,
+      "recent": 1.4
+    },
+    {
+      "view": "Lexical",
+      "balance": 0,
+      "depth": 5,
+      "rate": 0.035,
+      "child": 20,
+      "penalty": 15,
+      "recent": 1.4
+    },
+    {
+      "view": "Combined",
+      "balance": 0,
+      "depth": 3,
+      "rate": 0.07,
+      "child": 12,
+      "penalty": 5,
+      "recent": 1
+    },
+    {
+      "view": "Combined",
+      "balance": 1,
+      "depth": 4,
+      "rate": 0.07,
+      "child": 12,
+      "penalty": 5,
+      "recent": 1
+    },
+    {
+      "view": "Combined",
+      "balance": 0.5,
+      "depth": 2,
+      "rate": 0.05,
+      "child": 8,
+      "penalty": 8,
+      "recent": 1
+    },
+    {
+      "view": "Combined",
+      "balance": 1,
+      "depth": 3,
+      "rate": 0.045,
+      "child": 16,
+      "penalty": 10,
+      "recent": 1.4
+    },
+    {
+      "view": "Combined",
+      "balance": 0,
+      "depth": 5,
+      "rate": 0.035,
+      "child": 20,
+      "penalty": 15,
+      "recent": 1.4
+    }
+  ],
+  "tabular_grid": {
+    "Logistic regression": [
+      0.1,
+      0.25,
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      20,
+      80,
+      320
+    ],
+    "XGBoost": [
+      10,
+      25,
+      40,
+      50,
+      70,
+      100,
+      130,
+      160,
+      210,
+      280
+    ]
+  },
+  "training_seeds": [
+    42,
+    73,
+    101
+  ],
+  "validation": [
+    2024,
+    2025
+  ],
+  "test": 2026,
+  "selected": {
+    "Context MLP": {
+      "Model": "Context MLP",
+      "Profile": 8,
+      "Step": 44,
+      "AP24": 0.29911807385954403,
+      "AP25": 0.3004752397275413,
+      "Mean": 0.29979665679354267,
+      "Loss": 0.5745136837164561,
+      "Stale": 0,
+      "View": "Combined"
+    },
+    "GCN": {
+      "Model": "GCN",
+      "Profile": 9,
+      "Step": 28,
+      "AP24": 0.2964267453374616,
+      "AP25": 0.306985713223229,
+      "Mean": 0.3017062292803453,
+      "Loss": 0.4659040967623393,
+      "Stale": 0,
+      "View": "Combined"
+    },
+    "GraphSAGE": {
+      "Model": "GraphSAGE",
+      "Profile": 7,
+      "Step": 16,
+      "AP24": 0.30990650792640073,
+      "AP25": 0.30636288353766605,
+      "Mean": 0.3081346957320334,
+      "Loss": 0.4780064920584361,
+      "Stale": 0,
+      "View": "Combined"
+    },
+    "GCN\u2013GraphSAGE": {
+      "Model": "GCN\u2013GraphSAGE",
+      "Profile": 9,
+      "Step": 28,
+      "AP24": 0.29496629569394217,
+      "AP25": 0.30808466323931744,
+      "Mean": 0.3015254794666298,
+      "Loss": 0.4622216622034709,
+      "Stale": 0,
+      "View": "Combined"
+    },
+    "R-GCN": {
+      "Model": "R-GCN",
+      "Profile": 3,
+      "Step": 40,
+      "AP24": 0.3029997975577957,
+      "AP25": 0.30722170917580477,
+      "Mean": 0.30511075336680027,
+      "Loss": 0.44192945460478467,
+      "Stale": 0,
+      "View": "Lexical"
+    },
+    "HGT": {
+      "Model": "HGT",
+      "Profile": 3,
+      "Step": 20,
+      "AP24": 0.30241214148008405,
+      "AP25": 0.3026767249024378,
+      "Mean": 0.3025444331912609,
+      "Loss": 0.47597403824329376,
+      "Stale": 0,
+      "View": "Lexical"
+    },
+    "Logistic regression": {
+      "Model": "Logistic regression",
+      "Profile": 6,
+      "Step": 2,
+      "AP24": 0.28243567510331835,
+      "AP25": 0.2976489522105697,
+      "Mean": 0.290042313656944,
+      "View": "Combined"
+    },
+    "XGBoost": {
+      "Model": "XGBoost",
+      "Profile": 9,
+      "Step": 160,
+      "AP24": 0.30534230118320616,
+      "AP25": 0.29010049901840373,
+      "Mean": 0.29772140010080494,
+      "View": "Combined"
+    }
+  },
+  "calibration": {
+    "Context MLP": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.1495820755088745
+    },
+    "GCN": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.1496681662899338
+    },
+    "GraphSAGE": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.14968387879465248
+    },
+    "GCN\u2013GraphSAGE": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.14957683096887858
+    },
+    "R-GCN": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.14938439454477945
+    },
+    "HGT": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.14998801261170155
+    },
+    "Logistic regression": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.14931172376796276
+    },
+    "XGBoost": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.1495386899204553
+    },
+    "Campus history": {
+      "rule": "Scheme projection",
+      "slope": 0.3,
+      "brier": 0.15097379461398508
+    }
+  },
+  "profiles": [
+    {
+      "lr": 0.004,
+      "decay": 0.015,
+      "view": "Lexical",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": true,
+      "width": 24,
+      "layers": 2,
+      "dropout": 0.4,
+      "norm": "BatchNorm",
+      "heads": 2
+    },
+    {
+      "lr": 0.004,
+      "decay": 0.015,
+      "view": "Lexical",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": false,
+      "width": 48,
+      "layers": 2,
+      "dropout": 0.35,
+      "norm": "LayerNorm",
+      "heads": 4
+    },
+    {
+      "lr": 0.0025,
+      "decay": 0.03,
+      "view": "Lexical",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": false,
+      "width": 32,
+      "layers": 2,
+      "dropout": 0.3,
+      "norm": "BatchNorm",
+      "heads": 2
+    },
+    {
+      "lr": 0.006,
+      "decay": 0.01,
+      "view": "Lexical",
+      "ranking_weight": 0.25,
+      "recent": 1.4,
+      "rank": true,
+      "width": 32,
+      "layers": 2,
+      "dropout": 0.45,
+      "norm": "LayerNorm",
+      "heads": 4
+    },
+    {
+      "lr": 0.004,
+      "decay": 0.015,
+      "view": "Combined",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": true,
+      "width": 24,
+      "layers": 2,
+      "dropout": 0.4,
+      "norm": "BatchNorm",
+      "heads": 2
+    },
+    {
+      "lr": 0.004,
+      "decay": 0.015,
+      "view": "Combined",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": false,
+      "width": 48,
+      "layers": 2,
+      "dropout": 0.35,
+      "norm": "LayerNorm",
+      "heads": 4
+    },
+    {
+      "lr": 0.0025,
+      "decay": 0.03,
+      "view": "Combined",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": false,
+      "width": 32,
+      "layers": 2,
+      "dropout": 0.3,
+      "norm": "BatchNorm",
+      "heads": 2
+    },
+    {
+      "lr": 0.006,
+      "decay": 0.01,
+      "view": "Combined",
+      "ranking_weight": 0.25,
+      "recent": 1.4,
+      "rank": true,
+      "width": 32,
+      "layers": 2,
+      "dropout": 0.45,
+      "norm": "LayerNorm",
+      "heads": 4
+    },
+    {
+      "lr": 0.005,
+      "decay": 0.015,
+      "view": "Combined",
+      "ranking_weight": 0.5,
+      "recent": 1.25,
+      "rank": true,
+      "width": 24,
+      "layers": 2,
+      "dropout": 0.5,
+      "norm": "BatchNorm",
+      "heads": 2
+    },
+    {
+      "lr": 0.003,
+      "decay": 0.02,
+      "view": "Combined",
+      "ranking_weight": 0.25,
+      "recent": 1.0,
+      "rank": true,
+      "width": 32,
+      "layers": 3,
+      "dropout": 0.35,
+      "norm": "BatchNorm",
+      "heads": 2
+    }
+  ],
+  "comparison": {
+    "GNN": "GraphSAGE",
+    "Non-GNN": "Context MLP"
+  },
+  "common_profile": [
+    0,
+    20
+  ],
+  "common_tree": [
+    1,
+    160
+  ],
+  "common_gnn": "R-GCN",
+  "tree_weight": 0.5
+}

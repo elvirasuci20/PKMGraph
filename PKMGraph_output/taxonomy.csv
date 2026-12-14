@@ -1,0 +1,21 @@
+Code,Axis,Group,Label,Terms
+A,Domain,Life and resources,Agriculture and fisheries,39
+B,Domain,Life and resources,Food and nutrition,40
+C,Domain,Health and people,Health and biomedicine,92
+D,Domain,Life and resources,Energy and power,22
+E,Domain,Life and resources,Environment and water,43
+F,Domain,Health and people,Education and inclusion,40
+G,Domain,Society and economy,Society and governance,51
+H,Domain,Society and economy,Culture and tourism,32
+I,Domain,Society and economy,Economy and enterprise,30
+J,Domain,Technology and systems,Materials and manufacturing,33
+K,Domain,Technology and systems,Infrastructure and hazards,34
+L,Domain,Technology and systems,Information systems and security,20
+a,Method,Computation,AI and modelling,31
+b,Method,Devices,Sensing and IoT,16
+c,Method,Computation,Digital media and software,28
+d,Method,Laboratory,Materials engineering,25
+e,Method,Laboratory,Bioprocess and food processing,19
+f,Method,Laboratory,Phytochemistry and formulation,15
+g,Method,People,Training and community engagement,11
+h,Method,Devices,Mechanics and automation,19
