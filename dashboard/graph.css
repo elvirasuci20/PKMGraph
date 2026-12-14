@@ -1,0 +1,894 @@
+/* graph explorer */
+.gx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+}
+.gx h2 {
+  font: 600 27px/1.1 var(--serif);
+  margin: 0;
+}
+.gx p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 4px 0;
+  color: var(--sub);
+}
+.gx button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.gx [hidden] {
+  display: none !important;
+}
+.gxLoad {
+  color: var(--sub);
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+}
+.gxControls {
+  display: grid;
+  gap: 14px;
+  padding: 18px 21px;
+  position: relative;
+  z-index: 4;
+}
+.gxRow {
+  display: grid;
+  grid-template-columns: 0.54fr 1.32fr 1fr 1fr 1.42fr;
+  gap: 12px;
+  align-items: end;
+}
+.gxSecondary {
+  grid-template-columns: 0.76fr 1.45fr 1.62fr auto auto;
+  align-items: end;
+}
+.gxField,
+.gxPast {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.gxField > span,
+.gxPast > span {
+  font-size: 13px;
+  font-weight: bold;
+  color: #46617e;
+}
+.gxPast {
+  grid-column: span 2;
+  align-self: center;
+}
+.gxPast > span {
+  font-weight: 400;
+}
+.gxField select,
+.gxField .dropdown select,
+.gxSearch input[type="search"],
+.gxRelations summary {
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #d5e2f0;
+  background: #fbfdff;
+  color: var(--ink);
+  border-radius: 11px;
+  padding: 0 10px;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.gxField .dropdown select {
+  padding-right: 32px;
+}
+.gxSearch,
+.gxSearch > div,
+.gxRelations {
+  position: relative;
+}
+.gxSearch > div > svg {
+  position: absolute;
+  top: 12px;
+  left: 11px;
+  color: var(--sub);
+}
+.gxSearch input[type="search"] {
+  padding-left: 35px;
+}
+.gxSearch .gxMatches,
+.gxRelations > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 7px);
+  width: min(365px, 88vw);
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 9px 40px #102e5330;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  overflow: auto;
+  max-height: 350px;
+  z-index: 8;
+}
+.gxRelations > div {
+  width: 245px;
+  z-index: 7;
+}
+.gxRelations label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.gxRelations summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.gxRelations summary span {
+  color: var(--sub);
+}
+.gxSecondary .link {
+  padding: 10px 5px;
+}
+.gxWorkspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(308px, 25vw, 395px);
+  gap: var(--gap);
+  --atlas-h: clamp(596px, 72vh, 875px);
+}
+.gxMap,
+.gxInfo {
+  height: var(--atlas-h);
+}
+.gxMap {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gxMapHead,
+.gxButtons,
+.gxTypes,
+.gxLegend,
+.gxActions,
+.gxPanelTitle,
+.gxAudit,
+.gxAudit > div,
+.gxScore {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gxMapHead {
+  justify-content: space-between;
+  padding: 19px 20px 12px;
+  flex-wrap: wrap;
+}
+.gxMapHead p {
+  margin-bottom: 0;
+}
+.gxButtons button,
+.gxTypes button,
+.gxIcon,
+.gxScope button,
+.gxZoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  background: #f2f6fb;
+  color: #193e68;
+  height: 34px;
+  width: 34px;
+}
+.gxButtons button:hover,
+.gxZoom button:hover,
+.gxIcon:hover,
+.gxScope button:hover,
+.gxTypes button:hover {
+  background: #e3edfa;
+}
+.gxButtons .gxExample,
+.gxScope button {
+  width: auto;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.gxTypes {
+  padding: 0 20px 14px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gxTypes button {
+  width: auto;
+  padding: 0 9px;
+  border: 1px solid #dce6f3;
+  background: white;
+  border-radius: 20px;
+  font-size: 13px;
+  height: 30px;
+}
+.gxTypes button[aria-pressed="false"] {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.gxTypes b {
+  font-weight: 400;
+  color: #50647c;
+}
+.gxShape,
+.gxLegend i {
+  display: inline-block;
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  background: #155db7;
+  border-radius: 50%;
+}
+.gxT1 {
+  background: #008781;
+  border-radius: 2px;
+}
+.gxT2 {
+  background: #8050ae;
+  border-radius: 0;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.gxT3 {
+  background: #c0800d;
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.88);
+}
+.gxStage {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  background: #f5f9fe;
+  border-block: 1px solid var(--line);
+  isolation: isolate;
+}
+.gxStage canvas {
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.gxZoom,
+.gxScope,
+.gxHover,
+.gxEmpty {
+  position: absolute;
+}
+.gxZoom {
+  display: grid;
+  bottom: 13px;
+  right: 13px;
+  gap: 2px;
+  box-shadow: 0 2px 8px #16396012;
+  border-radius: 11px;
+  background: #e3eaf4;
+  border: 1px solid #e3eaf4;
+  overflow: hidden;
+}
+.gxZoom button {
+  background: #fff;
+  font-size: 21px;
+  border-radius: 0;
+}
+.gxScope {
+  top: 12px;
+  left: 12px;
+}
+.gxScope button {
+  background: white;
+  border: 1px solid #cbd9ed;
+}
+.gxEmpty {
+  left: 50%;
+  top: 50%;
+  width: 75%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #456486;
+}
+.gxHover {
+  pointer-events: none;
+  background: #102f54f5;
+  max-width: min(275px, 84%);
+  box-shadow: 0 4px 14px #16396020;
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.38;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.gxMapFoot {
+  padding: 14px 20px;
+}
+.gxLegend {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gxLegend span,
+.gxLegend small {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gxLegend small {
+  margin-left: auto;
+  color: var(--sub);
+}
+.gxMapFoot p {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.gxInfo {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 18px 20px;
+  scrollbar-width: thin;
+}
+.gxPanelTitle {
+  background: white;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: bold;
+  color: #1c538d;
+  font-size: 15px;
+  min-height: 59px;
+}
+.gxPanelTitle button {
+  margin-left: auto;
+}
+.gxInfo h3 {
+  font-size: 16px;
+  line-height: 1.42;
+  margin: 16px 0 7px;
+  overflow-wrap: anywhere;
+}
+.gxInfo .gxKicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.09em;
+  color: #507092;
+  margin: 21px 0 8px;
+}
+.gxOutcome {
+  display: flex;
+  gap: 10px;
+  background: #12375f;
+  color: white;
+  padding: 13px 15px;
+  border-radius: 13px;
+}
+.gxInfo .gxOutcome {
+  margin: 15px 0 10px;
+}
+.gxOutcome > div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.gxOutcome span {
+  color: #c2d7ed;
+  font-size: 12px;
+}
+.gxOutcome strong {
+  font-size: 16px;
+}
+.gxOutcome > div:first-child:not(:only-child) strong {
+  color: var(--gold);
+}
+.gxScore {
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+}
+.gxScore b {
+  font-size: 19px;
+  color: #155db7;
+}
+.gxActions {
+  flex-wrap: wrap;
+  margin: 13px 0;
+}
+.gxActions .btn {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 8px 10px;
+}
+.gxInfo dl {
+  margin: 0 0 10px;
+}
+.gxInfo dl > div {
+  padding: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid #edf2f8;
+  font-size: 13px;
+}
+.gxInfo dt {
+  color: #536881;
+}
+.gxInfo dd {
+  margin: 0;
+  text-align: right;
+  max-width: 57%;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.gxValues summary {
+  cursor: pointer;
+  color: #1b579c;
+  font-size: 14px;
+  font-weight: bold;
+}
+.gxValues pre {
+  font: 12px/1.7 var(--mono);
+  max-height: 180px;
+  overflow: auto;
+  background: #f3f7fc;
+  border-radius: 10px;
+  padding: 12px;
+}
+.gxNeighbor {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 3px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.gxNeighbor:hover {
+  background: var(--pale);
+}
+.gxNeighbor > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.gxNeighbor b,
+.gxNeighbor small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.gxNeighbor small,
+.gxNeighbor em {
+  font-size: 12px;
+  color: var(--sub);
+  font-style: normal;
+}
+.gxWide .gxWorkspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gxWide .gxMap {
+  height: 86vh;
+}
+.gxWide .gxInfo {
+  height: auto;
+  max-height: 480px;
+}
+.gxAudit {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.gxAudit > div {
+  flex: 1;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.gxAudit > div > div {
+  display: grid;
+  gap: 3px;
+}
+.gxAudit small {
+  font-size: 14px;
+  color: var(--sub);
+}
+.gxAudit b {
+  font-size: 22px;
+}
+.gxHelp p {
+  margin-top: 12px;
+}
+@media (min-width: 801px) and (max-height: 850px) {
+  aside {
+    gap: 12px;
+  }
+  nav,
+  .foot {
+    gap: 5px;
+  }
+  aside button,
+  .foot .round {
+    height: min(42px, 6.1vh);
+  }
+}
+@media (max-width: 1150px) {
+  .gxRow {
+    grid-template-columns: 0.55fr 1.3fr 1fr 1fr;
+  }
+  .gxSearch {
+    grid-column: span 4;
+  }
+  .gxSearch .gxMatches {
+    right: auto;
+    left: 0;
+  }
+  .gxSecondary {
+    grid-template-columns: 1fr 1fr 1fr auto auto;
+  }
+  .gxMapHead {
+    padding: 16px 15px 10px;
+  }
+  .gxTypes {
+    padding: 0 14px 12px;
+  }
+  .gxButtons {
+    gap: 4px;
+  }
+  .gxButtons .gxExample {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 1000px) {
+  .gxWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gxMap {
+    height: 650px;
+  }
+  .gxInfo {
+    height: auto;
+    max-height: 520px;
+  }
+  .gxInfo .gxActions {
+    gap: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .gxRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .gxSearch,
+  .gxPast,
+  .gxField.gxModel,
+  .gxField:has([data-gfield="campus"]) {
+    grid-column: span 2;
+  }
+  .gxField.gxModel {
+    grid-row: 1;
+  }
+  .gxControls {
+    padding: 13px;
+    gap: 9px;
+  }
+  .gxRelations > div {
+    left: 0;
+    right: auto;
+  }
+  .gxSecondary .link {
+    justify-self: end;
+  }
+  .gxField select,
+  .gxField .dropdown select,
+  .gxSearch input[type="search"],
+  .gxRelations summary {
+    height: 37px;
+    font-size: 13px;
+  }
+  .gxMap {
+    height: 600px;
+  }
+  .gxLegend {
+    gap: 7px;
+  }
+  .gxLegend small {
+    margin: 0;
+  }
+  .gxMapFoot {
+    padding: 12px;
+  }
+  .gxMapHead {
+    padding: 14px;
+  }
+  .gxMapHead h2 {
+    font-size: 23px;
+  }
+  .gxTypes {
+    gap: 4px;
+  }
+  .gxTypes button {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  .gxAudit > div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gxAudit small {
+    font-size: 13px;
+  }
+  .gxZoom button {
+    width: 28px;
+    height: 28px;
+  }
+  .gxSearch .gxMatches {
+    width: 100%;
+  }
+}
+@media (max-width: 525px) {
+  nav button,
+  .logo {
+    width: 9.15vw;
+  }
+  .gxMap {
+    height: 570px;
+  }
+  .gxStage {
+    min-height: 235px;
+  }
+  .gxButtons .gxExample {
+    font-size: 12px;
+  }
+  .gxRow .gxSearch {
+    grid-column: span 2;
+  }
+  .gxField:has([data-gfield="outcome"]) {
+    grid-column: span 2;
+  }
+}
+.gxPeek {
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: #153960;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+@media (max-width: 1000px) {
+  .gxPeek {
+    display: flex;
+  }
+}
+@media (max-width: 525px) {
+  .gxMap {
+    height: 705px;
+  }
+  .gxStage {
+    min-height: 360px;
+  }
+  .gxInfo {
+    scroll-margin-top: 75px;
+  }
+}
+.gxWide .gxPeek {
+  display: flex;
+}
+
+/* view controls */
+.gxViews {
+  display: inline-flex;
+  padding: 3px;
+  background: #edf3f9;
+  border-radius: 10px;
+}
+.gxViews button {
+  height: 28px;
+  width: 38px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #456486;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.gxViews button[aria-pressed="true"] {
+  background: #143960;
+  color: white;
+}
+.gxOrbit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #154c8b;
+  border-radius: 20px;
+  border: 1px solid #ccdbec;
+  background: #ffffffef;
+  padding: 0 12px;
+  height: 34px;
+}
+.gxOrbit:hover,
+.gxOrbit[aria-pressed="true"] {
+  background: #dfedfc;
+}
+.gxHover {
+  z-index: 3;
+}
+@media (max-width: 530px) {
+  .gxViews button {
+    width: 32px;
+  }
+  .gxButtons {
+    flex-wrap: wrap;
+  }
+  .gxButtons .gxExample {
+    padding-inline: 6px;
+  }
+  .gxOrbit {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 370px) {
+  .gxButtons .gxExample svg {
+    display: none;
+  }
+  .gxButtons .gxExample {
+    letter-spacing: -0.25px;
+    padding-inline: 4px;
+  }
+  .gxButtons > .gxIcon {
+    width: 29px;
+  }
+  .gxViews button {
+    width: 28px;
+  }
+  .gxMap {
+    height: 748px;
+  }
+}
+
+/* label controls */
+.gxLabels {
+  position: relative;
+  margin-left: auto;
+  z-index: 4;
+}
+.gxLabels summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  height: 32px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #134780;
+  background: #edf5ff;
+  border: 1px solid #cfdef0;
+  border-radius: 10px;
+}
+.gxLabels summary::-webkit-details-marker {
+  display: none;
+}
+.gxLabels summary b {
+  font-size: 12px;
+  min-width: 18px;
+  line-height: 18px;
+  border-radius: 6px;
+  text-align: center;
+  color: white;
+  background: #205eaa;
+}
+.gxLabels[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.gxLabels summary:hover,
+.gxLabels[open] summary {
+  background: #deedff;
+}
+.gxChoices {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(265px, 82vw);
+  max-height: min(402px, 56vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 14px 12px;
+  box-shadow: 0 10px 32px #16395d25;
+  text-align: left;
+}
+.gxChoiceBar,
+.gxChoices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.gxChoices label:has(:disabled) {
+  color: #8293a7;
+  cursor: default;
+}
+.gxChoices input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #205eaa;
+  margin: 0;
+}
+.gxChoiceBar {
+  justify-content: space-between;
+  cursor: default;
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 5px;
+}
+.gxChoiceBar:first-child {
+  border-top: none;
+  margin-top: 0;
+  padding: 0 0 5px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.gxChoices .gxChoiceBar button {
+  width: auto;
+  font-size: 13px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  color: #195fa8;
+  font-weight: bold;
+}
+.gxChoiceBar button:hover {
+  text-decoration: underline;
+}
+.gxChoices p {
+  font-size: 12.5px;
+  margin: 5px 0 0;
+  line-height: 1.35;
+}
+@media (max-width: 530px) {
+  .gxLabels summary {
+    font-size: 12px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .gxChoices {
+    max-height: min(360px, 58vh);
+  }
+}

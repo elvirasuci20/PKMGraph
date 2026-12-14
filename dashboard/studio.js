@@ -43,6 +43,7 @@ export default function render(component) {
     eda: ["chart-column-big", "Data explorer"],
     models: ["layers-3", "Model results"],
     method: ["network", "Methodology"],
+    graph: ["waypoints", "Graph explorer"],
     queue: ["clipboard-list", "Review queue"],
     plan: ["calendar-days", "Planning"],
     routing: ["users-round", "Reviewer routing"],
@@ -119,7 +120,7 @@ export default function render(component) {
     )
       .map(
         ([k, [n, l]], i) =>
-          `${i === 4 ? "<hr>" : ""}<button data-go="${k}" aria-label="${l}" aria-current="${s.page === k ? "page" : "false"}">${icon(n, 21)}<span>${l}</span></button>`,
+          `${i === 5 ? "<hr>" : ""}<button data-go="${k}" aria-label="${l}" aria-current="${s.page === k ? "page" : "false"}">${icon(n, 21)}<span>${l}</span></button>`,
       )
       .join(
         "",
@@ -215,7 +216,7 @@ export default function render(component) {
    (n) => dec(n),
    "detail",
  )}</section>
- <section class="card">${cap("Projects by scheme", jump("eda", "Explore data"), "Funded projects · " + Y)}${bars(
+ <section class="card">${cap("Projects by scheme", jump("graph", "Explore graph"), "Funded projects · " + Y)}${bars(
    D.plan
      .map((r, i) => [r.scheme, r.Projects, i])
      .sort((a, b) => b[1] - a[1])
@@ -370,7 +371,7 @@ export default function render(component) {
     ]
     return (
       heading("How PKMGraph ranks funded projects for same-year PIMNAS qualification.") +
-      `<div class="grid"><section class="card graphcard">${cap("Annual graph", chip(Y), "Select a node type to inspect its relations.")}<div class="network"><svg viewBox="0 0 500 300" preserveAspectRatio="none"><path d="M75 66L245 141L415 66M245 141L250 246M205 141 C155 18 330 10 285 141" stroke="#5489cb" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/></svg>${nodes.map(([k, name, v, x, y]) => `<button data-node="${k}" style="left:${x}%;top:${y}%"><strong>${num(v)}</strong>${name}</button>`).join("")}</div><p>Each year has a separate graph. Every project also links to ${D.neighbors} similar titles from its own cohort.</p></section>
+      `<div class="grid"><section class="card graphcard">${cap("Annual graph", jump("graph", "Explore graph"), "Select a node type to inspect its relations.")}<div class="network"><svg viewBox="0 0 500 300" preserveAspectRatio="none"><path d="M75 66L245 141L415 66M245 141L250 246M205 141 C155 18 330 10 285 141" stroke="#5489cb" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/></svg>${nodes.map(([k, name, v, x, y]) => `<button data-node="${k}" style="left:${x}%;top:${y}%"><strong>${num(v)}</strong>${name}</button>`).join("")}</div><p>Each year has a separate graph. Every project also links to ${D.neighbors} similar titles from its own cohort.</p></section>
  <section class="card">${cap("From title to ranking", chip("4 stages"))}${[
    [
      "Funding records",
@@ -910,7 +911,7 @@ export default function render(component) {
        j === s.model ? "winner" : "",
      ),
    ),
- )}<button class="btn primary" data-use="${i}">Open in title evaluator ${icon("arrow-right")}</button>`,
+ )}<div class="actions"><button class="btn primary" data-graph-project="${i}">${icon("waypoints")} Explore graph</button><button class="btn" data-use="${i}">Open in title evaluator ${icon("arrow-right")}</button></div>`,
     )
   }
   const explanations = {
@@ -1280,7 +1281,22 @@ export default function render(component) {
 
   // dashboard actions
 
-  const readers = { home, eda, models, method, plan, queue, routing, title }
+  const explorer = createGraphExplorer({
+    root,
+    D,
+    s,
+    esc,
+    num,
+    dec,
+    pct,
+    icon,
+    heading,
+    modelPicker,
+    request: (year) => bridge.setTriggerValue("graph", { year, id: Date.now() }),
+    openProject: project,
+    download,
+  })
+  const readers = { graph: explorer.page, home, eda, models, method, plan, queue, routing, title }
   let timer, trendTimer
   function setTrend(value, scroll = false) {
     s.trend = value
@@ -1308,7 +1324,8 @@ export default function render(component) {
       nav() +
       `<main>${readers[s.page]()}<footer>PKMGraph <span>·</span> Funded PKM projects, ${A[0].Year}–${Y}</footer></main><dialog aria-label="Details"></dialog><div class="tooltip" role="tooltip"></div>`
     listing()
-    atmosphere()
+    if (s.page === "graph") dispose = explorer.mount()
+    else atmosphere()
     if (go) root.scrollIntoView({ block: "start", behavior: "instant" })
   }
   function change(go = false) {
@@ -1366,6 +1383,11 @@ export default function render(component) {
     if (d.evaluateWith != null) {
       s.model = +d.evaluateWith
       go("title")
+      return
+    }
+    if (d.graphProject != null) {
+      explorer.jump(+d.graphProject)
+      go("graph")
       return
     }
     if (d.go) {
@@ -1601,6 +1623,7 @@ export default function render(component) {
   document.addEventListener("keydown", shortcuts)
   root._update = (c) => {
     bridge = c
+    if (c.data.graph) explorer.receive(c.data.graph)
     const response = c.data.answer
     if (response?.id && response.id === id) {
       waiting = false

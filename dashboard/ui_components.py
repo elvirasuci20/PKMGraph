@@ -40,8 +40,12 @@ def load_ui():
     return st.components.v2.component(
         "pkmgraph_studio",
         html='<div id="studio"></div>',
-        css=(UI / "studio.css").read_text(encoding="utf-8"),
-        js=(UI / "studio.js").read_text(encoding="utf-8"),
+        css=(UI / "studio.css").read_text(encoding="utf-8")
+        + "\n"
+        + (UI / "graph.css").read_text(encoding="utf-8"),
+        js=(UI / "studio.js").read_text(encoding="utf-8")
+        + "\n"
+        + (UI / "graph.js").read_text(encoding="utf-8"),
     )
 
 
