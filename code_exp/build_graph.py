@@ -7,8 +7,9 @@ import pandas as pd
 import torch
 from torch_geometric.data import HeteroData
 
-PROC_DIR = Path("processed")
-GRAPH_DIR = Path("graphs")
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+PROC_DIR = DATA_DIR / "processed"
+GRAPH_DIR = DATA_DIR / "graphs"
 K_NN = 10
 ROLE = {2022: "train", 2023: "train", 2024: "train", 2025: "val", 2026: "test"}
 

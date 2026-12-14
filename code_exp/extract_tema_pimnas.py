@@ -4,9 +4,11 @@ from pathlib import Path
 import pandas as pd
 import pymupdf
 
-REPO_DIR = Path(".")
-DOC_DIR = REPO_DIR / "documents"
-OUT_CSV = REPO_DIR / "Tema_PIMNAS.csv"
+REPO_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_DIR / "data"
+DOC_DIR = DATA_DIR / "documents"
+(DATA_DIR / "raw").mkdir(parents=True, exist_ok=True)
+OUT_CSV = DATA_DIR / "raw" / "Tema_PIMNAS.csv"
 
 SOURCES = {
     2022: dict(file="Buku Saku Pimnas 35 tahun 2022.pdf", pimnas_ke=35,

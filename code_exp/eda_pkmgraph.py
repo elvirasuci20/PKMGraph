@@ -7,8 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-REPO_DIR = Path(".")
-DATA_CSV = REPO_DIR / "PKMGraph_Master_with_theme_sim.csv"
+REPO_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_DIR / "data"
+DATA_CSV = DATA_DIR / "PKMGraph_Master_with_theme_sim.csv"
 EDA_DIR = REPO_DIR / "eda"
 FIG_DIR, TAB_DIR = EDA_DIR / "figures", EDA_DIR / "tables"
 for d in (FIG_DIR, TAB_DIR):

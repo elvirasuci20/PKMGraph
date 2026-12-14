@@ -16,9 +16,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "processed"
-EMB_DIR = ROOT / "embeddings"
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data" / "processed"
+EMB_DIR = ROOT / "data" / "embeddings"
 OUT_DIR = ROOT / "PKMGraph_output"
 EDA_DIR = ROOT / "eda" / "tables"
 

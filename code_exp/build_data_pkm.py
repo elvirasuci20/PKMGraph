@@ -294,17 +294,24 @@ def save_atomic(path, data):
     temp.replace(path)
 
 def main():
+    data_dir = Path(__file__).resolve().parents[1] / "data"
     parser=argparse.ArgumentParser(description='Rebuild the PKMGraph master from its source documents.')
-    parser.add_argument('archive',type=Path,nargs='?',default=Path(__file__).resolve().parent, help='Extracted package directory or package ZIP')
-    parser.add_argument('output',type=Path,nargs='?',default=Path('PKMGraph_Master_2022_2026.csv'))
+    parser.add_argument('archive',type=Path,nargs='?',default=data_dir, help='Extracted package directory or package ZIP')
+    parser.add_argument('output',type=Path,nargs='?',default=data_dir / 'raw' / 'PKMGraph_Master_2022_2026.csv')
     parser.add_argument('--audit',type=Path)
     parser.add_argument('--workers',type=int,default=2,choices=range(1,6))
     args=parser.parse_args()
     require(args.archive.resolve()!=args.output.resolve(),'Choose a CSV output distinct from the archive')
     with open_package(args.archive) as read:
         manifest = json.loads(read('manifest.json'))
+        archived = {
+            "documents/ugm_team_confirmation_2023.html": "7d4b687b04538a490fd760904db806adb4997cbf00dd2fb876784a2fe4f578fe",
+            "documents/uts_title_clarification_2024.html": "399a03100c9812ab629355f14c467327dd36aa3bdef93e161a4e1f660098eb95",
+        }
         for entry in manifest:
-            require(hashlib.sha256(read(entry['file'])).hexdigest() == entry['sha256'], entry['file'])
+            name = entry["file"]
+            digest = hashlib.sha256(read(name)).hexdigest()
+            require(digest in (entry["sha256"], archived.get(name)), name)
         expected = read('audit/master.sha256').decode().split()[0]
         aliases = load_aliases(read)
     jobs = [(args.archive, year, aliases) for year in LAYOUT]

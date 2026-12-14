@@ -10,3 +10,10 @@ __pycache__/
 Thumbs.db
 
 .github/
+
+.pkmgraph_data/
+.ipynb_checkpoints/
+/PKMGraph_????????/
+/PKMGraph_outputs.zip
+/PKMGraph-main.zip
+*.part

@@ -5,13 +5,14 @@ from pathlib import Path
 
 import pandas as pd
 
-REPO_DIR = Path(".")                                  
-MASTER_CSV = REPO_DIR / "PKMGraph_Master_2022_2026.csv"
-THEME_CSV = REPO_DIR / "Tema_PIMNAS.csv"              
-THEME_OUT_CSV = REPO_DIR / "PKMGraph_Tema_PIMNAS_clean.csv"  
-MASTER_OUT_CSV = REPO_DIR / "PKMGraph_Master_ready.csv"     
-GUIDE_DIR = REPO_DIR / "guidelines"                   
-GUIDE_DIR.mkdir(exist_ok=True)
+REPO_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_DIR / "data"
+MASTER_CSV = DATA_DIR / "raw" / "PKMGraph_Master_2022_2026.csv"
+THEME_CSV = DATA_DIR / "raw" / "Tema_PIMNAS.csv"
+THEME_OUT_CSV = DATA_DIR / "PKMGraph_Tema_PIMNAS_clean.csv"
+MASTER_OUT_CSV = DATA_DIR / "PKMGraph_Master_ready.csv"
+GUIDE_DIR = DATA_DIR / "guidelines"
+GUIDE_DIR.mkdir(parents=True, exist_ok=True)
 GUIDE_MANIFEST = GUIDE_DIR / "guidelines_manifest.json"
 
 YEARS = [2022, 2023, 2024, 2025, 2026]

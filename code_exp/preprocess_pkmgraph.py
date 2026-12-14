@@ -9,10 +9,11 @@ import pandas as pd
 from sklearn.cluster import HDBSCAN, KMeans
 from sklearn.metrics import silhouette_score
 
-REPO_DIR = Path(".")
-MASTER_CSV = REPO_DIR / "PKMGraph_Master_with_theme_sim.csv"
-PROJECT_EMB = REPO_DIR / "embeddings" / "project_title_embeddings.npz"
-OUT_DIR = REPO_DIR / "processed"
+REPO_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_DIR / "data"
+MASTER_CSV = DATA_DIR / "PKMGraph_Master_with_theme_sim.csv"
+PROJECT_EMB = DATA_DIR / "embeddings" / "project_title_embeddings.npz"
+OUT_DIR = DATA_DIR / "processed"
 
 SEED = 42
 SPLIT = {2022: "train", 2023: "train", 2024: "train", 2025: "val", 2026: "test"}
@@ -251,7 +252,7 @@ def write_report(path, df, cfg, X, ic, miss, coverage, sizes, kw, emb_model, arg
          "<details><summary>Kata kunci tiap topik</summary>", "",
          md_table(["Topik", "Proyek train", "Kata kunci"], [[r.topic_id, r.n_train, r.keywords] for r in kw.itertuples()]),
          "", "</details>", "",
-         "## 5. File keluaran (`processed/`)", "",
+         "## 5. File keluaran (`data/processed/`)", "",
          md_table(["File", "Isi"],
                   [["`project_features.npz`", "fitur 393-d, label, tahun, split, topik, indeks institusi/skema, embedding judul"],
                    ["`project_table.csv`", "tabel proyek lengkap (termasuk kolom tema untuk analisis terpisah)"],

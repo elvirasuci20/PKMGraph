@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from pkm_engine import EXAMPLE_TITLES, PKMEngine, SCHEME_DESCRIPTIONS, build_engine
-from ui_components import (
+from dashboard.pkm_engine import EXAMPLE_TITLES, PKMEngine, SCHEME_DESCRIPTIONS, build_engine
+from dashboard.ui_components import (
     render_gain_curve_chart,
     render_grouped_bar_chart,
     render_hbar_chart,

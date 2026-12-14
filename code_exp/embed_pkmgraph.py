@@ -9,14 +9,15 @@ import numpy as np
 import pandas as pd
 
 
-REPO_DIR = Path(".")
-MASTER_CSV = REPO_DIR / "PKMGraph_Master_ready.csv"
-THEME_CSV = REPO_DIR / "PKMGraph_Tema_PIMNAS_clean.csv"
-EMB_DIR = REPO_DIR / "embeddings"
-EMB_DIR.mkdir(exist_ok=True)
+REPO_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO_DIR / "data"
+MASTER_CSV = DATA_DIR / "PKMGraph_Master_ready.csv"
+THEME_CSV = DATA_DIR / "PKMGraph_Tema_PIMNAS_clean.csv"
+EMB_DIR = DATA_DIR / "embeddings"
+EMB_DIR.mkdir(parents=True, exist_ok=True)
 THEME_EMB = EMB_DIR / "theme_embeddings.npz"
 PROJECT_EMB = EMB_DIR / "project_title_embeddings.npz"
-OUT_CSV = REPO_DIR / "PKMGraph_Master_with_theme_sim.csv"
+OUT_CSV = DATA_DIR / "PKMGraph_Master_with_theme_sim.csv"
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 BATCH_SIZE = 64
