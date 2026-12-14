@@ -56,6 +56,7 @@ export default function render(component) {
     metric: "AP",
     family: "All",
     model: 0,
+    scope: "All projects",
     k: D.k,
     strategy: "Global ranking",
     minimum: 40,
@@ -192,7 +193,7 @@ export default function render(component) {
     )}</div></section>`
   }
   function reviewStats() {
-    const hits = D.order[0].slice(0, s.k).reduce((n, i) => n + P[i].pimnas_qualified, 0)
+    const hits = D.order[s.model].slice(0, s.k).reduce((n, i) => n + P[i].pimnas_qualified, 0)
     return { hits, precision: hits / s.k, recall: hits / F }
   }
   function coverage() {
@@ -208,7 +209,7 @@ export default function render(component) {
         ["graduation-cap", "Finalist rate", pct(T.hits / T.n), "eda"],
         ["boxes", "Models evaluated", M.length, "models"],
       ]) +
-      `<div class="grid wide">${annual()}<section class="card dark">${cap("Review coverage", round("queue", "Open review queue"), Y + " · " + esc(D.leader))}<div id="coverage">${coverage()}</div><div class="budget"><label for="budget">Review budget</label><strong id="kVal">Top ${s.k}</strong></div><input id="budget" type="range" aria-label="Review budget" min="1" max="${N}" step="1" value="${s.k}" style="--progress:${(s.k / N) * 100}%"></section></div>
+      `<div class="grid wide">${annual()}<section class="card dark">${cap("Review coverage", round("queue", "Open review queue"), Y + " · Global ranking")}<div class="darkpick">${modelPicker()}</div><div id="coverage">${coverage()}</div><div class="budget"><label for="budget">Review budget</label><strong id="kVal">Top ${s.k}</strong></div><input id="budget" type="range" aria-label="Review budget" min="1" max="${N}" step="1" value="${s.k}" style="--progress:${(s.k / N) * 100}%"></section></div>
  <div class="grid"><section class="card">${cap("Leading models", jump("models", "All " + M.length + " models"), "Average precision on the " + Y + " cohort")}${bars(
    M.slice(0, 5).map((m, i) => [m.Model, m.AP, i]),
    (n) => dec(n),
@@ -387,11 +388,15 @@ export default function render(component) {
    ],
    [
      "Score fusion",
-     "The leading pair combines standardized R-GCN and XGBoost scores at equal weight. Ranking uses the fused score. Calibrated probabilities inform planning.",
+     "The leading pair weights R-GCN and XGBoost equally. Ranking uses the fused score. Calibrated probabilities inform planning.",
    ],
  ]
    .map(([name, t], i) => `<div class="step"><i>0${i + 1}</i><div><h3>${name}</h3><p>${t}</p></div></div>`)
    .join("")}</section></div>
+ <section class="card">${cap("New title simulation", jump("title", "Evaluate title"), "2026 reference cohort")}
+ <p>The evaluator loads 54 saved neural checkpoints from six architectures, three seeds and epochs 12, 16 and 20. Training uses the 2022–2025 cohorts. A matching 2026 title, institution and scheme retrieves the archived prediction.</p>
+ <p>For a new title, MiniLM and lexical features define a project with links to its institution, scheme, topic and ten nearest titles. Graph models update node representations on this augmented graph. The score combines both components for hybrid models. Standalone XGBoost uses a different feature set from the XGBoost component in a pair.</p>
+ <p>Results are simulations for funded projects. Reference features and incoming neighbors of existing projects stay fixed. Guideline similarities for new text are approximated from historical alignments. All methods share the same review budget.</p></section>
  <section class="card">${cap("Temporal evaluation", jump("models", "Compare models"), "Rolling validation · seeds " + D.seeds.join(", "))}
  ${table(
    ["Stage", "Training", "Evaluation", "Funded", "Finalists", "Rate"],
@@ -416,14 +421,59 @@ export default function render(component) {
 
   // review scenarios
 
-  function queueFor(m) {
+  const modelPicker = () =>
+    select(
+      "model",
+      M.map((r, i) => [i, r.Model]),
+      "Ranking model",
+    )
+  function methods(extra = "") {
+    return `<section class="card modelbar">${field("Ranking model", modelPicker())}${field("Review budget", `<input type="number" aria-label="Review budget" min="1" max="${N}" data-set="k" value="${s.k}">`)}${extra}<button class="link" data-detail="${s.model}">${icon("layers-3", 16)} Method & metrics</button></section>`
+  }
+  function projections() {
+    return D.plan.map((r) => {
+      const Expected = P.reduce((n, p, i) => n + (p.scheme === r.scheme ? D.prob[s.model][i] : 0), 0)
+      return { ...r, Expected, Residual: r.Observed - Expected, Model: M[s.model].Model }
+    })
+  }
+  function scenarios() {
+    const baseIds = D.order[s.model].slice(0, s.k),
+      baseSet = new Set(baseIds)
+    const campus = (i) => P[i].institution_code_source,
+      original = new Set(baseIds.map(campus))
+    const count = (ids) => ids.reduce((n, i) => n + P[i].pimnas_qualified, 0)
+    const targets = [
+      ...new Set(
+        D.reach.map((r) =>
+          Math.min(
+            Math.round((r.Minimum * s.k) / D.k),
+            new Set(P.map((x) => x.institution_code_source)).size,
+          ),
+        ),
+      ),
+    ]
+    return targets.map((Minimum) => {
+      const ids = [...queueFor(s.model, "Minimum campuses", Minimum)],
+        seen = new Set(ids.map(campus))
+      return {
+        Minimum,
+        Campuses: seen.size,
+        Finalists: count(ids),
+        "New campuses": [...seen].filter((c) => !original.has(c)).length,
+        Change: count(ids) - count(baseIds),
+        Exchanges: ids.filter((i) => !baseSet.has(i)).length,
+        "Limited history": ids.filter((i) => D.history[i] < 10).length,
+      }
+    })
+  }
+  function queueFor(m, strategy = s.strategy, minimum = s.minimum) {
     const order = D.order[m],
       k = s.k
-    if (s.strategy === "Minimum campuses") {
+    if (strategy === "Minimum campuses") {
       const group = new Set(),
         forced = new Set()
       for (const i of order) {
-        if (forced.size >= Math.min(k, s.minimum)) break
+        if (forced.size >= Math.min(k, minimum)) break
         const code = P[i].institution_code_source
         if (!group.has(code)) {
           group.add(code)
@@ -436,7 +486,7 @@ export default function render(component) {
       }
       return new Set(order.filter((i) => forced.has(i)))
     }
-    if (s.strategy === "Proportional by scheme") {
+    if (strategy === "Proportional by scheme") {
       const quotas = D.schemes.map((key) => {
         const exact = (D.plan.find((r) => r.scheme === key).Projects * k) / N
         return { key, count: Math.floor(exact), fraction: exact % 1 }
@@ -503,9 +553,11 @@ export default function render(component) {
     )
   }
   function plan() {
-    let total = D.plan.reduce((a, r) => a + r.Expected, 0)
+    const planRows = projections()
+    let total = planRows.reduce((a, r) => a + r.Expected, 0)
     return (
       heading("Estimate the number of finalists and explore how review slots affect campus representation.") +
+      methods() +
       tiles([
         ["chart-line", "Projected finalists", dec(total, 1)],
         ["graduation-cap", "Observed finalists", F],
@@ -513,12 +565,12 @@ export default function render(component) {
         ["layers-3", "Schemes", D.schemes.length],
       ]) +
       `<div class="grid"><section class="card">${cap("Finalists by scheme", chip(Y), "Expected counts sum the probabilities of funded projects.")}<div class="legend"><i></i>Projected<i></i>Observed</div>
- <div class="cols">${D.plan.map((r, i) => `<button data-scheme="${i}" data-tip="${r.scheme} · ${dec(r.Expected, 1)} projected · ${r.Observed} observed"><div>${[r.Expected, r.Observed].map((n) => `<i style="height:${(n / Math.max(...D.plan.flatMap((t) => [t.Expected, t.Observed]))) * 94}%;--i:${i}"></i>`).join("")}</div>${r.scheme.slice(4)}</button>`).join("")}</div></section>
+ <div class="cols">${planRows.map((r, i) => `<button data-scheme="${i}" data-tip="${r.scheme} · ${dec(r.Expected, 1)} projected · ${r.Observed} observed"><div>${[r.Expected, r.Observed].map((n) => `<i style="height:${(n / Math.max(...planRows.flatMap((t) => [t.Expected, t.Observed]))) * 94}%;--i:${i}"></i>`).join("")}</div>${r.scheme.slice(4)}</button>`).join("")}</div></section>
  <section class="card">${cap("Projection errors", button("planCSV", "Export", "download"))}${table(
    ["Scheme", "Expected", "Actual", "Residual"],
-   D.plan.map((r) => tr([r.scheme, dec(r.Expected, 1), r.Observed, signed(dec(r.Residual, 1))])),
+   planRows.map((r) => tr([r.scheme, dec(r.Expected, 1), r.Observed, signed(dec(r.Residual, 1))])),
  )}</section></div>
- <section class="card">${cap("Campus coverage scenarios", jump("queue", "Review queue"), esc(D.leader) + " · " + D.k + " reviews. Select a minimum to open the corresponding queue.")}
+ <section class="card">${cap("Campus coverage scenarios", jump("queue", "Review queue"), esc(M[s.model].Model) + " · " + s.k + " reviews. Select a minimum to open the corresponding queue.")}
  ${table(
    [
      "Minimum",
@@ -529,7 +581,7 @@ export default function render(component) {
      "Exchanges",
      "Limited history",
    ],
-   D.reach.map((r) =>
+   scenarios().map((r) =>
      tr([
        `<button class="link" data-scenario="${r.Minimum}">${r.Minimum} ${icon("arrow-up-right", 15)}</button>`,
        r.Campuses,
@@ -546,22 +598,31 @@ export default function render(component) {
   function routing() {
     const hasD = (p) => p["Suggested domains"],
       hasM = (p) => p["Suggested methods"]
+    const pool = D.order[s.model].slice(0, s.scope === "Top K" ? s.k : N).map((i) => P[i])
+    const demand = D.demand.map((row) => {
+      const key = row.Axis + "s"
+      const matches = pool.filter((p) => (p[key] || "").split(", ").includes(row.Area))
+      return { ...row, Titles: matches.length }
+    })
     return (
-      heading("Find subject and method expertise for funded projects. A title may have several tags.") +
+      heading("The model sets project priority. Subject and method tags come from the title evidence.") +
+      methods(
+        field("Portfolio", select("scope", ["All projects", ["Top K", "Global Top " + s.k]], "Portfolio")),
+      ) +
       tiles([
-        ["book-open", "Domain assigned", P.filter(hasD).length],
-        ["microscope", "Method assigned", P.filter(hasM).length],
-        ["check", "Both assigned", P.filter((p) => hasD(p) && hasM(p)).length],
-        ["scan-line", "Neither assigned", P.filter((p) => !hasD(p) && !hasM(p)).length],
+        ["book-open", "Domain assigned", pool.filter(hasD).length],
+        ["microscope", "Method assigned", pool.filter(hasM).length],
+        ["check", "Both assigned", pool.filter((p) => hasD(p) && hasM(p)).length],
+        ["scan-line", "Neither assigned", pool.filter((p) => !hasD(p) && !hasM(p)).length],
       ]) +
       `<div class="grid">${["Domain", "Method"]
         .map(
           (
             k,
-          ) => `<section class="card">${cap(k + " demand", chip("Titles"), "Select an area to filter the portfolio.")}
+          ) => `<section class="card">${cap(k + " demand", chip("Titles"), "All detected tags, including additional expertise. Select an area to filter.")}
  ${bars(
-   D.demand
-     .map((x, i) => [x.Area, x.Titles, i, x.Direct + " direct · " + x["Inferred only"] + " inferred"])
+   demand
+     .map((x, i) => [x.Area, x.Titles, i, x.Titles + " of " + pool.length + " titles"])
      .filter((r) => D.demand[r[2]].Axis === k),
    num,
    "tag",
@@ -570,7 +631,7 @@ export default function render(component) {
         .join("")}</div>
  <section class="card" id="portfolio">${cap("Reviewer portfolio", button("listCSV", "Export portfolio", "download"))}
  <div class="controls">${searchBox("filter", "Title, campus or expertise")}${select("scheme", ["All schemes", ...D.schemes], "Filter scheme")}${select("review", ["All evidence", ...new Set(P.map((p) => p.Review))], "Review evidence")}<label><input type="checkbox" data-set="flag" ${s.flag ? "checked" : ""}> Flagged schemes</label></div><div id="listing"></div></section>
- <details class="card"><summary>Scheme uncertainty and priority themes</summary>${table(
+ <details class="card"><summary>All projects · Scheme uncertainty and priority themes</summary>${table(
    ["Scheme", "Top 1", "Top 2", "Coverage", "Mean list size", "Flagged"],
    D.uncertainty.map((x) =>
      tr([x.Recorded, pct(x.Top1), pct(x.Top2), pct(x.Coverage), dec(x.Mean_size, 2), x.Review]),
@@ -606,11 +667,13 @@ export default function render(component) {
       }))
     } else {
       const q = s.page === "queue",
-        m = q ? s.model : 0,
+        m = s.model,
         { chosen, hist } = q ? selection() : {}
+      const topSet = new Set(D.order[m].slice(0, s.k))
       filtered = D.order[m]
         .map((i, j) => ({ i, p: P[i], rank: j + 1 }))
         .filter(({ i, p }) => {
+          if (!q && s.scope === "Top K" && !topSet.has(i)) return false
           if (s.scheme !== "All schemes" && s.scheme !== p.scheme) return false
           if (q) {
             if (s.view === "Selected projects" && !chosen.has(i)) return false
@@ -625,6 +688,8 @@ export default function render(component) {
             p.Institution,
             p.scheme,
             p.funding_title,
+            p["Suggested domains"],
+            p["Suggested methods"],
             p.Domains,
             p.Methods,
             p["Priority theme"],
@@ -635,7 +700,7 @@ export default function render(component) {
         })
       labels = q
         ? ["Rank", "Project", "Scheme", "Score", "Probability", "Selected", "Outcome"]
-        : ["Rank", "Project", "Scheme", "Suggested domains", "Suggested methods", "Review"]
+        : ["Rank", "Project", "Scheme", "Probability", "Suggested domains", "Suggested methods", "Review"]
       renderRow = ({ i, p, rank }) =>
         tr([
           rank,
@@ -648,13 +713,18 @@ export default function render(component) {
                 chosen.has(i) ? "Yes" : "No",
                 p.pimnas_qualified ? "Finalist" : "Funded only",
               ]
-            : [esc(p["Suggested domains"] || "—"), esc(p["Suggested methods"] || "—"), esc(p.Review)]),
+            : [
+                pct(D.prob[m][i], 2),
+                esc(p["Suggested domains"] || "—"),
+                esc(p["Suggested methods"] || "—"),
+                esc(p.Review),
+              ]),
         ])
       exportRows = filtered.map(({ i, p, rank }) => {
         let data = { ...p, Rank: rank, Model: M[m].Model, Score: D.score[m][i], Probability: D.prob[m][i] }
+        delete data["Score selection"]
+        delete data["Campus scenario"]
         if (q) {
-          delete data["Score selection"]
-          delete data["Campus scenario"]
           Object.assign(data, {
             Selected: chosen.has(i),
             Strategy: s.strategy,
@@ -674,42 +744,110 @@ export default function render(component) {
 
   // title evaluation
 
+  function comparison(a) {
+    return M.map((m, i) => ({
+      Model: m.Model,
+      Source: a.archive == null ? "Simulation" : "Archive",
+      Score: a.methods[i].score,
+      Probability: a.methods[i].prob,
+      Rank: a.methods[i].rank,
+      Cohort: a.cohort,
+      Percentile: a.methods[i].percentile,
+      Budget: s.k,
+      Selected: a.methods[i].rank <= s.k,
+    }))
+  }
+  function resultPanel(a) {
+    const m = M[s.model],
+      r = a.methods[s.model],
+      archived = a.archive != null,
+      graph = m.Family === "GNN",
+      inside = r.rank <= s.k
+    const message = archived
+      ? "Exact title, scheme and institution match. The scores and ranks come directly from the 2026 experiment."
+      : "The new project joins 1,001 funded projects. Its title uses quantized MiniLM and approximate guideline features. The archive stays unchanged."
+    const source = archived ? "Archive · " + P[a.archive].project_id : "New title · simulation"
+    const caption =
+      m.Model === "Campus history"
+        ? "Only the institution’s prior record affects this baseline."
+        : graph
+          ? "The graph connects this title to its institution, scheme, topic and ten similar projects."
+          : "This method uses project features without graph message passing."
+    return (
+      methods() +
+      `<section class="card prediction">
+       ${cap("PIMNAS qualification", chip(source), esc(a.input.title))}
+       <div class="readout"><div class="predhero"><small>${esc(m.Model)}</small><strong>${pct(r.prob, 2)}</strong><span>Estimated probability if funded</span></div>
+       <div class="standing"><div class="place"><div><small>Global rank</small><b>#${num(r.rank)} <small>/ ${num(a.cohort)}</small></b></div><div><small>Percentile</small><b>${dec(r.percentile * 100, 1)}</b></div><div><small>Score</small><b>${dec(r.score, 3)}</b></div></div>
+       <div class="rankline" role="img" aria-label="Rank ${r.rank} of ${a.cohort}. Budget ${s.k}"><i style="width:${(100 * s.k) / a.cohort}%"></i><b style="left:${100 * (1 - r.percentile)}%"></b></div>
+       <div class="rankcaption"><b>${inside ? "Inside" : "Outside"} Top ${num(s.k)}</b><span>${inside ? num(s.k - r.rank) + " places above cutoff" : num(r.rank - s.k) + " places below cutoff"}</span></div></div></div>
+       <p>${message} ${caption} ${r.ties > 1 ? num(r.ties) + " projects share this score. A deterministic tie-break sets their order." : ""}</p>
+       <p>Conditional on PKM funding. This estimate cannot predict who receives funding or guarantee a place at PIMNAS.</p>
+       <div class="actions">${button("compare", "Compare " + M.length + " methods", "layers-3")}${button("scoresCSV", "Export scores", "download")}${archived ? `<button class="btn" data-project="${a.archive}">Open project</button>` : ""}</div>
+    </section>`
+    )
+  }
+  function compareMethods() {
+    modal(
+      "Compare methods",
+      `<p>${esc(answer.input.title)}</p><p>Select a method to see its results. The review budget is ${num(s.k)}.</p>` +
+        table(
+          ["Method", "Rank", "Probability", "Percentile", "Top " + s.k],
+          comparison(answer).map((r, i) =>
+            tr(
+              [
+                `<button class="link" data-choose="${i}">${esc(r.Model)}</button>`,
+                "#" + r.Rank,
+                pct(r.Probability, 2),
+                dec(r.Percentile * 100, 1),
+                r.Selected ? "Yes" : "No",
+              ],
+              i === s.model ? "winner" : "",
+            ),
+          ),
+        ),
+    )
+  }
+  function neighborhood(a) {
+    const graph = M[s.model].Family === "GNN"
+    return `<section class="card neighborhood">${cap(graph ? "Graph neighborhood" : "Similar projects in 2026", chip("Topic " + a.topic), graph ? "Select a neighboring project to inspect its archived scores." : "Context for comparison. This method does not run graph message passing.")}
+       <div class="relations"><div>${icon("landmark")}<span>${esc(a.input.institution)}</span></div><div>${icon("layers-3")}<span>${a.input.scheme}</span></div><div>${icon("network")}<span>10 similar titles</span></div></div>
+       <div class="peergrid">${a.peers.map((j, k) => `<button data-project="${j}" data-tip="${esc(P[j].funding_title)}"><small>${P[j].scheme} · ${P[j].project_id.slice(-4)}</small><b>${dec(a.peer_sim[k], 3)}</b><span style="width:${100 * Math.max(0, a.peer_sim[k])}%"></span></button>`).join("")}</div>
+       <p>Cosine similarity to the query title. These values measure text similarity, not feature importance.</p>
+    </section>`
+  }
   function title() {
     const f = s.form
     return (
-      heading("Compare a proposed PKM title with historical projects, schemes and reviewer profiles.") +
+      heading("Estimate PIMNAS qualification for a funded project and compare all 17 methods.") +
+      (!answer || answer.error ? methods() : "") +
       `<section class="card">${cap("Proposal details", chip("Indonesia · PKM"))}
  <div class="samples">${D.examples.map((e, i) => `<button data-example="${i}">${esc(e.label.split(" (Test)")[0])}</button>`).join("")}</div>
  <form id="titleform">${field("Proposal title", `<textarea name="title" rows="3" maxlength="800" required>${esc(f.title)}</textarea>`)}
  <div class="controls">${field("PKM scheme", select("chosenScheme", D.schemes, "PKM scheme", f.scheme))}${field("Institution", `<input name="institution" aria-label="Institution" required list="schools" value="${esc(f.institution)}"><datalist id="schools">${[D.cold, ...D.institutions].map((x) => `<option value="${esc(x)}"></option>`).join("")}</datalist>`)}
  <button class="btn primary" type="submit" ${waiting ? "disabled" : ""}>${icon("scan-text")} ${waiting ? "Analyzing…" : "Evaluate title"}</button></div>
- <p id="tip" role="status">${waiting ? "Preparing the title models. This may take a few seconds." : esc(D.descriptions[f.scheme])}</p></form></section>
+ <p id="tip" role="status">${waiting ? "Evaluating all methods. The first run loads the saved models." : esc(D.descriptions[f.scheme])}</p></form></section>
  <div id="diagnosis">${diagnosis()}</div>`
     )
   }
   function diagnosis() {
     const a = answer
-    if (waiting || !a)
+    if (waiting) return '<div class="working" role="status">Scoring the cohort…</div>'
+    if (!a)
       return note(
-        "New titles receive diagnostic percentiles from two logistic models fitted on 2022–2025 data. These percentiles do not estimate qualification probability. Only archived projects have a stored graph-model prediction.",
+        "A new title joins the 2026 cohort for a simulation. Matching the original title, scheme and institution retrieves its archived results.",
       )
     if (a.error) return note(esc(a.error))
     const list = s.match === "All schemes" ? a.all_neighbors : a.same_neighbors
-    const v = a.match[0]
-    return `<section class="card">${cap("Title diagnostics", chip(a.input.scheme), esc(a.input.title))}
- ${v ? note("Archived match · " + esc(v.project_id) + " · " + esc(v.Institution) + " · " + v.scheme + ". " + esc(D.leader) + " ranked the original project #" + v.Rank + " with a recorded probability of " + pct(v["Qualification probability"], 2) + ".") : ""}
- ${tiles([
-   ["scan-text", "Title percentile", dec(a.title_pct, 1)],
-   ["landmark", "Context percentile", dec(a.context_pct, 1)],
-   ["target", "Scheme fit", "#" + a.rank + " / " + D.schemes.length],
-   ["file-text", "Words", a.input.title.split(/\s+/).length],
- ])}
- ${note("Percentiles compare two logistic models against the " + Y + " cohort. They are not probabilities. The context model adds scheme and prior campus history. Similarities use a Ridge projection of TF-IDF features into the title embedding space.")}</section>
- <div class="grid"><section class="card">${cap("Scheme similarity", chip(a.input.scheme), "Cosine similarity to historical scheme centroids")}${bars(
+    return (
+      resultPanel(a) +
+      neighborhood(a) +
+      `
+ <div class="grid"><section class="card">${cap("Scheme similarity", chip(a.input.scheme + " · #" + a.rank), "Cosine similarity to 2022–2025 scheme centroids")}${bars(
    a.schemes.map(([k, x]) => [k, x]),
    (x) => dec(x, 3),
  )}<p>${a.rank > 2 ? "Check whether the deliverable distinguishes this proposal from " + a.schemes[0][0] + ". " : ""}${esc(D.descriptions[a.input.scheme])}</p>
- <p>The middle half of historical finalist titles contain ${a.lengths[0]}–${a.lengths[2]} words. The median is ${a.lengths[1]}.</p></section>
+ <p>This title has ${a.input.title.split(/\s+/).length} words. The middle half of historical finalist titles contain ${a.lengths[0]}–${a.lengths[2]} words. The median is ${a.lengths[1]}.</p></section>
  <section class="card">${cap("Domain and method evidence")}${Object.entries(a.tags)
    .map(
      ([key, entries]) =>
@@ -733,6 +871,7 @@ export default function render(component) {
      ]),
    ),
  )}</section>`
+    )
   }
 
   // detail dialogs
@@ -768,7 +907,7 @@ export default function render(component) {
    M.map((m, j) =>
      tr(
        [esc(m.Model), D.order[j].indexOf(i) + 1, dec(D.score[j][i]), pct(D.prob[j][i], 2)],
-       j === 0 ? "winner" : "",
+       j === s.model ? "winner" : "",
      ),
    ),
  )}<button class="btn primary" data-use="${i}">Open in title evaluator ${icon("arrow-right")}</button>`,
@@ -803,7 +942,7 @@ export default function render(component) {
         : "")
     modal(
       m.Model,
-      `<p>${m.Family} · #${m.Rank} by average precision · ${Y} cohort</p>${overview}${button("selectModel", "Simulate review queue", "clipboard-list", "btn primary")}
+      `<p>${m.Family} · #${m.Rank} by average precision · ${Y} cohort</p>${overview}<div class="actions">${button("selectModel", "Simulate review queue", "clipboard-list", "btn primary")}<button class="btn" data-evaluate-with="${i}">Evaluate a title</button></div>
  ${table(
    ["Measure", "Result"],
    Object.entries(m)
@@ -824,14 +963,14 @@ export default function render(component) {
     find("")
   }
   function find(term) {
-    const ids = D.order[0].filter((i) =>
+    const ids = D.order[s.model].filter((i) =>
       [P[i].project_id, P[i].funding_title, P[i].Institution, P[i].Domains, P[i].Methods, P[i].scheme]
         .join(" ")
         .toLowerCase()
         .includes(term.trim().toLowerCase()),
     )
     $("#results").innerHTML =
-      `<p>${ids.length > 30 ? "First 30 of " : ""}${ids.length} matches · ranked by ${esc(D.leader)}</p>` +
+      `<p>${ids.length > 30 ? "First 30 of " : ""}${ids.length} matches · ranked by ${esc(M[s.model].Model)}</p>` +
       ids
         .slice(0, 30)
         .map(
@@ -1188,6 +1327,7 @@ export default function render(component) {
     s.scheme = "All schemes"
     s.flag = false
     s.review = "All evidence"
+    s.scope = "All projects"
     s.view = "Selected projects"
     s.page = page
     change(true)
@@ -1215,9 +1355,21 @@ export default function render(component) {
     }
     const d = b.dataset,
       act = d.act
+    if (act === "compare") return compareMethods()
+    if (act === "scoresCSV") return download(comparison(answer), "title_scores")
+    if (d.choose != null) {
+      s.model = +d.choose
+      $("dialog").close()
+      change()
+      return
+    }
+    if (d.evaluateWith != null) {
+      s.model = +d.evaluateWith
+      go("title")
+      return
+    }
     if (d.go) {
       if (b.closest(".dark") && d.go === "queue") {
-        s.model = 0
         s.strategy = "Global ranking"
       }
       if (b.matches(".leader")) {
@@ -1266,7 +1418,7 @@ export default function render(component) {
       return
     }
     if (d.scenario != null) {
-      Object.assign(s, { model: 0, strategy: "Minimum campuses", minimum: +d.scenario, k: D.k })
+      Object.assign(s, { strategy: "Minimum campuses", minimum: +d.scenario })
       go("queue")
       return
     }
@@ -1323,11 +1475,10 @@ export default function render(component) {
     if (act === "selectModel") {
       s.model = +d.m
       s.strategy = "Global ranking"
-      s.k = D.k
       go("queue")
     }
     if (act === "resultsCSV") download(D.allResults, "final_results")
-    if (act === "planCSV") download(D.plan, "scheme_planning")
+    if (act === "planCSV") download(projections(), "scheme_planning")
     if (act === "listCSV" || act === "campusCSV") download(exportRows, s.page)
     if (act === "next" || act === "back") {
       s.offset += act === "next" ? pageSize : -pageSize
@@ -1372,6 +1523,7 @@ export default function render(component) {
       if (answer) {
         answer = null
         $("#diagnosis").innerHTML = diagnosis()
+        if (!$(".modelbar")) $("#titleform").closest(".card").insertAdjacentHTML("beforebegin", methods())
       }
     }
   }
@@ -1384,6 +1536,7 @@ export default function render(component) {
       saveForm()
       answer = null
       $("#diagnosis").innerHTML = diagnosis()
+      if (!$(".modelbar")) $("#titleform").closest(".card").insertAdjacentHTML("beforebegin", methods())
       $("#tip").textContent = D.descriptions[s.form.scheme]
       return
     }

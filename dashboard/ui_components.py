@@ -11,7 +11,6 @@ from dashboard.pkm_engine import (
     OUT,
     SCHEME_DESCRIPTIONS,
     TARGET,
-    clean_title,
     ranked_indices,
     read_csv,
 )
@@ -122,6 +121,11 @@ def snapshot(eng):
         "allResults": eng.results.to_csv(index=False),
         "projects": records(frame[rows]),
         "order": [ranked_indices(frame, m).tolist() for m in eng.models],
+        "history": frame[CODE]
+        .map(df.loc[df.year.lt(eng.year), CODE].value_counts())
+        .fillna(0)
+        .astype(int)
+        .tolist(),
         "prob": [frame[m + " probability"].tolist() for m in eng.models],
         "score": [frame[m + " score"].tolist() for m in eng.models],
         "cohorts": cohorts,
@@ -170,10 +174,5 @@ def evaluate(model, request):
     res["history"] = res["history"].to_dict() if res["history"] is not None else None
     res["lengths"] = model.lengths.tolist()
     res["stats"] = model.stats.loc[scheme].to_dict()
-    org = model.eng.org
-    match = org[org.funding_title.map(clean_title).eq(clean_title(title))]
-    res["match"] = records(
-        match[["project_id", "Rank", "Qualification probability", "scheme", "Institution"]]
-    )
     res["input"] = {"title": title, "scheme": scheme, "institution": name}
     return json.loads(json.dumps(res, default=lambda v: v.item(), allow_nan=False))

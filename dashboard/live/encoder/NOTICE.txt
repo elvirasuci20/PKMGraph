@@ -1,0 +1,5 @@
+sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+Apache License 2.0. See LICENSE.txt.
+tokenizer.json and onnx/model_quint8_avx2.onnx. The ONNX file is split into numbered binary parts for distribution. Concatenate in ascending order to restore the original bytes.

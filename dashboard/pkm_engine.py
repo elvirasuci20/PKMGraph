@@ -5,13 +5,11 @@ import json
 import re
 import unicodedata
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 import pandas as pd
-from scipy.sparse import csr_matrix, hstack
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression, Ridge
-from sklearn.preprocessing import StandardScaler, normalize
+from sklearn.preprocessing import normalize
 from threadpoolctl import threadpool_limits
 
 # repository paths
@@ -86,6 +84,7 @@ def signature():
     files = [MASTER, WORDS, EMB / "project_title_embeddings.npz", EMB / "theme_embeddings.npz"]
     files.extend(sorted(OUT.glob("*.csv")))
     files.extend(sorted(OUT.glob("*.json")))
+    files.extend(sorted(p for p in (ROOT / "dashboard/live").rglob("*") if p.is_file()))
     return tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in files)
 
 
@@ -254,15 +253,6 @@ def historical_features(df, year):
     return base, inst, scheme
 
 
-def features(rows, stats):
-    base, inst, scheme = stats
-    n = rows[CODE].map(inst["size"]).fillna(0)
-    m = rows.scheme.map(scheme["size"]).fillna(0)
-    rate = (rows[CODE].map(inst["sum"]).fillna(0) + 5 * base) / (n + 5)
-    scheme_rate = (rows.scheme.map(scheme["sum"]).fillna(0) + 10 * base) / (m + 10)
-    return np.column_stack([rows.funding_title.str.split().str.len(), rate, np.log1p(n), scheme_rate])
-
-
 def center(vectors):
     return normalize(vectors.mean(axis=0, keepdims=True))[0]
 
@@ -272,7 +262,6 @@ class TitleEvaluator:
         self.eng = eng
         df = eng.df
         train = df.year.lt(eng.year).to_numpy()
-        test = df.year.eq(eng.year).to_numpy()
         self.words = read_csv(WORDS)
         self.words = self.words.rename(columns={self.words.columns[0]: "word"})
         self.inst = df.drop_duplicates(CODE, keep="last").set_index("institution_name")[CODE].to_dict()
@@ -293,64 +282,52 @@ class TitleEvaluator:
         with np.load(EMB / "theme_embeddings.npz", allow_pickle=False) as data:
             require(data["model"].item() == encoder, "Theme encoder differs")
             self.general = normalize(data["vectors"])[data["years"].tolist().index(eng.year)]
-        self.centers = {s: center(self.vectors[df.scheme.eq(s)]) for s in eng.schemes}
-        self.topic_centers = {t: center(self.vectors[eng.members.Topic.eq(t)]) for t in eng.cards.Group}
-        text = df.funding_title.map(clean_title)
-        self.vectorizer = TfidfVectorizer(
-            ngram_range=(1, 2), min_df=3, max_df=0.4, max_features=8000, sublinear_tf=True
-        )
-        self.vectorizer.fit(text[train])
-        x = self.vectorizer.transform(text)
-        numeric = np.vstack(
-            [features(group, historical_features(df, year)) for year, group in df.groupby("year")]
-        )
-        self.scaler = StandardScaler().fit(numeric[train])
-        full = self.combine(x, df.scheme, numeric)
-        y = df.loc[train, TARGET]
-        with threadpool_limits(limits=1):
-            self.title_model = LogisticRegression(C=0.5, max_iter=500).fit(x[train], y)
-            self.context_model = LogisticRegression(C=0.5, max_iter=1000).fit(full[train], y)
-            self.projector = Ridge(alpha=5, solver="lsqr", tol=1e-3).fit(x[train], self.vectors[train])
-        self.title_ref = self.title_model.decision_function(x[test])
-        self.context_ref = self.context_model.decision_function(full[test])
-        self.theme_vectors = self.project(eng.themes["Official theme"].map(clean_title))
+            previous = normalize(data["vectors"])[data["years"].tolist().index(eng.year - 1)]
+        self.centers = {s: center(self.vectors[df.scheme.eq(s) & train]) for s in eng.schemes}
+        from .encoder import Encoder
+        from .inference import Inference
 
-    def combine(self, text, schemes, numeric):
-        onehot = pd.get_dummies(schemes).reindex(columns=self.eng.schemes, fill_value=0).to_numpy(float)
-        return hstack(
-            [text * 0.35, csr_matrix(onehot), csr_matrix(self.scaler.transform(numeric))], format="csr"
-        )
-
-    def project(self, texts):
-        return normalize(self.projector.predict(self.vectorizer.transform(texts)).astype(np.float32))
+        self.encoder = Encoder()
+        self.live = Inference(eng, self.vectors, previous)
+        self.theme_vectors = np.stack([self.encoder(t) for t in eng.themes["Official theme"]])
+        self.titles = df.funding_title.map(clean_title)
+        self.lock = Lock()
 
     def evaluate(self, title, scheme, name):
+        with self.lock, threadpool_limits(limits=1):
+            return self._evaluate(title, scheme, name)
+
+    def _evaluate(self, title, scheme, name):
         text = clean_title(title)
-        x = self.vectorizer.transform([text])
-        require(x.nnz > 0, "No recognized terms. Add Indonesian words describing your method and target.")
+        require(sum(ch.isalpha() for ch in text) >= 4, "Add words describing the project and its purpose.")
         code = self.inst.get(name, "")
-        row = pd.DataFrame([{CODE: code, "scheme": scheme, "funding_title": text}])
-        full = self.combine(x, row.scheme, features(row, self.prior))
-        vector = self.project([text])[0]
+        exact = np.flatnonzero(self.titles.eq(text))
+        vector = self.vectors[exact[0]] if len(exact) else self.encoder(title)
+        match = None
+        if len(exact) and exact[0] >= self.live.start:
+            i = int(exact[0] - self.live.start)
+            original = self.eng.org.iloc[i]
+            if original.scheme == scheme and original.Institution == name:
+                match = i
+                code = original[CODE]
+        report = self.live.evaluate(text, vector, scheme, name, code, match)
         schemes = sorted([(s, float(vector @ v)) for s, v in self.centers.items()], key=lambda v: -v[1])
-        topic = sorted([(t, float(vector @ v)) for t, v in self.topic_centers.items()], key=lambda v: -v[1])
         theme = self.theme_vectors @ vector
         scores = self.vectors @ vector
         order = np.argsort(-scores, kind="stable")
         neighbors = self.eng.df.iloc[order].copy()
         neighbors["similarity"] = scores[order]
+        neighbors = neighbors[~neighbors.index.isin(exact)]
         tags = {}
         for axis in ("Domain", "Method"):
             codes = self.eng.taxonomy.loc[self.eng.taxonomy.Axis.eq(axis), "Code"]
             tags[axis] = tag_matches(text, self.eng.dictionary, codes)
         words = self.words[self.words.word.isin(re.findall(r"\w+", text))]
         return {
-            "title_pct": 100 * np.mean(self.title_ref <= self.title_model.decision_function(x)[0]),
-            "context_pct": 100 * np.mean(self.context_ref <= self.context_model.decision_function(full)[0]),
+            **report,
+            "peer_sim": [float(scores[self.live.start + i]) for i in report["peers"]],
             "schemes": schemes,
             "rank": [s for s, _ in schemes].index(scheme) + 1,
-            "topic": topic[0][0],
-            "margin": topic[0][1] - topic[1][1],
             "theme": self.eng.themes.iloc[int(theme.argmax())]["Official theme"],
             "theme_sim": theme.max(),
             "general": vector @ self.general,

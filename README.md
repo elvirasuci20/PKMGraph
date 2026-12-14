@@ -62,4 +62,4 @@ The notebook uses the 2026 AP leader for the simulations and [component analysis
 
 [Source documents](data/documents/) · [Data audits](data/audit/) · [Processing scripts](code_exp/) · [Exploratory analysis](eda/) · [All outputs](PKMGraph_output/)
 
-[dashboard]: DASHBOARD_URL
+[dashboard]: https://pkmgraph.streamlit.app

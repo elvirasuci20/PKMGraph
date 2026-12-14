@@ -1802,3 +1802,238 @@ dialog .note {
 .btn.primary:focus-visible {
   outline-color: #b6780c;
 }
+/* model selection */
+.darkpick .dropdown {
+  width: 100%;
+  color: var(--ink);
+}
+.darkpick select {
+  background: #f0f6fd;
+  color: var(--ink);
+  min-width: 0;
+  font-weight: 700;
+  max-width: 100%;
+}
+.darkpick {
+  margin: 10px 0 8px;
+}
+.modelbar,
+.actions,
+.relations,
+.rankcaption,
+.place {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.modelbar {
+  padding: 15px 22px;
+  align-items: flex-end;
+}
+.modelbar .field {
+  width: auto;
+  min-width: 0;
+}
+.modelbar .field:first-child {
+  flex: 1 1 265px;
+  max-width: 390px;
+}
+.modelbar .field:first-child .dropdown {
+  width: 100%;
+}
+.modelbar input[type="number"] {
+  max-width: 120px;
+}
+.modelbar .link {
+  margin: 0 0 10px auto;
+}
+.actions {
+  margin-top: 18px;
+}
+.prediction p,
+.neighborhood p {
+  margin: 11px 0 0;
+  color: var(--sub);
+}
+.readout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.92fr) minmax(300px, 1.65fr);
+  gap: 28px;
+  align-items: center;
+  margin: 19px 0;
+}
+.predhero {
+  background: #12375f;
+  color: white;
+  padding: 21px 25px;
+  border-radius: 17px;
+  display: grid;
+  gap: 3px;
+}
+.predhero small,
+.predhero span {
+  color: #dceaf9;
+  font-size: 14px;
+}
+.predhero strong {
+  color: var(--gold);
+  font-size: clamp(32px, 3.4vw, 52px);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+}
+.place,
+.rankcaption {
+  justify-content: space-between;
+}
+.place b,
+.place small {
+  display: block;
+}
+.place b {
+  font-size: clamp(19px, 1.9vw, 29px);
+  line-height: 1.35;
+}
+.place small,
+.rankcaption span {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 400;
+}
+.place b small {
+  display: inline;
+}
+.rankline {
+  height: 10px;
+  border-radius: 10px;
+  background: #e3edf9;
+  position: relative;
+  margin: 22px 7px 16px;
+}
+.rankline i {
+  background: #4277bb;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  animation: spread 0.48s ease-out both;
+}
+.rankline b {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 19px;
+  height: 19px;
+  border: 3px solid #153d73;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.relations > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.relations {
+  color: #265285;
+  margin: 15px 0;
+  gap: 20px;
+}
+.peergrid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+.peergrid button {
+  position: relative;
+  display: grid;
+  padding: 11px 3px;
+  gap: 3px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--pale);
+  color: var(--ink);
+  text-align: center;
+}
+.peergrid button:hover,
+.peergrid button:focus-visible {
+  background: #dbe9fb;
+}
+.peergrid button small {
+  font-size: 12px;
+}
+.peergrid button span,
+.working:after {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  left: 0;
+  background: #4176b5;
+  transform-origin: left;
+  animation: spread 0.6s ease-out both;
+}
+.working {
+  position: relative;
+  padding: 18px;
+  color: var(--sub);
+}
+.working:after {
+  content: "";
+  width: 100%;
+  animation: spread 1.4s ease infinite alternate;
+}
+@keyframes spread {
+  from {
+    transform: scaleX(0.03);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 1270px) {
+  .peergrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .readout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .modelbar .field:first-child {
+    max-width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .peergrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .place {
+    gap: 8px;
+  }
+  .place small,
+  .rankcaption span {
+    font-size: 12px;
+  }
+  .rankcaption {
+    gap: 6px;
+  }
+  .relations {
+    gap: 9px;
+  }
+  .modelbar .link {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .modelbar {
+    padding: 14px;
+  }
+  .predhero {
+    padding: 17px;
+  }
+  .modelbar .field:first-child {
+    flex-basis: 100%;
+  }
+}
