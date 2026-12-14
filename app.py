@@ -1,5 +1,3 @@
-"""PKMGraph Streamlit Dashboard: Organizers & Contestants Title Evaluator."""
-
 from __future__ import annotations
 
 import html
@@ -8,7 +6,18 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from dashboard.pkm_engine import EXAMPLE_TITLES, PKMEngine, SCHEME_DESCRIPTIONS, build_engine
+from dashboard.pkm_engine import (
+    CODE,
+    COLD,
+    EXAMPLE_TITLES,
+    SCHEME_DESCRIPTIONS,
+    TARGET,
+    PKMEngine,
+    TitleEvaluator,
+    clean_title,
+    select_queue,
+    signature,
+)
 from dashboard.ui_components import (
     render_gain_curve_chart,
     render_grouped_bar_chart,
@@ -23,7 +32,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Inline SVG icons (UI/UX Pro Max: SVG icons instead of emojis)
+# dashboard icons
 SVG_GRAPH = (
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" '
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -31,22 +40,8 @@ SVG_GRAPH = (
     '<line x1="8.2" y1="7.2" x2="15.8" y2="6.3"/><line x1="7.2" y1="8.2" x2="10.8" y2="15.8"/>'
     '<line x1="16.8" y1="8.2" x2="13.2" y2="15.8"/></svg>'
 )
-SVG_CHECK = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    '<path d="M20 6 9 17l-5-5"/></svg>'
-)
-SVG_WARN = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    '<path d="M12 9v4"/><path d="M12 17h.01"/>'
-    '<path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/></svg>'
-)
-SVG_INFO = (
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
-)
+
+# page styles
 
 CUSTOM_CSS = """
 <style>
@@ -70,7 +65,7 @@ CUSTOM_CSS = """
     --pkm-border: #CBD5E1;
 }
 
-/* Force pure white background and crisp dark ink even if OS/browser prefers dark */
+
 html, body, .stApp,
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
@@ -88,7 +83,7 @@ section.main {
     max-width: 1360px !important;
 }
 
-/* Force light text across all standard markdown / widget labels */
+
 .stApp p, .stApp li, .stApp label, .stApp span,
 [data-testid="stMarkdownContainer"] p,
 [data-testid="stCaptionContainer"],
@@ -100,7 +95,7 @@ section.main {
     color: #475569 !important;
 }
 
-/* Masthead: clean editorial blue & white directly on white canvas */
+
 .pkm-masthead {
     background: #FFFFFF !important;
     border-top: 4px solid #1E40AF;
@@ -151,7 +146,7 @@ section.main {
     font-weight: 500;
 }
 
-/* Section headings */
+
 .stApp h2, .stApp h3, .stApp h4,
 [data-testid="stMarkdownContainer"] h2,
 [data-testid="stMarkdownContainer"] h3,
@@ -161,7 +156,7 @@ section.main {
     letter-spacing: -0.01em;
 }
 
-/* KPI cards */
+
 .kpi-card {
     background: #FFFFFF !important;
     border: 1px solid #DBEAFE;
@@ -193,7 +188,7 @@ section.main {
     line-height: 1.35;
 }
 
-/* Primary Tabs */
+
 .stTabs [data-baseweb="tab-list"] {
     gap: 0.45rem;
     border-bottom: 2px solid #DBEAFE !important;
@@ -227,7 +222,7 @@ section.main {
     background-color: #1E40AF !important;
 }
 
-/* Radio buttons: override BaseWeb primary red & dark-mode circles */
+
 div[data-testid="stRadio"] div[role="radiogroup"] label,
 div[data-testid="stRadio"] label[data-baseweb="radio"] {
     color: #0F172A !important;
@@ -250,7 +245,7 @@ div[data-testid="stRadio"] label[data-baseweb="radio"]:hover > div:first-child {
     border-color: #1E40AF !important;
 }
 
-/* Force blue accent on Slider (override BaseWeb StyledInnerTrack red even under cached theme) */
+
 [data-testid="stSlider"] [role="slider"] {
     background-color: #1E40AF !important;
     border: 2px solid #FFFFFF !important;
@@ -276,7 +271,7 @@ div[data-testid="stRadio"] label[data-baseweb="radio"]:hover > div:first-child {
     color: #475569 !important;
 }
 
-/* Force light & blue styling on Inputs, TextAreas, Selectboxes, Popovers, Multiselects */
+
 [data-baseweb="input"] > div,
 [data-baseweb="textarea"] > div,
 [data-baseweb="select"] > div {
@@ -323,7 +318,7 @@ ul[role="listbox"] li[aria-selected="true"],
     color: #1E3A8A !important;
 }
 
-/* Buttons: blue primary, crisp white-and-blue secondary */
+
 button[kind="primary"],
 [data-testid="stFormSubmitButton"] button {
     background-color: #1E40AF !important;
@@ -357,7 +352,7 @@ button[kind="secondary"]:hover,
     border-color: #1E40AF !important;
 }
 
-/* Metrics */
+
 [data-testid="stMetric"] {
     background: #F8FAFC !important;
     border: 1px solid #E2E8F0;
@@ -381,7 +376,7 @@ button[kind="secondary"]:hover,
     fill: #1E40AF !important;
 }
 
-/* Expanders */
+
 [data-testid="stExpander"] {
     background: #FFFFFF !important;
     border: 1px solid #CBD5E1 !important;
@@ -393,70 +388,7 @@ button[kind="secondary"]:hover,
     font-weight: 700 !important;
 }
 
-/* Blue notice bar */
-.blue-note {
-    background: #EFF6FF !important;
-    border: 1px solid #BFDBFE;
-    border-left: 4px solid #1E40AF;
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-    font-size: 0.88rem;
-    color: #0F172A !important;
-    line-height: 1.48;
-    margin: 0.75rem 0;
-}
 
-/* Verdict panel */
-.verdict-panel {
-    border-radius: 6px;
-    padding: 0.95rem 1.15rem;
-    margin: 0.75rem 0 1rem 0;
-    border: 1px solid #BFDBFE;
-    border-left: 5px solid #1E40AF;
-    background: #EFF6FF !important;
-}
-.verdict-good { border-color: #CBD5E1; border-left-color: #2563EB; background: #F8FAFC !important; }
-.verdict-mod  { border-color: #CBD5E1; border-left-color: #475569; background: #F8FAFC !important; }
-.verdict-weak { border-color: #93C5FD; border-left-color: #1E3A8A; background: #F8FAFC !important; }
-
-.verdict-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: "Crimson Pro", Georgia, serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #1E3A8A !important;
-    margin-bottom: 0.22rem;
-}
-.verdict-desc {
-    font-size: 0.91rem;
-    color: #0F172A !important;
-    line-height: 1.45;
-}
-
-/* Diagnostic rows */
-.diag-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.55rem;
-    padding: 0.58rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid #DBEAFE;
-    margin-bottom: 0.45rem;
-    font-size: 0.87rem;
-    line-height: 1.42;
-    background: #FFFFFF !important;
-    color: #0F172A !important;
-}
-.diag-success { border-left: 3px solid #1E40AF; background: #EFF6FF !important; }
-.diag-warning { border-left: 3px solid #2563EB; background: #F8FAFC !important; }
-.diag-info    { border-left: 3px solid #64748B; background: #F8FAFC !important; }
-.diag-icon-success { color: #1E40AF; margin-top: 2px; flex-shrink: 0; }
-.diag-icon-warning { color: #2563EB; margin-top: 2px; flex-shrink: 0; }
-.diag-icon-info    { color: #475569; margin-top: 2px; flex-shrink: 0; }
-
-/* Semantic pills (blue & white / slate only) */
 .pill-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -482,7 +414,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     outline-offset: 2px !important;
 }
 
-/* Custom pure-white & dark-blue HTML tables */
+
 .pkm-table-wrap {
     background-color: #FFFFFF !important;
     border: 1px solid #CBD5E1;
@@ -593,7 +525,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     border: 1px solid #CBD5E1;
 }
 
-/* Vector chart cards */
+
 .pkm-chart-card {
     background-color: #FFFFFF !important;
     border: 1px solid #DBEAFE;
@@ -638,9 +570,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
-@st.cache_resource(show_spinner="Loading PKMGraph dataset (12,178 projects) and title inference engine...")
-def get_engine() -> PKMEngine:
-    return build_engine()
+# shared components
 
 
 def render_kpi_card(label: str, value: str, sub: str, accent: str = "#1E40AF") -> None:
@@ -656,809 +586,587 @@ def render_kpi_card(label: str, value: str, sub: str, accent: str = "#1E40AF") -
     )
 
 
-def _select_top_k_mask(scores: pd.Series, schemes: pd.Series, k: int, proportional: bool) -> pd.Series:
-    """Return boolean mask of Top-K selected rows globally or proportionally by scheme."""
-    n = len(scores)
-    if k >= n:
-        return pd.Series(True, index=scores.index)
-    if not proportional:
-        order = scores.sort_values(ascending=False).index[:k]
-        mask = pd.Series(False, index=scores.index)
-        mask.loc[order] = True
-        return mask
-
-    counts = schemes.value_counts()
-    exact = counts / counts.sum() * k
-    quotas = np.floor(exact).astype(int)
-    remainder = int(k - quotas.sum())
-    if remainder > 0:
-        fracs = (exact - quotas).sort_values(ascending=False)
-        for sch in fracs.index[:remainder]:
-            quotas.loc[sch] += 1
-
-    mask = pd.Series(False, index=scores.index)
-    for sch, q in quotas.items():
-        if q <= 0:
-            continue
-        sub_idx = scores[schemes == sch].sort_values(ascending=False).index[: int(q)]
-        mask.loc[sub_idx] = True
-    return mask
+@st.cache_resource(show_spinner="Checking projects and model outputs…", max_entries=2)
+def get_engine(version):
+    return PKMEngine()
 
 
-def render_organizers_tab(eng: PKMEngine) -> None:
-    """Render Tab 1 for PKM/PIMNAS organizers."""
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        render_kpi_card("Funded Projects", "12,178", "2022–2026 · 1,969 finalists (16.2%)", "#1E3A8A")
-    with k2:
-        render_kpi_card("2026 Evaluation Cohort", "1,001", "365 PIMNAS finalists (36.5%) · 222 campuses", "#1E40AF")
-    with k3:
-        hgt_row = eng.model_comp.loc[eng.model_comp["Model"] == "HGT"].iloc[0]
-        render_kpi_card(
-            "Top Graph Model (HGT)",
-            f"AP {hgt_row['AP']:.3f}",
-            f"ROC-AUC {hgt_row['ROC-AUC']:.3f} vs 0.365 random baseline",
-            "#2563EB",
-        )
-    with k4:
-        render_kpi_card(
-            "Top-20% Coverage (K=200)",
-            f"{int(hgt_row['Hits'])} / 365",
-            f"Recall {int(hgt_row['Hits'])/365:.1%} · Precision {int(hgt_row['Hits'])/200:.1%}",
-            "#3B82F6",
-        )
+@st.cache_resource(show_spinner="Preparing title diagnostics…", max_entries=2)
+def get_evaluator(version, _engine):
+    return TitleEvaluator(_engine)
 
-    st.write("")
-    section = st.radio(
-        "Organizer Workspace",
-        [
-            "Review Queue & Top-K Simulator",
-            "Finalist Projections & Cohort Trends",
-            "Model Benchmark & Graph Ablations",
-            "Expertise Routing & 2026 Portfolio",
-        ],
-        horizontal=True,
-        label_visibility="collapsed",
+
+def download(frame, label, name):
+    st.download_button(label, frame.to_csv(index=False).encode("utf-8-sig"), name + ".csv", "text/csv")
+
+
+def table(frame, formats=None, highlight=None, height=440):
+    formats = formats or {}
+    columns = []
+    for key in frame:
+        col = {"key": key, "label": key}
+        if key in formats:
+            col.update(kind="number", fmt=formats[key], align="right")
+        elif key in ("Title", "Official theme", "Selected keywords"):
+            col.update(kind="wrap", width="330px")
+        elif key in ("Institution", "Suggested domains", "Suggested methods", "Priority theme", "Model"):
+            col.update(kind="wrap", width="170px")
+        elif key in ("Status", "Review"):
+            col.update(kind="badge")
+        columns.append(col)
+    render_html_table(frame, columns, max_height_px=height, highlight_row_fn=highlight)
+
+
+def page(frame, key):
+    if len(frame) <= 50:
+        return frame
+    block = st.selectbox(
+        "Rows",
+        range(0, len(frame), 50),
+        key=key,
+        format_func=lambda n: f"{n + 1}–{min(n + 50, len(frame))} of {len(frame):,}",
     )
+    return frame.iloc[block : block + 50]
 
-    org26 = eng.organizer_2026_df
 
-    if section == "Review Queue & Top-K Simulator":
-        st.subheader("Post-Funding Review Capacity Simulator (2026 Cohort)")
-        st.caption(
-            "Simulate reviewer allocation under a fixed review budget K, compare model ranking against "
-            "institutional track-record baselines, and export the prioritized review queue."
+def search(frame, query, schemes):
+    matched = frame
+    if schemes:
+        matched = matched[matched.scheme.isin(schemes)]
+    if query.strip():
+        mask = (
+            matched[["project_id", "funding_title", "Institution", "Domains", "Methods", "Priority theme"]]
+            .fillna("")
+            .apply(lambda col: col.str.contains(query.strip(), case=False, regex=False))
         )
+        matched = matched[mask.any(axis=1)]
+    return matched
 
-        model_options = {
-            "HGT (Heterogeneous Graph Transformer)": "HGT probability",
-            "GraphSAGE": "GraphSAGE probability",
-            "Context MLP": "Context MLP probability",
-            "XGBoost": "XGBoost probability",
-            "GCN–GraphSAGE": "GCN–GraphSAGE probability",
-            "R-GCN": "R-GCN probability",
-            "GCN": "GCN probability",
-            "Campus history (Institution Baseline)": "Campus history probability",
-            "Logistic regression": "Logistic regression probability",
-        }
 
-        c1, c2, c3 = st.columns([2, 2, 1.5])
-        with c1:
-            selected_label = st.selectbox("Ranking Model", list(model_options.keys()), index=0)
-            score_col = model_options[selected_label]
-        with c2:
-            top_k = st.slider("Review Budget (Top-K of 1,001 projects)", min_value=50, max_value=500, value=200, step=10)
-        with c3:
-            alloc_mode = st.radio("Allocation Strategy", ["Global Ranking", "Proportional by Scheme"])
+# review simulator
 
-        proportional = alloc_mode == "Proportional by Scheme"
-        sel_mask = _select_top_k_mask(org26[score_col], org26["scheme"], top_k, proportional)
-        hist_mask = _select_top_k_mask(org26["Campus history probability"], org26["scheme"], top_k, proportional)
 
-        actual = org26["pimnas_qualified"].astype(int)
-        hits = int(actual[sel_mask].sum())
-        hist_hits = int(actual[hist_mask].sum())
-        precision_k = hits / top_k
-        recall_k = hits / int(actual.sum())
-        lift = precision_k / float(actual.mean())
-        recovered = int(((sel_mask & ~hist_mask) & (actual == 1)).sum())
-        displaced = int(((~sel_mask & hist_mask) & (actual == 1)).sum())
-
-        m1, m2, m3, m4, m5 = st.columns(5)
-        m1.metric("Finalists Covered (Hits@K)", f"{hits} / {int(actual.sum())}", f"Random: {int(round(top_k * actual.mean()))}")
-        m2.metric("Precision@K", f"{precision_k:.1%}", f"+{(precision_k - actual.mean()):.1%} vs random")
-        m3.metric("Recall@K", f"{recall_k:.1%}", f"{lift:.2f}x random lift")
-        m4.metric("Campus History Baseline", f"{hist_hits} finalists", f"Model delta: {hits - hist_hits:+d}")
-        m5.metric("Recovered vs Displaced", f"+{recovered} / -{displaced}", f"Net: {recovered - displaced:+d} finalists")
-
-        sorted_model = org26.sort_values(score_col, ascending=False)["pimnas_qualified"].cumsum().to_numpy()
-        sorted_hist = org26.sort_values("Campus history probability", ascending=False)["pimnas_qualified"].cumsum().to_numpy()
-        ks = np.arange(1, len(org26) + 1)
+def review(eng):
+    st.subheader("Review queue")
+    st.caption(
+        "Choose a ranking and a review budget. Outcomes are shown retrospectively for funded projects."
+    )
+    a, b, c = st.columns([1.2, 1.3, 1.2])
+    model = a.selectbox("Ranking model", eng.models)
+    k = b.slider("Review budget", 1, len(eng.org), eng.k)
+    strategy = c.selectbox("Allocation", ["Global ranking", "Minimum campuses", "Proportional by scheme"])
+    minimum = 0
+    if strategy == "Minimum campuses":
+        limit = min(eng.org[CODE].nunique(), k)
+        minimum = st.number_input(
+            "Minimum number of campuses", 0, int(limit), min(round(0.2 * k), int(limit))
+        )
+        st.caption(
+            "Reserve the highest-ranked project at each of the first distinct campuses, then fill by score."
+        )
+    elif strategy == "Proportional by scheme":
+        st.caption(
+            "Exploratory allocation by cohort size, using the largest remainder method for unused slots."
+        )
+    df = eng.org
+    order, selected = select_queue(df, model, k, strategy, minimum)
+    baseline, prior = select_queue(df, "Campus history", k, strategy, minimum)
+    target = df[TARGET].to_numpy()
+    hits, hist = int(target[selected].sum()), int(target[prior].sum())
+    gained = selected & ~prior & (target == 1)
+    lost = prior & ~selected & (target == 1)
+    a, b, c, d, e = st.columns(5)
+    a.metric("Finalists covered", f"{hits} / {target.sum()}", f"{hits - hist:+d} vs campus history")
+    b.metric("Precision@K", f"{hits / k:.1%}")
+    c.metric("Recall@K", f"{hits / target.sum():.1%}")
+    d.metric("Campuses", int(df.loc[selected, CODE].nunique()))
+    e.metric("Recovered / displaced", f"{gained.sum()} / {lost.sum()}")
+    if strategy == "Global ranking":
+        ks = np.arange(1, len(df) + 1)
         render_gain_curve_chart(
             ks,
-            sorted_model,
-            sorted_hist,
-            ks * float(actual.mean()),
-            model_label=selected_label,
-            top_k=top_k,
+            target[order].cumsum(),
+            target[baseline].cumsum(),
+            ks * target.mean(),
+            model_label=model,
+            top_k=k,
             hits_at_k=hits,
         )
-
-        st.markdown("#### Prioritized Review Queue")
-        f1, f2, f3 = st.columns([2, 1.2, 1.3])
-        with f1:
-            q_search = st.text_input("Search title, institution, or ID", placeholder="e.g., UGM, IoT, disabilitas...", key="org_q")
-        with f2:
-            q_scheme = st.multiselect("Filter Scheme", eng.schemes, default=[], key="org_sch")
-        with f3:
-            q_scope = st.selectbox(
-                "Scope",
-                ["Selected Top-K Only", "All 1,001 Projects (2026)", "Recovered Finalists vs Campus History"],
-                key="org_scope",
-            )
-
-        queue = org26.copy()
-        queue["Model Score"] = queue[score_col]
-        queue["Rank"] = queue["Model Score"].rank(ascending=False, method="first").astype(int)
-        queue["In Top-K"] = sel_mask
-        queue["Recovered"] = sel_mask & (~hist_mask) & (actual == 1)
-        queue["Outcome"] = np.where(queue["pimnas_qualified"] == 1, "Qualified (PIMNAS)", "Funded Only")
-
-        if q_scope == "Selected Top-K Only":
-            queue = queue[queue["In Top-K"]]
-        elif q_scope == "Recovered Finalists vs Campus History":
-            queue = queue[queue["Recovered"]]
-        if q_scheme:
-            queue = queue[queue["scheme"].isin(q_scheme)]
-        if q_search.strip():
-            kw = q_search.strip().lower()
-            queue = queue[
-                queue["funding_title"].str.lower().str.contains(kw, na=False)
-                | queue["institution_name"].str.lower().str.contains(kw, na=False)
-                | queue["project_id"].str.lower().str.contains(kw, na=False)
-            ]
-
-        queue = queue.sort_values("Rank")
-        show_cols = [
-            "Rank",
-            "project_id",
-            "scheme",
-            "institution_name",
-            "funding_title",
-            "Model Score",
-            "Campus history probability",
-            "Outcome",
-            "Suggested expertise",
-        ]
-        queue_disp = queue[show_cols].rename(
-            columns={
-                "project_id": "ID",
-                "scheme": "Scheme",
-                "institution_name": "Institution",
-                "funding_title": "Project Title",
-                "Campus history probability": "Campus Score",
-                "Suggested expertise": "Reviewer Expertise",
-            }
-        )
-        render_html_table(
-            queue_disp,
-            columns=[
-                {"key": "Rank", "label": "Rank", "align": "right", "kind": "number", "fmt": "{:d}"},
-                {"key": "ID", "label": "ID", "kind": "text"},
-                {"key": "Scheme", "label": "Scheme", "kind": "text"},
-                {"key": "Institution", "label": "Institution", "kind": "text"},
-                {"key": "Project Title", "label": "Project Title", "kind": "wrap", "width": "290px"},
-                {"key": "Model Score", "label": "Model Score", "kind": "progress", "fmt": "{:.3f}", "max_val": 0.65},
-                {"key": "Campus Score", "label": "Campus Score", "align": "right", "kind": "number", "fmt": "{:.3f}"},
-                {"key": "Outcome", "label": "Outcome", "kind": "badge"},
-                {"key": "Reviewer Expertise", "label": "Reviewer Expertise", "kind": "wrap", "width": "180px"},
-            ],
-            max_height_px=400,
-            max_rows=250,
-        )
-        csv_bytes = queue[show_cols].to_csv(index=False).encode("utf-8-sig")
-        st.download_button(
-            "Export Review Queue (CSV)",
-            data=csv_bytes,
-            file_name=f"pkmgraph_2026_queue_top{top_k}.csv",
-            mime="text/csv",
-        )
-
-    elif section == "Finalist Projections & Cohort Trends":
-        st.subheader("Annual Prevalence Shift & Finalist Count Forecasting")
-        c_left, c_right = st.columns(2)
-        with c_left:
-            coh = eng.cohorts.sort_values("Year").copy()
-            render_grouped_bar_chart(
-                groups=[str(int(y)) for y in coh["Year"]],
-                series=[
-                    ("Projects", coh["Projects"].astype(float).tolist(), "#BFDBFE"),
-                    ("Finalists", coh["Finalists"].astype(float).tolist(), "#1E40AF"),
-                ],
-                title="Funded Projects vs PIMNAS Finalists (2022–2026)",
-                subtitle="Official cohorts shift from 9.5% (2023) to 36.5% finalist rate (2026).",
-                y_label="Project Count",
-                val_fmt="{:,.0f}",
-            )
-
-        with c_right:
-            proj = eng.count_proj.copy()
-            years_p = sorted(proj["Year"].unique().tolist())
-            piv = proj.pivot(index="Year", columns="Estimator", values="Absolute error").reindex(years_p)
-            render_grouped_bar_chart(
-                groups=[str(int(y)) for y in years_p],
-                series=[
-                    ("Last rate", piv["Last rate"].astype(float).tolist(), "#CBD5E1"),
-                    ("Last count", piv["Last count"].astype(float).tolist(), "#60A5FA"),
-                    ("Scheme projection", piv["Scheme projection"].astype(float).tolist(), "#1E40AF"),
-                ],
-                title="Finalist Count Error (Scheme Projection vs Baselines)",
-                subtitle="Absolute error |Projected - Observed| across evaluation cohorts.",
-                y_label="Absolute Error",
-                val_fmt="{:.1f}",
-            )
-
-        st.markdown(
-            """
-            <div class="blue-note">
-                <strong>Prevalence Shift &amp; Calibration:</strong> Official finalist prevalence shifted from
-                <strong>9.5% (2023)</strong> and <strong>13.3% (2024)</strong> to <strong>24.9% (2025)</strong> and
-                <strong>36.5% (2026)</strong>. Static prior-rate calibration (<code>Last rate</code>) underestimates 2026 at
-                249.2 finalists (error 115.8), whereas <code>Scheme projection</code> predicts <strong>359.5 vs 365 observed</strong>
-                (error <strong>5.5</strong>).
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        st.markdown("#### 2026 Projected vs Observed Finalists by Scheme")
-        sp = eng.scheme_plan.copy()
-        sp["Observed Rate (%)"] = (sp["Observed"] / sp["Projects"] * 100).round(1)
-        sp_disp = sp.rename(
-            columns={"scheme": "Scheme", "Projects": "Funded", "Expected": "Projected", "Observed": "Observed", "Residual": "Residual"}
-        )
-        render_html_table(
-            sp_disp,
-            columns=[
-                {"key": "Scheme", "label": "Scheme", "kind": "text"},
-                {"key": "Funded", "label": "Funded", "align": "right", "kind": "number", "fmt": "{:,.0f}"},
-                {"key": "Projected", "label": "Projected", "align": "right", "kind": "number", "fmt": "{:.1f}"},
-                {"key": "Observed", "label": "Observed", "align": "right", "kind": "number", "fmt": "{:,.0f}"},
-                {"key": "Residual", "label": "Residual", "align": "right", "kind": "number", "fmt": "{:+.1f}"},
-                {"key": "Observed Rate (%)", "label": "Observed Rate (%)", "align": "right", "kind": "number", "fmt": "{:.1f}%"},
-            ],
-        )
-
-        st.markdown("#### Institutional Outreach Trade-Off in Top-200")
-        out_df = eng.outreach.copy()
-        c_o1, c_o2 = st.columns([1.25, 1])
-        with c_o1:
-            render_line_chart(
-                out_df,
-                x_col="Campuses",
-                y_col="Finalists",
-                title="Outreach Floor vs Finalists Covered (Top-200)",
-                subtitle="Raising minimum unique campuses represented gradually trades finalist density.",
-                x_label="Minimum Campuses Represented",
-                y_label="Finalists in Top-200",
-            )
-        with c_o2:
-            render_html_table(
-                out_df,
-                columns=[
-                    {"key": "Minimum", "label": "Min Floor", "align": "right", "kind": "number", "fmt": "{:d}"},
-                    {"key": "Campuses", "label": "Campuses", "align": "right", "kind": "number", "fmt": "{:d}"},
-                    {"key": "Finalists", "label": "Finalists", "align": "right", "kind": "number", "fmt": "{:d}"},
-                    {"key": "New campuses", "label": "New", "align": "right", "kind": "number", "fmt": "{:d}"},
-                    {"key": "Change", "label": "Change", "align": "right", "kind": "number", "fmt": "{:+d}"},
-                    {"key": "Limited history", "label": "Limited Hist.", "align": "right", "kind": "number", "fmt": "{:d}"},
-                ],
-                max_height_px=310,
-            )
-
-    elif section == "Model Benchmark & Graph Ablations":
-        st.subheader("Heterogeneous Graph Models vs Non-Graph Baselines (2026 Test)")
-        mc = eng.model_comp.copy()
-        c_b1, c_b2 = st.columns([1.15, 1])
-        with c_b1:
-            render_hbar_chart(
-                mc,
-                label_col="Model",
-                value_col="AP",
-                title="Average Precision on 2026 Held-Out Cohort",
-                subtitle="Zoomed scale 0.55–0.70 · Random baseline AP = 0.365 · HGT leads at 0.6675.",
-                x_label="Average Precision (2026 Test)",
-                x_min=0.55,
-                x_max=0.70,
-                val_fmt="{:.4f}",
-                highlight_label="HGT",
-                highlight_color="#1E3A8A",
-                bar_color="#60A5FA",
-                height_px=320,
-                left_margin=125,
-                tooltip_fn=lambda r: (
-                    f"{r['Model']} | AP: {r['AP']:.4f} | ROC-AUC: {r['ROC-AUC']:.4f} | "
-                    f"Hits@200: {int(r['Hits'])} | Val AP: {r['Validation AP']:.4f}"
-                ),
-            )
-        with c_b2:
-            render_html_table(
-                mc,
-                columns=[
-                    {"key": "Model", "label": "Model", "kind": "text"},
-                    {"key": "Validation AP", "label": "Validation AP", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                    {"key": "AP", "label": "AP", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                    {"key": "ROC-AUC", "label": "ROC-AUC", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                    {"key": "Hits", "label": "Hits", "align": "right", "kind": "number", "fmt": "{:d}"},
-                ],
-                highlight_row_fn=lambda r: str(r.get("Model")) == "HGT",
-            )
-
-        st.markdown("#### Ablation Study: Graph Message Passing vs Institutional History")
-        ab = eng.ablation.copy()
-        render_html_table(
-            ab,
-            columns=[
-                {"key": "Model", "label": "Model", "kind": "text"},
-                {"key": "Reference", "label": "Reference", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                {"key": "Extra inputs only", "label": "Extra Inputs Only", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                {"key": "Named edges", "label": "Named Edges", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                {"key": "No campus", "label": "No Campus", "align": "right", "kind": "number", "fmt": "{:.4f}"},
-                {"key": "Edge gain", "label": "Edge Gain", "align": "right", "kind": "number", "fmt": "{:+.4f}"},
-                {"key": "Campus loss", "label": "Campus Loss", "align": "right", "kind": "number", "fmt": "{:+.4f}"},
-            ],
-            highlight_row_fn=lambda r: str(r.get("Model")) == "HGT",
-        )
-        st.caption(
-            "Removing institutional identity/history (Campus loss) reduces AP by 0.106–0.170 across neural and tree models, "
-            "whereas explicit graph edges add modest positive gains (+0.014 on GCN–GraphSAGE, +0.002 on GraphSAGE, +0.001 on HGT)."
-        )
-
     else:
-        st.subheader("Reviewer Expertise Routing, Topics & 2026 Portfolio")
-        p1, p2 = st.columns(2)
-        with p1:
-            dom_df = eng.portfolio_sum.copy()
-            render_hbar_chart(
-                dom_df,
-                label_col="Area",
-                value_col="Projects",
-                title="Problem Domain Distribution (2026)",
-                subtitle="Funded 2026 proposals tagged per domain problem area.",
-                x_label="2026 Projects",
-                x_min=0.0,
-                val_fmt="{:,.0f}",
-                highlight_color="#1E40AF",
-                bar_color="#1E40AF",
-                height_px=380,
-                left_margin=145,
-                tooltip_fn=lambda r: f"{r['Area']}: {int(r['Projects'])} projects | Rate: {r['Rate']:.1%} | O/E: {r['O/E']:.2f}",
-            )
-
-        with p2:
-            meth_df = eng.exp_demand[eng.exp_demand["Axis"] == "Method"].copy()
-            render_hbar_chart(
-                meth_df,
-                label_col="Area",
-                value_col="Titles",
-                title="Reviewer Method Demand (2026)",
-                subtitle="Method expertise clusters extracted from 2026 proposal titles.",
-                x_label="2026 Projects",
-                x_min=0.0,
-                val_fmt="{:,.0f}",
-                highlight_color="#3B82F6",
-                bar_color="#3B82F6",
-                height_px=380,
-                left_margin=155,
-                tooltip_fn=lambda r: f"{r['Area']}: {int(r['Titles'])} titles (Direct: {int(r['Direct'])}, Inferred: {int(r['Inferred only'])})",
-            )
-
-        with st.expander("4 Mixed Topic Clusters & 10 Official 2026 Priority Themes"):
-            tc_col, th_col = st.columns([1, 1.3])
-            with tc_col:
-                st.markdown("**Topic Clusters**")
-                render_html_table(
-                    eng.topic_cards,
-                    columns=[
-                        {"key": "Group", "label": "Group", "align": "right", "kind": "number", "fmt": "{:d}"},
-                        {"key": "Selected keywords", "label": "Selected Keywords", "kind": "wrap", "width": "180px"},
-                        {"key": "Projects", "label": "Projects", "align": "right", "kind": "number", "fmt": "{:,.0f}"},
-                        {"key": "Low margin", "label": "Low Margin", "align": "right", "kind": "number", "fmt": "{:,.0f}"},
-                    ],
-                )
-            with th_col:
-                st.markdown("**2026 Official Belmawa Priority Themes**")
-                render_html_table(
-                    eng.themes_2026[["Theme ID", "Official theme"]],
-                    columns=[
-                        {"key": "Theme ID", "label": "Theme ID", "align": "right", "kind": "number", "fmt": "{:d}"},
-                        {"key": "Official theme", "label": "Official Theme", "kind": "wrap", "width": "320px"},
-                    ],
-                )
-
-        st.markdown("#### 2026 Portfolio & Reviewer Routing Explorer")
-        e1, e2, e3, e4 = st.columns([1.6, 1, 1.2, 1.2])
-        with e1:
-            exp_q = st.text_input("Keyword filter", placeholder="Search title, campus, domain...", key="exp_q")
-        with e2:
-            exp_sch = st.multiselect("Scheme", eng.schemes, default=[], key="exp_sch")
-        with e3:
-            review_opts = sorted(org26["Review"].dropna().unique().tolist())
-            exp_rev = st.multiselect("Evidence Flag", review_opts, default=[], key="exp_rev")
-        with e4:
-            exp_topic = st.multiselect("Topic Cluster", [1, 2, 3, 4], default=[], key="exp_top")
-
-        filtered = org26.copy()
-        if exp_sch:
-            filtered = filtered[filtered["scheme"].isin(exp_sch)]
-        if exp_rev:
-            filtered = filtered[filtered["Review"].isin(exp_rev)]
-        if exp_topic:
-            filtered = filtered[filtered["Topic"].isin(exp_topic)]
-        if exp_q.strip():
-            kw = exp_q.strip().lower()
-            filtered = filtered[
-                filtered["funding_title"].str.lower().str.contains(kw, na=False)
-                | filtered["institution_name"].str.lower().str.contains(kw, na=False)
-                | filtered["Domains"].fillna("").str.lower().str.contains(kw, na=False)
-                | filtered["Methods"].fillna("").str.lower().str.contains(kw, na=False)
-            ]
-
-        st.caption(f"Showing {len(filtered):,} of 1,001 funded projects in 2026.")
-        disp_cols = [
+        rows = (
+            df.assign(Selected=selected, Covered=selected * target)
+            .groupby("scheme")[["Selected", "Covered"]]
+            .sum()
+        )
+        render_grouped_bar_chart(
+            rows.index,
+            [
+                ("Selected", rows.Selected.tolist(), "#93C5FD"),
+                ("Finalists", rows.Covered.tolist(), "#1E40AF"),
+            ],
+            title="Review allocation by scheme",
+            subtitle=f"{model} · {strategy}",
+        )
+    st.markdown("#### Project list")
+    a, b, c = st.columns([1.4, 1, 1.2])
+    query = a.text_input("Search title, campus or ID", key="queue_search")
+    schemes = b.multiselect("Filter scheme", eng.schemes, key="queue_schemes")
+    views = {
+        "Selected projects": selected,
+        "All projects": np.ones(len(df), dtype=bool),
+        "Recovered finalists": gained,
+        "Displaced finalists": lost,
+    }
+    view = c.selectbox("Show", list(views))
+    queue = df[
+        [
             "project_id",
             "scheme",
-            "institution_name",
+            "Institution",
             "funding_title",
+            "Suggested domains",
+            "Suggested methods",
             "Domains",
             "Methods",
-            "theme",
-            "Topic",
-            "HGT probability",
+            "Priority theme",
             "Review",
         ]
-        filtered_disp = filtered[disp_cols].rename(
-            columns={
-                "project_id": "ID",
-                "scheme": "Scheme",
-                "institution_name": "Institution",
-                "funding_title": "Project Title",
-                "theme": "Nearest Priority Theme",
-                "Topic": "Cluster",
-                "HGT probability": "HGT Score",
-            }
-        )
-        render_html_table(
-            filtered_disp,
-            columns=[
-                {"key": "ID", "label": "ID", "kind": "text"},
-                {"key": "Scheme", "label": "Scheme", "kind": "text"},
-                {"key": "Institution", "label": "Institution", "kind": "text"},
-                {"key": "Project Title", "label": "Project Title", "kind": "wrap", "width": "260px"},
-                {"key": "Domains", "label": "Domains", "kind": "text"},
-                {"key": "Methods", "label": "Methods", "kind": "text"},
-                {"key": "Nearest Priority Theme", "label": "Priority Theme", "kind": "wrap", "width": "180px"},
-                {"key": "Cluster", "label": "Cluster", "align": "center", "kind": "number", "fmt": "{:d}"},
-                {"key": "HGT Score", "label": "HGT Score", "kind": "progress", "fmt": "{:.3f}", "max_val": 0.65},
-                {"key": "Review", "label": "Evidence Flag", "kind": "badge"},
-            ],
-            max_height_px=380,
-            max_rows=200,
-        )
-
-
-def render_contestants_tab(eng: PKMEngine) -> None:
-    """Render Tab 2 for PKM contestants to test whether their title works."""
-    st.subheader("PKM Title Evaluator & PIMNAS Fit Check")
+    ].copy()
+    queue["Rank"] = np.argsort(order) + 1
+    queue["Score"] = df[model + " score"]
+    queue["Probability"] = df[model + " probability"]
+    queue["Selected"] = selected
+    queue["Status"] = np.where(target, "Qualified", "Funded only")
+    queue["Model"] = model
+    queue["Allocation"] = strategy
+    queue["Budget"] = k
+    queue["Campus minimum"] = minimum
+    queue = search(queue.loc[views[view]], query, schemes).sort_values("Rank")
+    queue = queue.rename(columns={"scheme": "Scheme", "funding_title": "Title"})
     st.caption(
-        "Test your proposal title against 12,178 funded PKM projects (2022–2026). "
-        "The evaluator separates pure title signal from combined scheme and institutional context."
+        f"{len(queue):,} matching projects · Rank uses the raw model score. Probability is displayed separately."
     )
+    cols = ["Rank", "Scheme", "Institution", "Title", "Score", "Probability", "Selected", "Status"]
+    table(page(queue[cols], "queue_page"), {"Probability": "{:.2%}", "Score": "{:.4f}"})
+    download(queue, "Download filtered queue", f"pkmgraph_{eng.year}_queue_{k}")
 
-    if "con_title" not in st.session_state:
-        st.session_state["con_title"] = EXAMPLE_TITLES[0]["title"]
-    if "con_scheme" not in st.session_state:
-        st.session_state["con_scheme"] = EXAMPLE_TITLES[0]["scheme"]
-    if "con_inst" not in st.session_state:
-        st.session_state["con_inst"] = EXAMPLE_TITLES[0]["institution"]
 
-    st.markdown("**Quick Sample Titles:**")
-    ex_cols = st.columns(len(EXAMPLE_TITLES))
-    for i, ex in enumerate(EXAMPLE_TITLES):
-        if ex_cols[i].button(ex["label"], key=f"ex_btn_{i}", width="stretch"):
-            st.session_state["con_title"] = ex["title"]
-            st.session_state["con_scheme"] = ex["scheme"]
-            st.session_state["con_inst"] = ex["institution"]
+# planning scenarios
 
-    inst_list = (
-        eng.inst_summary.sort_values("n_proyek", ascending=False)["institution_name"].astype(str).tolist()
+
+def planning(eng):
+    st.subheader("Cohort trends and scheme planning")
+    cohort, plan, reach = eng.cohorts, eng.plan, eng.reach
+    expected = plan.Expected.sum()
+    observed = int(plan.Observed.sum())
+    a, b, c = st.columns(3)
+    a.metric("Projected finalists", f"{expected:.1f}")
+    b.metric("Observed finalists", observed)
+    c.metric("Observed minus projected", f"{observed - expected:+.1f}")
+    a, b = st.columns(2)
+    with a:
+        render_grouped_bar_chart(
+            cohort.Year.astype(str).tolist(),
+            [
+                ("Projects", cohort.Projects.tolist(), "#93C5FD"),
+                ("Finalists", cohort.Finalists.tolist(), "#1E40AF"),
+            ],
+            title="Funded projects and finalists",
+            subtitle="Official annual cohorts",
+        )
+    with b:
+        render_grouped_bar_chart(
+            plan.scheme.tolist(),
+            [
+                ("Projected", plan.Expected.tolist(), "#93C5FD"),
+                ("Observed", plan.Observed.tolist(), "#1E40AF"),
+            ],
+            title="Finalists by scheme",
+            subtitle=f"{eng.year} · {eng.leader}",
+            val_fmt="{:.1f}",
+        )
+    with st.expander("Annual cohort details"):
+        table(cohort, {"Prevalence": "{:.2%}"})
+    st.caption(
+        "Each projection sums the model probabilities for that scheme. The residual is observed minus expected."
     )
-    inst_options = inst_list + ["Other / New Institution (Cold-Start)"]
-
-    with st.form("contestant_form"):
-        title_input = st.text_area(
-            "Proposal Title *",
-            value=st.session_state["con_title"],
-            height=82,
-            max_chars=260,
-            help="Enter your full Indonesian PKM proposal title (recommended 14–20 words stating problem, method, and target output).",
-            placeholder="e.g., Sistem Deteksi Dini Kualitas Air Berbasis IoT dan Machine Learning...",
-        )
-        fc1, fc2 = st.columns([1, 1.4])
-        with fc1:
-            scheme_idx = eng.schemes.index(st.session_state["con_scheme"]) if st.session_state["con_scheme"] in eng.schemes else 0
-            scheme_input = st.selectbox(
-                "PKM Scheme *",
-                eng.schemes,
-                index=scheme_idx,
-                format_func=lambda s: f"{s} — {SCHEME_DESCRIPTIONS[s].split('—')[0].strip()}",
-            )
-        with fc2:
-            inst_idx = inst_options.index(st.session_state["con_inst"]) if st.session_state["con_inst"] in inst_options else 0
-            inst_input = st.selectbox("University / Institution *", inst_options, index=inst_idx)
-
-        submitted = st.form_submit_button("Evaluate Title", type="primary", width="stretch")
-
-    if submitted:
-        st.session_state["con_title"] = title_input
-        st.session_state["con_scheme"] = scheme_input
-        st.session_state["con_inst"] = inst_input
-
-    active_title = st.session_state["con_title"].strip()
-    if len(active_title.split()) < 2:
-        st.warning("Please enter at least 2 words in your proposal title to run the evaluation.")
-        return
-
-    res = eng.evaluate_title(
-        title=active_title,
-        scheme=st.session_state["con_scheme"],
-        institution_name=st.session_state["con_inst"],
+    table(plan.rename(columns={"scheme": "Scheme"}), {"Expected": "{:.2f}", "Residual": "{:+.2f}"})
+    st.subheader("Campus coverage")
+    st.caption(
+        f"{eng.leader} · {eng.k} reviews · Minimum is the campus target. Campuses is the achieved count."
     )
+    a, b = st.columns([1, 1.2])
+    with a:
+        render_line_chart(
+            reach,
+            x_col="Minimum",
+            y_col="Finalists",
+            title="Finalists reached by campus target",
+            x_label="Minimum campuses",
+            y_label="Finalists covered",
+        )
+    with b:
+        table(reach)
+    download(reach, "Download campus scenarios", "pkmgraph_campus_scenarios")
 
-    ctx_pct = res["context_percentile"]
-    txt_pct = res["title_percentile"]
-    if ctx_pct >= 80 and txt_pct >= 60:
-        v_cls, v_icon = "verdict-panel", SVG_CHECK
-        v_title = "Strong Fit — High-Priority Zone (Top 20%)"
-        v_desc = (
-            "Title specificity, scheme alignment, and institutional context rank inside the top 20% of the 2026 reference cohort."
-        )
-    elif ctx_pct >= 55 or txt_pct >= 65:
-        v_cls, v_icon = "verdict-panel verdict-good", SVG_CHECK
-        v_title = "Competitive — Upper-Middle Tier"
-        v_desc = (
-            "Clear domain and method direction. Sharpening novelty and scheme-specific deliverable phrasing can push this title into the top 20%."
-        )
-    elif res["word_count"] >= 8 and (res["detected_methods"] or res["detected_domains"]):
-        v_cls, v_icon = "verdict-panel verdict-mod", SVG_WARN
-        v_title = "Moderate — Needs Sharper Differentiation"
-        v_desc = (
-            "Ranks in the lower half of the combined baseline or competes in a crowded topic cluster. Clarify your method, target group, or scheme fit."
-        )
-    else:
-        v_cls, v_icon = "verdict-panel verdict-weak", SVG_WARN
-        v_title = "Weak / Generic — Revision Recommended"
-        v_desc = (
-            "Title is too short or lacks explicit domain and method cues. Generic phrasing makes proposals difficult to differentiate during review."
-        )
 
-    st.markdown(
-        f"""
-        <div class="{v_cls}">
-            <div class="verdict-title">{v_icon}<span>{html.escape(v_title)}</span></div>
-            <div class="verdict-desc">{html.escape(v_desc)}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+# model comparison
+
+
+def benchmark(eng):
+    st.subheader(f"Model comparison · {eng.year}")
+    st.caption(
+        f"{eng.leader} has the highest average precision on this cohort. Model selection, ablation and simulations use the same projects."
     )
-
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        render_kpi_card(
-            "Pure Title Signal",
-            f"{txt_pct:.0f}th pct",
-            f"Text-only estimate: {res['title_prob_adj']:.1%} (2026 base)",
-            "#2563EB",
-        )
-    with c2:
-        render_kpi_card(
-            "Combined Context Score",
-            f"{ctx_pct:.0f}th pct",
-            f"HGT-calibrated 2026: {res['context_prob_2026']:.1%} (Title+Scheme+Campus)",
-            "#1E40AF",
-        )
-    with c3:
-        render_kpi_card(
-            "Scheme Semantic Fit",
-            f"Rank #{res['chosen_scheme_rank']} / 8",
-            f"Closest scheme centroid: {res['top_scheme']}",
-            "#1E3A8A" if res["chosen_scheme_rank"] <= 2 else "#3B82F6",
-        )
-    with c4:
-        render_kpi_card(
-            "Title Structure",
-            f"{res['word_count']} words",
-            f"{res['char_count']} chars · Finalist median: 18 words",
-            "#3B82F6",
-        )
-
-    st.markdown(
-        """
-        <div class="blue-note">
-            <strong>Methodology Note:</strong> PKMGraph demonstrates that title text alone carries moderate ranking signal
-            (<strong>AP ~0.50</strong>), whereas combining title semantics, PKM scheme, and institutional history reaches
-            <strong>AP ~0.66–0.67</strong>. Inspect <em>Pure Title Signal</em> to judge your wording without campus-history bias.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    left_col, right_col = st.columns([1.05, 1])
-
-    with left_col:
-        sch_df = pd.DataFrame(res["ranked_schemes"], columns=["Scheme", "Cosine Similarity"])
+    results = eng.results.copy()
+    a, b = st.columns([1, 1.2])
+    with a:
         render_hbar_chart(
-            sch_df,
-            label_col="Scheme",
-            value_col="Cosine Similarity",
-            title="Semantic Alignment Across 8 PKM Schemes",
-            subtitle=f"Selected scheme ({st.session_state['con_scheme']}) highlighted in dark blue.",
-            x_label="Cosine Similarity to Scheme Centroid",
-            x_min=0.0,
-            x_max=float(max(0.55, sch_df["Cosine Similarity"].max() * 1.15)),
-            val_fmt="{:.3f}",
-            highlight_label=st.session_state["con_scheme"],
-            highlight_color="#1E40AF",
-            bar_color="#CBD5E1",
-            height_px=275,
-            left_margin=85,
+            results,
+            label_col="Model",
+            value_col="AP",
+            title="Average precision",
+            subtitle="Zoomed scale · darker bar marks the highest AP",
+            x_label="Average precision",
+            x_min=max(0, results.AP.min() - 0.025),
+            x_max=results.AP.max() + 0.02,
+            highlight_label=eng.leader,
+            left_margin=195,
         )
+    with b:
+        cols = ["Rank", "Model", "AP", "ROC-AUC", "Hits", "P@K", "R@K", "NDCG@K"]
+        summary = results[cols].rename(columns=lambda x: x.replace("@K", f"@{eng.k}"))
+        table(
+            summary,
+            {x: "{:.4f}" for x in summary.columns[2:] if x != "Hits"},
+            highlight=lambda row: row.Model == eng.leader,
+            height=800,
+        )
+    pair = eng.comparison
+    diff = pair["Graph AP"] - pair["Control AP"]
+    st.info(
+        f"{pair['Graph model']} versus {pair['Control model']} · AP difference {diff:+.4f} · "
+        f"95% paired campus bootstrap interval [{pair.Lower:+.4f}, {pair.Upper:+.4f}] over {int(pair.Resamples):,} resamples. "
+        + (
+            "The interval includes zero."
+            if pair.Lower <= 0 <= pair.Upper
+            else "The interval excludes zero."
+        )
+    )
+    st.markdown("#### Component ablation")
+    table(eng.ablation, {x: "{:.4f}" for x in ["AP", "AP loss", "Lower", "Upper", "ROC-AUC"]})
+    st.caption(
+        "AP loss is the full model’s AP minus the AP for each condition. Lower and Upper bound the paired interval."
+    )
+    with st.expander("Full evaluation metrics"):
+        st.dataframe(results, hide_index=True, width="stretch")
+    download(results, "Download all model metrics", "pkmgraph_final_results")
 
-        st.markdown("#### Title Diagnostics & Recommendations")
-        diag_html = []
-        for level, msg in res["tips"]:
-            if level == "success":
-                row_cls, icon_cls, svg = "diag-success", "diag-icon-success", SVG_CHECK
-            elif level == "warning":
-                row_cls, icon_cls, svg = "diag-warning", "diag-icon-warning", SVG_WARN
-            else:
-                row_cls, icon_cls, svg = "diag-info", "diag-icon-info", SVG_INFO
-            diag_html.append(
-                f'<div class="diag-row {row_cls}"><span class="{icon_cls}">{svg}</span>'
-                f'<div>{html.escape(msg)}</div></div>'
+
+# reviewer profiles
+
+
+def routing(eng):
+    st.subheader("Reviewer demand and portfolio")
+    df = eng.org
+    domains, methods = df["Suggested domains"].notna(), df["Suggested methods"].notna()
+    for container, label, mask in zip(
+        st.columns(4),
+        ["Domain assigned", "Method assigned", "Both assigned", "Neither assigned"],
+        [domains, methods, domains & methods, ~domains & ~methods],
+    ):
+        container.metric(label, f"{mask.sum():,} / {len(df):,}")
+    st.caption(
+        "A project can have multiple tags. Coverage measures the availability of suggestions, not reviewer accuracy."
+    )
+    for container, axis in zip(st.columns(2), ["Domain", "Method"]):
+        with container:
+            demand = eng.demand[eng.demand.Axis.eq(axis)]
+            render_hbar_chart(
+                demand,
+                label_col="Area",
+                value_col="Titles",
+                title=axis + " demand",
+                subtitle="Titles with direct or inferred evidence",
+                x_label="Titles",
+                val_fmt="{:,.0f}",
+                left_margin=238,
+                highlight_label=demand.iloc[0].Area,
             )
-        st.markdown("".join(diag_html), unsafe_allow_html=True)
-
-    with right_col:
-        st.markdown("#### Detected Domain, Method & Topic Profile")
-
-        dom_pills = "".join(
-            f'<span class="pill pill-domain">Domain: {html.escape(lbl)} ({html.escape(", ".join(hits))})</span>'
-            for lbl, hits in res["detected_domains"]
+    with st.expander("Topic groups and priority themes"):
+        table(eng.cards)
+        table(eng.themes[["Theme ID", "Official theme"]])
+    with st.expander("Scheme recognition and uncertainty"):
+        table(
+            eng.uncertainty,
+            {x: "{:.3f}" for x in ["Validation recall", "Top1", "Top2", "Coverage", "Mean_size"]},
         )
-        meth_pills = "".join(
-            f'<span class="pill pill-method">Method: {html.escape(lbl)} ({html.escape(", ".join(hits))})</span>'
-            for lbl, hits in res["detected_methods"]
+        st.caption("A scheme flag prompts manual review of the suggested list.")
+    st.markdown("#### Reviewer routing explorer")
+    a, b, c, d = st.columns([1.5, 1, 1.2, 1])
+    query = a.text_input("Search title, domain or method", key="portfolio_search")
+    schemes = b.multiselect("Schemes", eng.schemes, key="portfolio_scheme")
+    evidence = c.selectbox("Review evidence", ["All", *sorted(df.Review.unique())])
+    flagged = d.checkbox("Flagged schemes only")
+    view = search(df, query, schemes)
+    if evidence != "All":
+        view = view[view.Review.eq(evidence)]
+    if flagged:
+        view = view[view["Scheme flag"]]
+    view = view.sort_values("Rank").rename(columns={"scheme": "Scheme", "funding_title": "Title"})
+    cols = [
+        "Rank",
+        "Scheme",
+        "Title",
+        "Institution",
+        "Suggested domains",
+        "Suggested methods",
+        "Review",
+        "Topic",
+        "Priority theme",
+        "Theme evidence",
+        "Scheme candidates",
+        "Scheme flag",
+        "Qualification probability",
+    ]
+    st.caption(f"{len(view):,} matching projects · {eng.leader}")
+    table(page(view[cols], "routing_page"), {"Qualification probability": "{:.2%}"})
+    download(
+        view[
+            [
+                "project_id",
+                *cols,
+                "Domains",
+                "Methods",
+                "Additional tags",
+                "Model",
+                "Score selection",
+                "Campus scenario",
+            ]
+        ],
+        "Download filtered portfolio",
+        "pkmgraph_portfolio",
+    )
+
+
+# title evaluation
+
+
+def load_example(example):
+    st.session_state.title = example["title"]
+    st.session_state.scheme = example["scheme"]
+    st.session_state.institution = example["institution"]
+    st.session_state.evaluated = (example["title"], example["scheme"], example["institution"])
+
+
+def contestant(eng, version):
+    st.subheader("Title evaluator")
+    st.caption(
+        "Compare wording and context with funded projects. New titles use lightweight diagnostic models. "
+        f"{eng.leader} predictions are available only for the archived {eng.year} cohort."
+    )
+    if "evaluated" not in st.session_state:
+        load_example(EXAMPLE_TITLES[0])
+    evaluator = get_evaluator(version, eng)
+    for i, (column, example) in enumerate(zip(st.columns(len(EXAMPLE_TITLES)), EXAMPLE_TITLES)):
+        column.button(
+            example["label"], key=f"example_{i}", on_click=load_example, args=(example,), width="stretch"
         )
-        if not dom_pills:
-            dom_pills = '<span class="pill pill-neutral">Domain not explicit (Open domain review)</span>'
-        if not meth_pills:
-            meth_pills = '<span class="pill pill-neutral">Method not explicit</span>'
+    with st.form("title_form"):
+        title = st.text_area("Proposal title", key="title", max_chars=800, height=95)
+        a, b = st.columns([1, 1.2])
+        scheme = a.selectbox(
+            "PKM scheme",
+            eng.schemes,
+            key="scheme",
+            format_func=lambda s: s + " · " + SCHEME_DESCRIPTIONS[s].split(" — ")[0],
+        )
+        institution = b.selectbox(
+            "University or institution", [*sorted(evaluator.inst), COLD], key="institution"
+        )
+        if st.form_submit_button("Evaluate title", type="primary", width="stretch"):
+            st.session_state.evaluated = (title, scheme, institution)
+    title, scheme, institution = st.session_state.evaluated
+    if len(title.split()) < 2:
+        st.warning("Enter at least two words.")
+        return
+    try:
+        res = evaluator.evaluate(title, scheme, institution)
+    except ValueError as error:
+        st.warning(str(error))
+        return
+    exact = eng.org.loc[eng.org.funding_title.map(clean_title).eq(clean_title(title))]
+    if len(exact) == 1:
+        archived = exact.iloc[0]
+        st.info(
+            f"Archived title match · {archived.project_id} · {archived.scheme} · {archived.Institution}. "
+            f"{eng.leader} ranked this original project {int(archived.Rank)} of {len(eng.org):,} "
+            f"with a recorded probability of {archived['Qualification probability']:.2%}. "
+            "Changing the scheme or campus only affects the diagnostics below."
+        )
+    q1, median, q3 = evaluator.lengths
+    cards = [
+        ("Title percentile", f"{res['title_pct']:.1f} / 100", "TF-IDF and logistic regression"),
+        ("Context percentile", f"{res['context_pct']:.1f} / 100", "Title, scheme and prior campus history"),
+        (
+            "Scheme alignment",
+            f"#{res['rank']} of {len(eng.schemes)}",
+            f"Closest scheme · {res['schemes'][0][0]}",
+        ),
+        ("Title length", f"{len(title.split())} words", f"Historical finalist median · {median:.0f} words"),
+    ]
+    for col, args in zip(st.columns(4), cards):
+        with col:
+            render_kpi_card(*args)
+    st.caption(
+        f"Percentiles compare two logistic models fitted on 2022–{eng.year - 1} with their scores for {eng.year} funded titles. "
+        "They do not estimate the probability of qualification. Semantic comparisons use a ridge projection into the archived title embeddings."
+    )
+    a, b = st.columns(2)
+    with a:
+        plot = pd.DataFrame(res["schemes"], columns=["Scheme", "Cosine"])
+        render_hbar_chart(
+            plot,
+            label_col="Scheme",
+            value_col="Cosine",
+            title="Scheme alignment",
+            subtitle=f"{scheme} highlighted · cosine similarity to each scheme centroid",
+            x_label="Cosine similarity",
+            x_min=min(0.0, float(plot.Cosine.min())),
+            val_fmt="{:.3f}",
+            highlight_label=scheme,
+            left_margin=88,
+        )
+        st.markdown("#### Wording checks")
+        st.write(f"**{scheme}** · {SCHEME_DESCRIPTIONS[scheme]}")
+        st.write(
+            f"The middle half of historical finalist titles contain {q1:.0f}–{q3:.0f} words. "
+            "Use this as a reference when editing for clarity."
+        )
+        if res["rank"] > 2:
+            st.info(
+                f"Check whether the intended deliverable distinguishes {scheme} from {res['schemes'][0][0]}."
+            )
+        if not res["tags"]["Method"]:
+            st.info(
+                "The dictionary found no method cue. Consider naming the approach if it clarifies the proposal."
+            )
+        if not res["tags"]["Domain"]:
+            st.info("Specify the intended audience, application area or partner if it is missing.")
+    with b:
+        st.markdown("#### Domain and method evidence")
+        for axis, tags in res["tags"].items():
+            st.markdown("**" + axis + "**")
+            if tags:
+                pills = "".join(
+                    f'<span class="pill pill-{axis.lower()}">{html.escape(label)} · {html.escape(", ".join(hits))}</span>'
+                    for label, hits in tags
+                )
+                st.markdown(f'<div class="pill-wrap">{pills}</div>', unsafe_allow_html=True)
+            else:
+                st.caption("No explicit dictionary match")
+        st.caption(
+            "New titles use literal dictionary matches. Archived routing also uses agreement among neighboring titles."
+        )
+        st.markdown("#### Topic and theme alignment")
+        keywords = eng.cards.set_index("Group").loc[res["topic"], "Selected keywords"]
+        st.write(f"Closest topic group **{res['topic']}** · {keywords} · margin {res['margin']:.3f}")
+        st.write(f"Closest {eng.year} priority theme · **{res['theme']}** · cosine {res['theme_sim']:.3f}")
+        st.write(f"Similarity to the {eng.year} PIMNAS theme · {res['general']:.3f}")
+        st.markdown("#### Historical context")
+        hist = res["history"]
+        stats = evaluator.stats.loc[scheme]
+        st.write(
+            f"{scheme} · {int(stats['sum']):,} finalists from {int(stats['size']):,} projects in 2022–{eng.year}."
+        )
+        if hist is None:
+            st.caption(
+                f"No recorded campus history before {eng.year}. The context score uses the pooled prior rate."
+            )
+        else:
+            st.write(
+                f"{institution} · {int(hist['sum']):,} finalists from {int(hist['size']):,} projects before {eng.year}."
+            )
+        st.markdown("#### Keyword associations")
+        st.caption(
+            f"Descriptive log odds across 2022–{eng.year}. Associations can vary by year and scheme."
+        )
+        terms = [f"{r.word} ({r.log_odds:+.2f})" for r in res["words"].itertuples()]
+        st.write(" · ".join(terms) or "No terms above the absolute log-odds cutoff of 0.35.")
+    st.subheader("Similar funded titles")
+    for tab, frame in zip(st.tabs(["All schemes", scheme]), [res["all_neighbors"], res["same_neighbors"]]):
+        with tab:
+            st.caption(
+                f"{int(frame[TARGET].sum())} of {len(frame)} neighboring titles qualified for PIMNAS."
+            )
+            data = frame[["year", "scheme", "institution_name", "funding_title", "similarity"]].copy()
+            data.columns = ["Year", "Scheme", "Institution", "Title", "Cosine"]
+            data["Status"] = np.where(frame[TARGET], "Qualified", "Funded only")
+            table(data, {"Cosine": "{:.3f}"})
 
-        st.markdown(f'<div class="pill-wrap">{dom_pills}{meth_pills}</div>', unsafe_allow_html=True)
 
+# dashboard layout
+
+
+def organizers(eng):
+    df, org, best = eng.df, eng.org, eng.best
+    cards = [
+        (
+            "Funded projects",
+            f"{len(df):,}",
+            f"{df[TARGET].sum():,} finalists · {df.institution_code.nunique()} institutions",
+        ),
+        (
+            f"{eng.year} cohort",
+            f"{len(org):,}",
+            f"{org[TARGET].sum()} finalists · {org[CODE].nunique()} campuses",
+        ),
+        (eng.leader, f"AP {best.AP:.4f}", f"ROC-AUC {best['ROC-AUC']:.4f}"),
+        (
+            f"Top {eng.k} · AP leader",
+            f"{int(best.Hits)} / {org[TARGET].sum()}",
+            f"Precision {best['P@K']:.1%} · Recall {best['R@K']:.1%}",
+        ),
+    ]
+    for col, args in zip(st.columns(4), cards):
+        with col:
+            render_kpi_card(*args)
+    sections = {
+        "Review queue": review,
+        "Cohorts & planning": planning,
+        "Model benchmark": benchmark,
+        "Reviewer routing": routing,
+    }
+    section = st.radio("Organizer workspace", list(sections), horizontal=True, label_visibility="collapsed")
+    sections[section](eng)
+
+
+def main():
+    try:
+        version = signature()
+        eng = get_engine(version)
         st.markdown(
             f"""
-            - **PKMGraph Topic Cluster:** Group **{res['topic_id']}** (*{res['topic_keywords']}*) · margin `{res['topic_margin']:.3f}`
-            - **Closest 2026 Priority Theme:** **{res['best_priority_theme']}** (cosine `{res['best_priority_sim']:.3f}`)
-            - **2026 PIMNAS General Theme Similarity:** `{res['theme_cos_2026']:.3f}` *(historical median ~0.18–0.21)*
-            """
-        )
-
-        st.markdown("#### Historical Keyword Signals (2022–2024 Log-Odds)")
-        pos_df = res["pos_words"]
-        neg_df = res["neg_words"]
-        word_html = ""
-        if len(pos_df) > 0:
-            word_html += "".join(
-                f'<span class="pill pill-pos">+{html.escape(str(row["word"]))} ({row["log_odds"]:+.2f})</span>'
-                for _, row in pos_df.iterrows()
-            )
-        if len(neg_df) > 0:
-            word_html += "".join(
-                f'<span class="pill pill-neg">{html.escape(str(row["word"]))} ({row["log_odds"]:+.2f})</span>'
-                for _, row in neg_df.iterrows()
-            )
-        if not word_html:
-            word_html = '<span class="pill pill-neutral">No extreme log-odds terms detected in title.</span>'
-        st.markdown(f'<div class="pill-wrap">{word_html}</div>', unsafe_allow_html=True)
-        st.caption("Word log-odds are descriptive correlations confounded with scheme and year.")
-
-        st.markdown("#### Scheme & Institution Historical Context")
-        sch_row = eng.scheme_all_stats.loc[eng.scheme_all_stats["scheme"] == st.session_state["con_scheme"]].iloc[0]
-        inst_info = res["inst_info"]
-        ic1, ic2 = st.columns(2)
-        with ic1:
-            st.metric(
-                f"{st.session_state['con_scheme']} (2022–2026)",
-                f"{sch_row['rate']:.1%} qualified",
-                f"{int(sch_row['n_finalis'])}/{int(sch_row['n_proyek'])} projects",
-            )
-        with ic2:
-            if inst_info["is_cold_start"]:
-                st.metric("Institution (2022–2026)", "Cold-Start", "No prior history in dataset")
-            else:
-                st.metric(
-                    "Institution (2022–2026)",
-                    f"{inst_info['rate']:.1%} qualified",
-                    f"{inst_info['n_finalis']}/{inst_info['n_proyek']} projects",
-                )
-
-    st.divider()
-    st.markdown(
-        f"#### Closest Semantic Neighbors in Funded History (2022–2026) · "
-        f"Neighbor Qualification Rate: **{res['neighbor_finalist_rate']:.0%}**"
-    )
-    ntab1, ntab2 = st.tabs(["Top 8 Nearest (All Schemes)", f"Top 5 Nearest ({st.session_state['con_scheme']} Only)"])
-
-    def _render_neighbors_table(df_in: pd.DataFrame) -> None:
-        out = df_in.copy()
-        out["Status"] = np.where(out["pimnas_qualified"] == 1, "Qualified (PIMNAS)", "Funded Only")
-        out["Similarity"] = (out["similarity"] * 100).round(1)
-        neigh_disp = out[["year", "scheme", "institution_name", "funding_title", "Similarity", "Status"]].rename(
-            columns={
-                "year": "Year",
-                "scheme": "Scheme",
-                "institution_name": "Institution",
-                "funding_title": "Funded Project Title",
-            }
-        )
-        render_html_table(
-            neigh_disp,
-            columns=[
-                {"key": "Year", "label": "Year", "align": "center", "kind": "number", "fmt": "{:d}"},
-                {"key": "Scheme", "label": "Scheme", "kind": "text"},
-                {"key": "Institution", "label": "Institution", "kind": "text"},
-                {"key": "Funded Project Title", "label": "Funded Project Title", "kind": "wrap", "width": "320px"},
-                {"key": "Similarity", "label": "Similarity (%)", "kind": "progress", "fmt": "{:.1f}%", "max_val": 100.0},
-                {"key": "Status", "label": "Status", "kind": "badge"},
-            ],
-        )
-
-    with ntab1:
-        _render_neighbors_table(res["neighbors"])
-    with ntab2:
-        _render_neighbors_table(res["scheme_neighbors"])
-
-
-def main() -> None:
-    st.markdown(
-        f"""
         <div class="pkm-masthead">
             <div class="pkm-eyebrow">{SVG_GRAPH}<span>PKMGraph · Heterogeneous Graph Learning</span></div>
             <h1 class="pkm-title">PIMNAS Qualification Analytics &amp; Title Evaluator</h1>
-            <p class="pkm-subtitle">
-                Post-funding prioritization workspace for PKM organizers and
-                title readiness diagnostics for student contestants.
-            </p>
+            <p class="pkm-subtitle">Explore funded projects, plan review capacity and compare proposal titles.</p>
             <div class="pkm-meta-strip">
-                <span class="pkm-meta-item">12,178 Funded Projects (2022–2026)</span>
-                <span class="pkm-meta-item">1,969 PIMNAS Finalists (16.2%)</span>
-                <span class="pkm-meta-item">539 Institutions · 8 Schemes</span>
-                <span class="pkm-meta-item">2026 Test HGT AP: 0.667</span>
+                <span class="pkm-meta-item">{eng.df.year.min()}–{eng.year}</span>
+                <span class="pkm-meta-item">{len(eng.schemes)} schemes</span>
+                <span class="pkm-meta-item">{len(eng.models)} rankings</span>
+                <span class="pkm-meta-item">AP leader · {html.escape(eng.leader)}</span>
             </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    eng = get_engine()
-
-    tab_org, tab_con = st.tabs(["Organizers", "Contestants · Title Evaluator"])
-    with tab_org:
-        render_organizers_tab(eng)
-    with tab_con:
-        render_contestants_tab(eng)
+        </div>""",
+            unsafe_allow_html=True,
+        )
+        org, con = st.tabs(["Organizers", "Contestants · Title Evaluator"])
+        with org:
+            organizers(eng)
+        with con:
+            contestant(eng, version)
+    except (OSError, KeyError, ValueError) as error:
+        st.error(f"Check the repository files and the notebook export. {error}")
 
 
 if __name__ == "__main__":
