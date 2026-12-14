@@ -1,7 +1,7 @@
-project_id,scheme,Prior projects,Status,History rank,GNN rank
-PKM-2026-0889,PKM-KI,132,Added,442,3
-PKM-2026-0921,PKM-VGK,82,Added,293,5
-PKM-2026-0927,PKM-PI,120,Added,608,7
-PKM-2026-0880,PKM-RE,197,Displaced,5,244
-PKM-2026-0878,PKM-PM,197,Displaced,7,206
-PKM-2026-0882,PKM-RE,197,Displaced,13,204
+project_id,scheme,Prior projects,Status,History rank,R-GCN + XGBoost rank
+PKM-2026-0734,PKM-RE,374,Added,223,2
+PKM-2026-0722,PKM-KC,374,Added,222,5
+PKM-2026-0721,PKM-KC,374,Added,216,8
+PKM-2026-0880,PKM-RE,197,Displaced,5,211
+PKM-2026-0600,PKM-PM,229,Displaced,29,291
+PKM-2026-0606,PKM-RSH,229,Displaced,32,371

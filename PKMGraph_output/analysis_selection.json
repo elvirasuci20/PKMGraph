@@ -1,0 +1,12 @@
+{
+  "model": "R-GCN + XGBoost",
+  "base": "R-GCN",
+  "partner": "XGBoost",
+  "partner_weight": 0.5,
+  "label": "R-GCN + XGBoost",
+  "criterion": "Highest AP in final_results.csv",
+  "year": 2026,
+  "AP": 0.690689587175218,
+  "comparison": "Context MLP + XGBoost",
+  "scope": "Descriptive analysis of the same cohort"
+}

@@ -1,8 +1,8 @@
 Profile,lr,decay,view,ranking_weight,recent,rank,width,layers,dropout,norm,heads
-0,0.004,0.015,Lexical,0.25,1.0,True,24,2,0.4,BatchNorm,2
-1,0.004,0.015,Lexical,0.25,1.0,False,48,2,0.35,LayerNorm,4
-2,0.0025,0.03,Lexical,0.25,1.0,False,32,2,0.3,BatchNorm,2
-3,0.006,0.01,Lexical,0.25,1.4,True,32,2,0.45,LayerNorm,4
+0,0.004,0.015,Title,0.25,1.0,True,24,2,0.4,BatchNorm,2
+1,0.004,0.015,Title,0.25,1.0,False,48,2,0.35,LayerNorm,4
+2,0.0025,0.03,Title,0.25,1.0,False,32,2,0.3,BatchNorm,2
+3,0.006,0.01,Title,0.25,1.4,True,32,2,0.45,LayerNorm,4
 4,0.004,0.015,Combined,0.25,1.0,True,24,2,0.4,BatchNorm,2
 5,0.004,0.015,Combined,0.25,1.0,False,48,2,0.35,LayerNorm,4
 6,0.0025,0.03,Combined,0.25,1.0,False,32,2,0.3,BatchNorm,2

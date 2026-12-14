@@ -1,8 +1,0 @@
-{
-  "base_seconds": 642.370040234,
-  "additional_session_seconds_to_pack": 212.27797627899963,
-  "weight_comparison_seconds": 59.29211538799973,
-  "base_outputs": "Original model selections, predictions and unchanged analyses",
-  "additional_outputs": "Weighting, outreach, keyword coverage and explorer",
-  "execution": "Staged CPU execution. The session duration in run_metadata.json refers to the additional session."
-}

@@ -1,0 +1,19 @@
+{
+  "leaders": {
+    "GNN": "GCN",
+    "Non-GNN": "Context MLP"
+  },
+  "k": 4,
+  "steps": [
+    12,
+    16,
+    20
+  ],
+  "profile": 0,
+  "seeds": [
+    42,
+    73,
+    101
+  ],
+  "weighting": "Project"
+}

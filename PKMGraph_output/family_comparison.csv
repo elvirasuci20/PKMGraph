@@ -1,0 +1,2 @@
+Graph model,Control model,Graph AP,Control AP,Lower,Upper,Resamples,Scope
+R-GCN + XGBoost,Context MLP + XGBoost,0.690689587175218,0.6865934649877057,-0.002293793045024914,0.009014246133921069,2000,Descriptive paired campus interval for graph AP minus control AP

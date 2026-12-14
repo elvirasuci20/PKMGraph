@@ -1,0 +1,21 @@
+Axis,Area,Titles,Direct,Inferred only
+Domain,Health and biomedicine,311,303,8
+Domain,Environment and water,220,220,0
+Domain,Education and inclusion,179,179,0
+Domain,Society and governance,168,168,0
+Domain,Materials and manufacturing,118,113,5
+Domain,Culture and tourism,81,81,0
+Domain,Food and nutrition,79,79,0
+Domain,Infrastructure and hazards,71,71,0
+Domain,Agriculture and fisheries,70,70,0
+Domain,Economy and enterprise,70,70,0
+Domain,Energy and power,69,69,0
+Domain,Information systems and security,6,6,0
+Method,Materials engineering,127,121,6
+Method,Machine learning and modelling,113,113,0
+Method,Phytochemistry and formulation,112,107,5
+Method,Sensing and IoT,79,77,2
+Method,Training and community engagement,79,79,0
+Method,Digital media and software,73,73,0
+Method,Mechanics and automation,30,30,0
+Method,Bioprocess and food processing,13,13,0
