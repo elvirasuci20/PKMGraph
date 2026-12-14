@@ -1,12 +1,10 @@
 [theme]
 base = "light"
-primaryColor = "#1E40AF"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F8FAFC"
-textColor = "#0F172A"
-linkColor = "#1E40AF"
-borderColor = "#CBD5E1"
-dataframeBorderColor = "#CBD5E1"
-dataframeHeaderBackgroundColor = "#EFF6FF"
-showWidgetBorder = true
+primaryColor = "#195fad"
+backgroundColor = "#f3f6fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#112949"
 font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
