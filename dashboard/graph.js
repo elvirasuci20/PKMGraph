@@ -11,10 +11,10 @@ function createGraphExplorer({
   modelPicker,
   request,
   openProject,
+  cache,
   download,
 }) {
-  const cache = new Map(),
-    Y = D.year,
+  const Y = D.year,
     types = ["Project", "Institution", "Scheme", "Topic"]
   const relations = [
     "Submitted by",
@@ -29,6 +29,7 @@ function createGraphExplorer({
   const fields = new Set(defaultFields)
   const defaults = (year) => ({
     year,
+    community: "",
     scheme: "",
     campus: "",
     topic: "",
@@ -45,11 +46,10 @@ function createGraphExplorer({
     active = null
   function receive(payload) {
     if (!payload) return
-    if (!payload.error) cache.set(payload.year, payload)
     if (active && f.year === payload.year) active(payload)
   }
-  function jump(i) {
-    f = defaults(Y)
+  function jump(i, year = Y) {
+    f = defaults(year)
     f.focus = f.selected = i
     f.scope = "inputs"
   }
@@ -96,6 +96,7 @@ function createGraphExplorer({
   function build(host, payload) {
     const y = f.year,
       a = payload.years[y],
+      network = payload.analysis,
       test = y === Y,
       n = a.ids.length
     const byId = (q) => host.querySelector(q)
@@ -236,6 +237,7 @@ function createGraphExplorer({
        <div class="gxRow gxSecondary">
        ${control("scheme", "Scheme", [["", "All schemes"], ...D.schemes.map((v) => [v, v])])}
        ${control("topic", "Topic", [["", "All topics"], ...groups[3].map((v) => [v.index + 1, v.name + " · " + v.caption])])}
+       ${control("community", "Community", [["", "All groups"], ...network.clusters.map((g,i) => [i+1,"C"+(i+1)+" · "+g.size])])}
        ${control("campus", "Institution", [["", "All institutions"], ...campusOptions])}
        <details class="gxRelations"><summary>${icon("sliders-horizontal", 16)} Relations <span></span></summary><div>${relations.map((r, i) => `<label><input type="checkbox" data-gr="${i}" ${f.relations[i] ? "checked" : ""}>${esc(r)}</label>`).join("")}</div></details>
        ${action("reset", "Reset filters", "", "link")}</div>
@@ -484,6 +486,7 @@ function createGraphExplorer({
 
     // graph filters
     function pass(i) {
+      if (f.community && network.projects[i][3] !== +f.community) return false
       if (f.scheme && a.scheme[i] !== f.scheme) return false
       if (f.campus !== "" && a.campus[i] !== +f.campus) return false
       if (f.topic && a.topic[i] !== +f.topic) return false
@@ -1156,11 +1159,15 @@ function createGraphExplorer({
           pred = test ? yes(i) : null,
           actual = !!a.actual[i],
           refs = a.alignment[i]
-        const title = a.titles[i]
+        const title = a.titles[i], stats = network.projects[i]
         body = `<h3>${esc(title)}</h3><p>${esc(campus[1])} · ${esc(a.scheme[i])}</p>
         <div class="gxOutcome">${test ? `<div><span>Predicted</span><strong>${label(pred)}</strong></div>` : ""}<div><span>Observed</span><strong>${label(actual)}</strong></div></div>
         ${test ? `<div class="gxScore"><span>${errors[result(i)]}</span><b>${pct(prob[i], 2)}</b></div><p>${esc(model.Model)} · threshold ${pct(model.Threshold)} · rank #${ranking[i]} / ${num(n)} · score ${dec(D.score[s.model][i], 3)}</p>` : ""}
         <div class="gxActions">${action("inputs", "Input graph", "waypoints", "btn primary")}${action("focus", "All links", "", "btn")}${test ? action("detail", "Project details", "", "link") : ""}</div>
+        ${stats ? `<div class="gxKicker">Title network · ${y}</div><dl>
+        ${pair("Community", "C"+stats[3])}${pair("Degree", stats[4])}
+        ${pair("Closeness", dec(stats[5],4))}${pair("Betweenness (est.)", dec(stats[6],6))}
+        ${pair("Clustering", dec(stats[7],4))}${pair("Mean cosine", dec(stats[12],4))}</dl>` : ""}
         <div class="gxKicker">Project features</div><dl>
         ${pair("Title length", title.trim().split(/\s+/).length + " words")}
         ${pair("Primary topic", a.topic[i] + " · " + pct(a.weights[i]))}
@@ -1665,5 +1672,5 @@ function createGraphExplorer({
     resize()
     return cleanup
   }
-  return { page, mount, receive, jump }
+  return { page, mount, receive, jump, resetYear: (year) => { f = defaults(year) } }
 }

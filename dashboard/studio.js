@@ -41,9 +41,9 @@ export default function render(component) {
   const pages = {
     home: ["layout-dashboard", "Overview"],
     eda: ["chart-column-big", "Data explorer"],
-    models: ["layers-3", "Model results"],
-    method: ["network", "Methodology"],
     graph: ["waypoints", "Graph explorer"],
+    method: ["network", "Methodology"],
+    models: ["layers-3", "Model results"],
     queue: ["clipboard-list", "Review queue"],
     plan: ["calendar-days", "Planning"],
     routing: ["users-round", "Reviewer routing"],
@@ -51,6 +51,7 @@ export default function render(component) {
   }
   const state = {
     page: "home",
+    dataMode: "Cohorts",
     year: 0,
     instScheme: "All schemes",
     trend: "Projects",
@@ -124,7 +125,7 @@ export default function render(component) {
       )
       .join(
         "",
-      )}</nav><div class="foot">${button("motion", s.motion ? "Pause motion" : "Enable motion", s.motion ? "pause" : "play", "round")}${button("help", "Dashboard guide", "circle-help", "round")}</div></aside>`
+      )}</nav><div class="foot">${button("motion", s.motion ? "Pause motion" : "Enable motion", s.motion ? "pause" : "play", "round")}</div></aside>`
   }
   const searchBtn = () =>
     `<div class="tools"><button class="search" data-act="search">${icon("search", 17)} <span>Search projects</span><kbd>Ctrl K</kbd></button>${button("help", "Dashboard guide", "circle-help", "round")}</div>`
@@ -231,9 +232,22 @@ export default function render(component) {
 
   function eda() {
     const d = D.cohorts.find((x) => x.year === s.year)
+    const sections = [
+      ["Cohorts", "chart-column-big", "Compare cohorts, scheme participation and institution-level outcomes."],
+      ["Network structure", "network", "Exploratory network analysis (ENA) · Degree, link concentration and density by relation."],
+      ["Title similarity", "scan-text", "Compare semantic links and actual PIMNAS outcomes."],
+      ["Communities", "boxes", "Explore connected components, communities and project centrality."],
+    ]
+    const index = sections.findIndex(([label]) => label === s.dataMode)
+    const tabs = sections.map(([label,glyph],i) =>
+      `<button data-pick="dataMode" data-value="${label}" aria-pressed="${i===index}">${icon(glyph,17)}${label}</button>`
+    ).join("")
+    const controls = heading(sections[index][2]) +
+      `<div class="enTabs" role="group" aria-label="Data explorer sections">${tabs}</div>` +
+      `<div class="cap enYears">${segment("year", [0, ...A.map((r) => r.Year)]).replace(">0</button>", ">All years</button>")}</div>`
+    if (index) return controls + ena.page(index-1)
     return (
-      heading("Compare cohorts, scheme participation and institution-level outcomes.") +
-      `<div class="cap">${segment("year", [0, ...A.map((r) => r.Year)]).replace(">0</button>", ">All years</button>")}</div>` +
+      controls +
       tiles([
         ["file-text", "Funded projects", num(d.n)],
         ["graduation-cap", "Finalists", num(d.hits)],
@@ -1281,6 +1295,8 @@ export default function render(component) {
 
   // dashboard actions
 
+  const annualNetworks = new Map()
+  const requestNetwork = (year) => bridge.setTriggerValue("graph", { year, id: Date.now() })
   const explorer = createGraphExplorer({
     root,
     D,
@@ -1292,9 +1308,19 @@ export default function render(component) {
     icon,
     heading,
     modelPicker,
-    request: (year) => bridge.setTriggerValue("graph", { year, id: Date.now() }),
+    request: requestNetwork,
+    cache: annualNetworks,
     openProject: project,
     download,
+  })
+  const ena = createENA({
+    root, D, s, esc, num, pct, dec, icon, table, tr, cap, chip,
+    note, tiles, button, select, download, change, cache: annualNetworks, request: requestNetwork,
+    openGraph: (year,i) => {
+      if(i == null) explorer.resetYear(year)
+      else explorer.jump(i,year)
+      go("graph")
+    },
   })
   const readers = { graph: explorer.page, home, eda, models, method, plan, queue, routing, title }
   let timer, trendTimer
@@ -1325,6 +1351,7 @@ export default function render(component) {
       `<main>${readers[s.page]()}<footer>PKMGraph <span>·</span> Funded PKM projects, ${A[0].Year}–${Y}</footer></main><dialog aria-label="Details"></dialog><div class="tooltip" role="tooltip"></div>`
     listing()
     if (s.page === "graph") dispose = explorer.mount()
+    else if (s.page === "eda" && s.dataMode !== "Cohorts") dispose = ena.mount()
     else atmosphere()
     if (go) root.scrollIntoView({ block: "start", behavior: "instant" })
   }
@@ -1372,6 +1399,7 @@ export default function render(component) {
     }
     const d = b.dataset,
       act = d.act
+    if (ena.click(d)) return
     if (act === "compare") return compareMethods()
     if (act === "scoresCSV") return download(comparison(answer), "title_scores")
     if (d.choose != null) {
@@ -1472,6 +1500,7 @@ export default function render(component) {
       return
     }
     if (d.pick) {
+      if (d.pick === "dataMode" && s.dataMode === d.value) return
       s[d.pick] = d.pick === "year" ? +d.value : d.value
       s.offset = 0
       change()
@@ -1511,6 +1540,7 @@ export default function render(component) {
   root.oninput = (e) => {
     const el = e.target,
       key = el.dataset.search
+    if (el.id === "enaFind") return ena.search(el.value)
     if (key === "global") return find(el.value)
     if (key) {
       s[key] = el.value
@@ -1553,6 +1583,7 @@ export default function render(component) {
     const el = e.target,
       k = el.dataset.set
     if (!k) return
+    if (ena.input(k, el.value)) return
     if (k === "trend") return setTrend(el.value)
     if (k === "chosenScheme") {
       saveForm()
@@ -1623,7 +1654,20 @@ export default function render(component) {
   document.addEventListener("keydown", shortcuts)
   root._update = (c) => {
     bridge = c
-    if (c.data.graph) explorer.receive(c.data.graph)
+    if (c.data.graph) {
+      const g = c.data.graph
+      if (!g.error) {
+        const a = g.years[g.year]
+        const stats = { ...D.networks[g.year], counts: a.counts }
+        stats.projects = g.positions.map((r,i) =>
+          [a.ids[i],a.titles[i],a.scheme[i],...r.slice(0,6),a.actual[i],...r.slice(6),a.topic[i]])
+        delete g.positions
+        g.analysis = stats
+        annualNetworks.set(g.year,g)
+      }
+      explorer.receive(g)
+      ena.receive(g)
+    }
     const response = c.data.answer
     if (response?.id && response.id === id) {
       waiting = false

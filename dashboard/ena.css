@@ -1,0 +1,370 @@
+.ena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+}
+.enTabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #d3deec;
+}
+.enTabs button {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 7px 4px 12px;
+  border-bottom: 3px solid transparent;
+  color: #4a6380;
+}
+.enTabs button:hover {
+  color: #135ba8;
+}
+.enTabs button[aria-pressed="true"] {
+  color: #145bad;
+  border-color: #226bc1;
+}
+.enAnnual {
+  display: flex;
+  align-items: end;
+  justify-content: space-evenly;
+  padding-top: 12px;
+  background: repeating-linear-gradient(to top, transparent 0 44px, #eef3f8 44px 45px);
+}
+.enAnnual button {
+  width: 18%;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.enAnnual i {
+  width: 56%;
+  max-width: 78px;
+  border-radius: 7px 7px 0 0;
+  background: #326bb4;
+  transform-origin: bottom;
+}
+.enAnnual button:hover i,
+.enAnnual button:focus-visible i {
+  background: #108184;
+}
+.enAnnual span {
+  color: var(--sub);
+}
+#studio:not(.still) .enAnnual i {
+  animation: enHeight 0.45s both;
+}
+.ena .card p,
+.enPager {
+  font-size: 14px;
+  color: var(--sub);
+}
+.ena details {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.ena summary {
+  color: #184d90;
+  font-weight: 700;
+}
+.ena details p {
+  margin-top: 10px;
+}
+.enWait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 250px;
+}
+.enStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #f1f6fc;
+  border-radius: 15px;
+  padding: 12px 5px;
+}
+.enStats div {
+  text-align: center;
+  display: grid;
+  gap: 2px;
+}
+.enStats div + div {
+  border-left: 1px solid #d5e2f2;
+}
+.enStats b {
+  font-size: 19px;
+}
+.enCurrent {
+  background: #eaf3ff;
+}
+.enHist {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  padding: 12px 0 0;
+  min-height: 151px;
+  margin-bottom: 13px;
+  overflow-x: auto;
+}
+.enHist div {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-direction: column;
+  font-size: 13px;
+}
+.enHist i {
+  border-radius: 6px 6px 0 0;
+  display: block;
+  width: 82%;
+  max-width: 65px;
+  background: #3976bd;
+  transform-origin: bottom;
+}
+.enHist div:hover i,
+.enHist div:focus i {
+  background: #0c928c;
+}
+.enHist small {
+  font-size: 12px;
+}
+.enCos {
+  min-height: 208px;
+  gap: 3px;
+}
+.enMeter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-size: 14px;
+  margin: 17px 0;
+}
+.enMeter > div,
+.enBar span + span {
+  grid-column: 1/-1;
+  border-radius: 8px;
+  background: #ecf2f9;
+  height: 10px;
+}
+.enMeter i,
+.enBar i {
+  display: block;
+  border-radius: 8px;
+  height: 100%;
+  background: #3477bf;
+  transform-origin: left;
+}
+.enComponent > div:first-child {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.enComponent strong {
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 58px;
+  background: #edf5ff;
+  text-align: center;
+  color: #1559a9;
+  font-size: 22px;
+}
+.enComponent small {
+  display: block;
+  margin-top: 3px;
+}
+.enComponent + .enComponent {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.enGroups {
+  display: grid;
+  max-height: 335px;
+  overflow: auto;
+  padding-right: 5px;
+}
+.enBar {
+  display: grid;
+  grid-template-columns: 35px 1fr 45px;
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.enBar b {
+  text-align: right;
+}
+.enBar span + span {
+  grid-column: 2;
+  height: 13px;
+}
+.enBar:hover,
+.enChosen {
+  background: #edf6ff;
+}
+.enChosen i {
+  background: #048a84;
+}
+.enRank .scroll {
+  margin-top: 16px;
+}
+.enRank td:first-child small {
+  display: block;
+  white-space: nowrap;
+  max-width: clamp(155px, 22vw, 335px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+.enRank .note,
+.enPager {
+  margin-top: 15px;
+}
+#studio:not(.still) .enMeter i,
+#studio:not(.still) .enBar i {
+  animation: enWidth 0.45s both;
+}
+#studio:not(.still) .enHist i {
+  animation: enHeight 0.45s both;
+}
+@keyframes enWidth {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes enHeight {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 1050px) {
+  .ena .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .enTabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  .enTabs button {
+    font-size: 14px;
+    padding: 7px 2px;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .enYears .segments {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .enYears .segments button {
+    padding: 7px 4px;
+  }
+  .enAnnual button {
+    font-size: 12px;
+  }
+  .ena .dropdown,
+  .ena .inputsearch {
+    max-width: 100%;
+  }
+  .enHist {
+    gap: 4px;
+  }
+  .enStats small {
+    font-size: 12px;
+  }
+  .enCos div {
+    font-size: 11px;
+  }
+}
+
+.enCurve {
+  display: block;
+  width: 100%;
+  height: 185px;
+  font-size: 12px;
+  fill: var(--sub);
+  font-family: inherit;
+}
+.enLegend,
+.enDensity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.enLegend span:last-child:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  margin-right: 6px;
+  border-top: 2px dashed #889db9;
+}
+.enDensity {
+  min-width: 142px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.enDensity span {
+  width: 62%;
+  height: 9px;
+  border-radius: 5px;
+  background: #e5eef9;
+}
+.enDensity i {
+  display: block;
+  border-radius: 5px;
+  min-width: 2px;
+  background: #276ab9;
+  height: 100%;
+}
+@media (min-width: 721px) {
+  .gx .gxSecondary {
+    grid-template-columns: 0.85fr 1fr 1fr 1.5fr auto auto;
+  }
+}
+@media (max-width: 720px) {
+  .gx .gxField:has([data-gfield="campus"]) {
+    grid-column: span 1;
+  }
+  .enCurve {
+    height: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .enDensities :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+    display: none;
+  }
+  .enDensities :is(th, td) {
+    padding: 12px 6px;
+  }
+  .enDensities .enDensity {
+    min-width: 0;
+    justify-content: flex-end;
+  }
+  .enDensities .enDensity span {
+    display: none;
+  }
+  .enDensities th:last-child {
+    text-align: right;
+  }
+}
+@media (min-width: 526px) {
+  #studio .foot button[data-act="motion"] {
+    display: inline-flex;
+  }
+}

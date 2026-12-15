@@ -1,8 +1,5 @@
-import base64
 import json
 from pathlib import Path
-
-import streamlit as st
 
 from dashboard.pkm_engine import (
     CODE,
@@ -17,36 +14,6 @@ from dashboard.pkm_engine import (
 
 UI = Path(__file__).parent
 ASSETS = UI / "assets"
-
-
-# component assets
-
-
-def encoded(path):
-    return base64.b64encode(path.read_bytes()).decode("ascii")
-
-
-def load_ui():
-    fonts = ""
-    for path in sorted(ASSETS.glob("*.woff2")):
-        family, spec = path.stem.split("-latin-")
-        fonts += f"@font-face{{font-family:'{family.replace('-', ' ').title()}';font-weight:{spec.split('-')[0]};font-display:swap;src:url(data:font/woff2;base64,{encoded(path)}) format('woff2')}}"
-    st.html(f"""<style>{fonts}
-    .stApp, [data-testid="stAppViewContainer"] {{background:#f3f6fa}}
-    [data-testid="stHeader"],[data-testid="stDecoration"],#MainMenu,footer {{display:none}}
-    [data-testid="stMainBlockContainer"] {{padding:0!important;max-width:none!important}}
-    [data-testid="stMainBlockContainer"] > div > div {{gap:0}}
-    </style>""")
-    return st.components.v2.component(
-        "pkmgraph_studio",
-        html='<div id="studio"></div>',
-        css=(UI / "studio.css").read_text(encoding="utf-8")
-        + "\n"
-        + (UI / "graph.css").read_text(encoding="utf-8"),
-        js=(UI / "studio.js").read_text(encoding="utf-8")
-        + "\n"
-        + (UI / "graph.js").read_text(encoding="utf-8"),
-    )
 
 
 # data preparation
